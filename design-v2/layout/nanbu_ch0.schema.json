@@ -1,0 +1,888 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "nanbu_ch0.schema.json",
+ "title": "CHORUS 第0章 街区布局 (nanbu_ch0.json)",
+ "type": "object",
+ "required": [
+  "meta",
+  "entities"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "meta": {
+   "$ref": "#/$defs/meta"
+  },
+  "entities": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/entity"
+   }
+  }
+ },
+ "$defs": {
+  "vec3": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 3,
+   "maxItems": 3
+  },
+  "vec2": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 2,
+   "maxItems": 2
+  },
+  "hexcolor": {
+   "type": "string",
+   "pattern": "^#[0-9a-f]{6}$"
+  },
+  "asset": {
+   "type": "object",
+   "required": [
+    "mode",
+    "ref"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "mode": {
+     "enum": [
+      "whitebox",
+      "pcg",
+      "modular",
+      "skip"
+     ]
+    },
+    "ref": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "collide": {
+   "type": "object",
+   "required": [
+    "climb",
+    "occluder"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "climb": {
+     "type": "boolean"
+    },
+    "occluder": {
+     "type": "boolean"
+    }
+   }
+  },
+  "meta": {
+   "type": "object",
+   "required": [
+    "schema_version",
+    "chapter",
+    "units",
+    "axis_convention",
+    "ue_conversion",
+    "counts_by_type",
+    "entity_total"
+   ],
+   "properties": {
+    "schema_version": {
+     "const": 1
+    },
+    "chapter": {
+     "type": "string"
+    },
+    "units": {
+     "type": "string"
+    },
+    "axis_convention": {
+     "type": "string"
+    },
+    "ue_conversion": {
+     "type": "string"
+    },
+    "ue_size_and_yaw": {
+     "type": "string"
+    },
+    "counts_by_type": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "entity_total": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "collision_total": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "waypoint_total": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "instance_total": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "zones": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "boundary",
+       "cable_enclosure",
+       "causeway",
+       "hawker",
+       "hdb47",
+       "hdb48",
+       "hdb50",
+       "hdb52",
+       "north_shore",
+       "promenade",
+       "road",
+       "sea",
+       "seawall",
+       "sky",
+       "skyline"
+      ]
+     }
+    },
+    "known_gaps": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "title": {
+     "type": "string"
+    },
+    "generated_from": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "entity": {
+   "type": "object",
+   "required": [
+    "id",
+    "type",
+    "name",
+    "zone",
+    "pos",
+    "source",
+    "asset"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$",
+     "description": "stable, unique; never renamed when a whitebox is replaced"
+    },
+    "type": {
+     "enum": [
+      "sky",
+      "sea",
+      "ground",
+      "building",
+      "roof",
+      "collider",
+      "prop",
+      "instanced_prop",
+      "scatter",
+      "sign",
+      "figure",
+      "light",
+      "marker",
+      "player_spawn",
+      "reading_point",
+      "talk_point",
+      "look_point",
+      "robot_spawn",
+      "waypoint_path"
+     ]
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1
+    },
+    "zone": {
+     "enum": [
+      "boundary",
+      "cable_enclosure",
+      "causeway",
+      "hawker",
+      "hdb47",
+      "hdb48",
+      "hdb50",
+      "hdb52",
+      "north_shore",
+      "promenade",
+      "road",
+      "sea",
+      "seawall",
+      "sky",
+      "skyline"
+     ]
+    },
+    "role": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+$"
+    },
+    "pos": {
+     "$ref": "#/$defs/vec3"
+    },
+    "size": {
+     "$ref": "#/$defs/vec3"
+    },
+    "shape": {
+     "enum": [
+      "box",
+      "plane",
+      "cylinder",
+      "sphere",
+      "torus",
+      "capsule",
+      "figure",
+      "group"
+     ]
+    },
+    "rot_x": {
+     "type": "number"
+    },
+    "rot_y": {
+     "type": "number"
+    },
+    "rot_z": {
+     "type": "number"
+    },
+    "temp_c": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "temp_head_c": {
+     "type": "number"
+    },
+    "material": {
+     "type": "string"
+    },
+    "color": {
+     "$ref": "#/$defs/hexcolor"
+    },
+    "emissive": {
+     "type": "boolean"
+    },
+    "emissive_gain": {
+     "type": "number"
+    },
+    "transparent": {
+     "type": "boolean"
+    },
+    "no_fog": {
+     "type": "boolean"
+    },
+    "text": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "blink": {
+     "type": "object",
+     "required": [
+      "period_s",
+      "duty",
+      "phase"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "period_s": {
+       "type": "number"
+      },
+      "duty": {
+       "type": "number"
+      },
+      "phase": {
+       "type": "number"
+      },
+      "period_jitter_s": {
+       "type": "number"
+      }
+     }
+    },
+    "flicker": {
+     "type": "boolean"
+    },
+    "collide": {
+     "$ref": "#/$defs/collide"
+    },
+    "source": {
+     "type": "string",
+     "pattern": "(world\\.js|main\\.js|ch0\\.json)"
+    },
+    "asset": {
+     "$ref": "#/$defs/asset"
+    },
+    "light": {
+     "type": "object",
+     "required": [
+      "color",
+      "intensity",
+      "distance_m",
+      "decay"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "color": {
+       "$ref": "#/$defs/hexcolor"
+      },
+      "intensity": {
+       "type": "number"
+      },
+      "distance_m": {
+       "type": "number"
+      },
+      "decay": {
+       "type": "number"
+      }
+     }
+    },
+    "instances": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "pos"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "pos": {
+        "$ref": "#/$defs/vec3"
+       },
+       "rot_y": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "count": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "scatter": {
+     "type": "object"
+    },
+    "positions_exact": {
+     "type": "boolean"
+    },
+    "figure": {
+     "type": "object",
+     "required": [
+      "seated",
+      "apron",
+      "coat",
+      "pants",
+      "skin",
+      "hair"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "seated": {
+       "type": "boolean"
+      },
+      "apron": {
+       "type": "boolean"
+      },
+      "coat": {
+       "$ref": "#/$defs/hexcolor"
+      },
+      "pants": {
+       "$ref": "#/$defs/hexcolor"
+      },
+      "skin": {
+       "$ref": "#/$defs/hexcolor"
+      },
+      "hair": {
+       "$ref": "#/$defs/hexcolor"
+      }
+     }
+    },
+    "has_collider_entry": {
+     "type": "boolean"
+    },
+    "parts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "shape",
+       "pos",
+       "size"
+      ],
+      "properties": {
+       "shape": {
+        "type": "string"
+       },
+       "pos": {
+        "$ref": "#/$defs/vec3"
+       },
+       "size": {
+        "$ref": "#/$defs/vec3"
+       },
+       "temp_c": {
+        "type": "number"
+       },
+       "color": {
+        "$ref": "#/$defs/hexcolor"
+       }
+      }
+     }
+    },
+    "stall": {
+     "type": "string",
+     "pattern": "^[we][0-3]$"
+    },
+    "is_stack": {
+     "type": "boolean"
+    },
+    "temp_field": {
+     "type": "object"
+    },
+    "grid": {
+     "type": "object"
+    },
+    "rect": {
+     "type": "object",
+     "required": [
+      "x0",
+      "x1",
+      "z0",
+      "z1",
+      "y"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "x0": {
+       "type": "number"
+      },
+      "x1": {
+       "type": "number"
+      },
+      "z0": {
+       "type": "number"
+      },
+      "z1": {
+       "type": "number"
+      },
+      "y": {
+       "type": "number"
+      }
+     }
+    },
+    "key": {
+     "type": "string"
+    },
+    "hold_s": {
+     "type": "number",
+     "minimum": 0
+    },
+    "brain_heat": {
+     "type": "number",
+     "minimum": 0
+    },
+    "interact_radius_m": {
+     "type": "number",
+     "minimum": 0
+    },
+    "check_pos": {
+     "$ref": "#/$defs/vec3"
+    },
+    "objective": {
+     "type": "string"
+    },
+    "anchor": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$"
+    },
+    "who": {
+     "type": "string"
+    },
+    "radius_m": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "lines": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1
+    },
+    "label": {
+     "type": "string"
+    },
+    "yao": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "seg_x": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "targets": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/vec3"
+     }
+    },
+    "assist_deg": {
+     "type": "number"
+    },
+    "dwell_s": {
+     "type": "number"
+    },
+    "objective_look": {
+     "type": "boolean"
+    },
+    "yaw_rad": {
+     "type": "number"
+    },
+    "used_by_prototype": {
+     "type": "boolean"
+    },
+    "robot_type": {
+     "enum": [
+      "care",
+      "dog",
+      "delivery",
+      "cleaner"
+     ]
+    },
+    "robot_name": {
+     "type": "string"
+    },
+    "sentry": {
+     "type": "boolean"
+    },
+    "scan_amp_rad": {
+     "type": "number"
+    },
+    "path_ref": {
+     "type": "string"
+    },
+    "waypoint_count": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "loop": {
+     "enum": [
+      "cycle",
+      "static"
+     ]
+    },
+    "points": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "pos"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "pos": {
+        "$ref": "#/$defs/vec3"
+       },
+       "look_yaw_rad": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "spawn_ref": {
+     "type": "string"
+    },
+    "look_text": {
+     "type": "string"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "enum": [
+         "sky",
+         "sea",
+         "ground",
+         "building",
+         "roof",
+         "collider",
+         "prop",
+         "instanced_prop",
+         "scatter",
+         "sign",
+         "figure"
+        ]
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "size"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "light"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "light"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "instanced_prop"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "instances",
+       "count"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "scatter"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "count",
+       "scatter"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "collider"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "collide"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "roof"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "rect"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "figure"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "figure",
+       "parts"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "reading_point"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "key",
+       "hold_s",
+       "brain_heat",
+       "interact_radius_m",
+       "check_pos",
+       "objective",
+       "anchor"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "talk_point"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "key",
+       "who",
+       "radius_m",
+       "lines",
+       "anchor"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "look_point"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "key",
+       "label",
+       "look_text",
+       "anchor"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "player_spawn"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "yaw_rad"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "robot_spawn"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "robot_type",
+       "path_ref",
+       "waypoint_count"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "waypoint_path"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "robot_type",
+       "points",
+       "spawn_ref"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

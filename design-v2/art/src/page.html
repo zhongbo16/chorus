@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>齐声 CHORUS · 概念美术</title>
+<meta name="claude:search" content="齐声 CHORUS 概念美术：一页用代码绘制的游戏概念图集。十幅场景画，每幅可以在可见光和热成像两种画面之间切换，另有十六个人物的剪影阵容、十种机器人的图鉴和十二章的色彩脚本。深色画廊式页面，按 T 键切换全部画面。也可称为美术设定集、概念图画廊、art bible。">
+<style>
+:root{--bg:#0b0c0e;--ink:#d9dce1;--dim:#8a9099;--faint:#4a4f57;--line:#1d2026;--amber:#ffb547;--cyan:#5cf2ff;
+--f:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased}
+body{line-height:1.7;font-size:15px}
+a{color:inherit}
+header.top{max-width:1240px;margin:0 auto;padding:72px 28px 28px}
+h1{font-weight:300;font-size:34px;letter-spacing:.08em;margin:0 0 10px}
+h1 b{font-weight:600}
+h1 span{color:var(--dim);font-weight:300;letter-spacing:.2em;font-size:.7em;margin-left:.3em}
+.lede{color:var(--dim);max-width:760px;margin:0}
+.lede em{font-style:normal;color:var(--ink)}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:13px;color:var(--dim)}
+nav.toc a{text-decoration:none;border-bottom:1px solid var(--faint)}
+nav.toc a:hover{color:var(--ink)}
+.bar{position:sticky;top:0;z-index:10;background:rgba(11,12,14,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1240px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:16px;font-size:13px;color:var(--dim)}
+.bar .in .sp{flex:1}
+button.tog{font-family:var(--f);font-size:13px;color:var(--ink);background:transparent;border:1px solid #2c3038;border-radius:999px;padding:5px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:border-color .2s,background .2s}
+button.tog:hover{border-color:#4b515b}
+button.tog i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#7d8590;transition:background .25s,box-shadow .25s}
+button.tog.on i{background:#ff9a2e;box-shadow:0 0 8px #ff7a1e}
+button.tog kbd{font-family:var(--f);font-size:11px;color:var(--dim);border:1px solid #2c3038;border-radius:4px;padding:0 5px}
+main{max-width:1240px;margin:0 auto;padding:0 28px 120px}
+section.part{margin-top:84px}
+section.part>h2{font-weight:400;font-size:21px;letter-spacing:.06em;margin:0 0 6px}
+section.part>h2 small{color:var(--dim);font-size:13px;margin-left:10px;letter-spacing:0}
+section.part>p.intro{color:var(--dim);margin:0 0 26px;max-width:780px}
+figure.paint{margin:0 0 64px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;background:#050607;overflow:hidden;border-radius:2px}
+.frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .45s ease}
+.frame canvas.th{opacity:0}
+.frame.thermal canvas.th{opacity:1}
+.frame.thermal canvas.vi{opacity:0}
+.frame .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:13px;letter-spacing:.2em}
+.frame .ftog{position:absolute;right:12px;bottom:12px;background:rgba(10,11,13,.6)}
+figcaption{display:grid;grid-template-columns:170px 1fr;gap:4px 26px;margin-top:16px}
+figcaption .ch{color:var(--dim);font-size:13px;letter-spacing:.08em}
+figcaption .ch b{display:block;color:var(--ink);font-weight:500;font-size:19px;letter-spacing:.04em;margin-top:2px}
+figcaption .ch span{display:block;margin-top:2px}
+figcaption .tx p{margin:0 0 6px;max-width:820px}
+figcaption .tx p.th{color:#e8a46a}
+figcaption .tx p.th::before{content:"热读　";color:#9a6a44;font-size:12px}
+figcaption .tx p.pl::before{content:"玩家　";color:var(--faint);font-size:12px}
+.wide{position:relative;width:100%;background:#050607;overflow:hidden}
+.wide canvas{width:100%;display:block}
+.wide canvas.th{position:absolute;inset:0;opacity:0;transition:opacity .45s}
+.wide.thermal canvas.th{opacity:1}
+.wide .ftog{position:absolute;right:12px;top:12px;background:rgba(10,11,13,.6)}
+.robots{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.rcard{background:#0e1013;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.rcard canvas{width:100%;display:block;aspect-ratio:600/380}
+.rcard .meta{padding:10px 16px 14px;font-size:13px;color:var(--dim)}
+.rcard .meta b{color:var(--ink);font-weight:500;font-size:16px;margin-right:10px}
+.rcard .meta .sw{display:inline-flex;gap:6px;vertical-align:middle;margin-left:4px}
+.rcard .meta .sw i{display:inline-block;width:22px;height:8px;border-radius:4px}
+.script{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.sw12{background:#0e1013;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.sw12 canvas{width:100%;display:block;aspect-ratio:3/2}
+.sw12 .chips{display:flex;height:16px}
+.sw12 .chips i{flex:1}
+.sw12 .m{padding:8px 10px 10px;font-size:12px;color:var(--dim);line-height:1.5}
+.sw12 .m b{display:block;color:var(--ink);font-weight:500;font-size:14px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px;font-size:13px;color:var(--dim)}
+.rules div{border-top:1px solid var(--line);padding-top:10px}
+.rules b{color:var(--ink);font-weight:500;display:block;margin-bottom:4px}
+.tlist{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 18px;font-size:13px;color:var(--dim);margin-top:10px}
+.tlist span{display:flex;justify-content:space-between;border-bottom:1px dotted #22262c}
+.tlist span em{font-style:normal;color:var(--ink)}
+footer{max-width:1240px;margin:0 auto;padding:30px 28px 60px;color:var(--faint);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:820px){
+  header.top{padding:40px 18px 18px} h1{font-size:25px}
+  main{padding:0 14px 80px} .bar .in{padding:8px 14px;gap:10px} .bar .in .hint{display:none}
+  figcaption{grid-template-columns:1fr;gap:6px}
+  .robots{grid-template-columns:1fr}
+  .script{grid-template-columns:repeat(2,1fr)}
+  .rules{grid-template-columns:1fr}
+  .tlist{grid-template-columns:repeat(2,1fr)}
+  .frame .ftog{right:8px;bottom:8px;padding:3px 10px;font-size:12px}
+  .wide{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .wide canvas,.wide canvas.th{width:1000px;max-width:none}
+  .wide canvas.th{right:auto}
+  .wide .ftog{position:sticky;left:8px;top:8px;float:left;margin:8px}
+  section.part{margin-top:56px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><b>齐声</b> <span>CHORUS</span> · 概念美术</h1>
+  <p class="lede">南埠，2045 年。城市因为高温在夜里运转。这里的每一幅画都画了两遍：一遍是眼睛看到的，一遍是<em>热读</em>看到的。霓虹和标语在热读里消失，人、灶台和机器却亮起来。<em>信息可以伪造，能量不能。</em></p>
+  <nav class="toc"><a href="#scenes">一 · 场景十幅</a><a href="#lineup">二 · 人物阵容</a><a href="#robots">三 · 机器人图鉴</a><a href="#script">四 · 色彩脚本</a></nav>
+</header>
+<div class="bar"><div class="in"><span>全部画面</span><button class="tog" id="gtog" type="button"><i></i><span>切换热读</span><kbd>T</kbd></button><span class="sp"></span><span class="hint">所有画面均由代码实时绘制 · 滚动到画面时才渲染</span></div></div>
+<main>
+<section class="part" id="scenes">
+  <h2>一 · 场景十幅<small>可见光 / 热读 同构图</small></h2>
+  <p class="intro">每一幅都用同一套构图画两遍。热读按真实温度着色：铁虹色板，24 °C 以下为黑，60 °C 以上泛白。准星处的读数直接取自画面里的温度场。</p>
+  <div id="scene-list"></div>
+</section>
+<section class="part" id="lineup">
+  <h2>二 · 人物阵容<small>十六人 · 按身高比例</small></h2>
+  <p class="intro">剪影先于脸。每个人有一个可辨的轮廓、一个标志色，以及一个只有热读才看得见的“热征”。</p>
+  <div class="wide" id="lineup-wrap"><canvas class="vi" width="1600" height="820"></canvas><canvas class="th" width="1600" height="820"></canvas><button class="tog ftog" type="button"><i></i><span>热读</span></button></div>
+</section>
+<section class="part" id="robots">
+  <h2>三 · 机器人图鉴<small>十种 · 形态服从功能</small></h2>
+  <p class="intro">它们从不伤人。只有在人类空间里工作的机器才做成人形。眼灯只有三种状态：青色巡逻，琥珀色怀疑，粉色交涉。没有红色。</p>
+  <div class="robots" id="robot-list"></div>
+</section>
+<section class="part" id="script">
+  <h2>四 · 色彩脚本<small>第0–11章</small></h2>
+  <p class="intro">从湿漉漉的霓虹夜，到漂白的正午、风暴、无菌的粉彩、彻底的黑，最后是黎明。每格标出主光源和 4–5 个主色。</p>
+  <div class="script" id="script-list"></div>
+  <div class="rules">
+    <div><b>可见光</b>夜景以低饱和的蓝灰为底，霓虹只占画面很小的面积，暖光只给人和食物。白天不是“明亮”，是“过曝”。</div>
+    <div><b>热读</b>温度画在独立的温度层上，再统一映射。霓虹约 33 °C，几乎和墙一样；人 34.5 °C、电池 40 °C、灶台 78 °C 会自己亮起来。</div>
+    <div><b>「平」与陆遥</b>细的冷灰字是系统给出的结论：「正常」「合规 ✓」。暖琥珀色的手写是陆遥自己写的。两种字从不混用。</div>
+  </div>
+  <div class="tlist" id="tlist"></div>
+</section>
+</main>
+<footer>齐声 CHORUS · 概念美术 · 程序化绘制，无外部资源</footer>
+<script>
+/*JS*/
+</script>
+</body>
+</html>

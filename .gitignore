@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+__pycache__/
+
+# Godot editor cache (rebuilt on import)
+.godot/
+
+# Unreal build output (regenerated on build)
+Chorus/Binaries/
+Chorus/Intermediate/
+Chorus/Saved/
+Chorus/DerivedDataCache/
+Chorus/.vs/
+*.xcworkspace/

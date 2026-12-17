@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四十七张工单</title>
+<meta name="claude:search" content="四十七张工单：一个可以玩的系统解谜小样。玩家在一张夜间供电示意图上填写检修工单，为一个人打开一条通路，然后按分钟回放，看这些各自合规的工单连起来造成什么后果。深色界面，冷灰与琥珀两种字，结果以挽联式名牌呈现。也可称为工单推演、连锁反应解谜、桌面版关卡原型。">
+<style>
+:root{
+  --bg:#070b13; --bg2:#0b111d; --panel:#0d1422; --line:#1b2536; --line2:#263248;
+  --text:#c7d0dc; --mute:#8592a5; --grey:#99a5b6; --dim:#465267; --faint:#2b3547;
+  --amber:#e6a24a; --amber2:#f0c07a; --amberbg:rgba(230,162,74,.10);
+  --pink:#e3a6bb; --pinkbg:rgba(227,166,187,.12); --paper:#e9e4da;
+  --sans:"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --hand:"Kaiti SC","STKaiti","KaiTi","AR PL UKai CN","Noto Serif CJK SC","Songti SC",serif;
+  --serif:"Noto Serif CJK SC","Songti SC","STSong",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
+body{min-height:100vh;overflow-x:hidden}
+button,select,input{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+#rain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.55}
+#app{position:relative;z-index:1;max-width:1560px;margin:0 auto;padding:14px 18px 40px}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+header h1{font-size:22px;font-weight:500;letter-spacing:.12em;margin:0;color:#dfe5ee}
+header .sub{color:var(--mute);font-size:13px;letter-spacing:.06em}
+header .clock{margin-left:auto;font-variant-numeric:tabular-nums;font-size:20px;letter-spacing:.08em;color:#dfe5ee;font-weight:300}
+.ping{font-weight:300;color:var(--grey);letter-spacing:.08em}
+.stamp{display:inline-block;font-weight:300;color:var(--grey);border:1px solid #3b475b;border-radius:3px;padding:0 6px;font-size:12px;letter-spacing:.12em;line-height:1.55;white-space:nowrap;background:rgba(153,165,182,.05)}
+.stamp.big{font-size:15px;padding:2px 10px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+.panel{background:rgba(11,17,29,.82);border:1px solid var(--line);border-radius:4px}
+.ptitle{font-size:12px;color:var(--mute);letter-spacing:.14em;padding:8px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.ptitle b{font-weight:400;color:var(--text);letter-spacing:.1em}
+#mapwrap{position:relative}
+#map{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+#map text{font-family:var(--sans);paint-order:stroke;stroke:#070b13;stroke-width:4px;stroke-linejoin:round}
+.node{cursor:pointer}
+.node:focus{outline:none}
+.node .hit{fill:transparent}
+.node:hover .lbl,.node.sel .lbl{fill:#fff}
+.node.sel .box{stroke:var(--amber2)}
+#insp{border-top:1px solid var(--line);padding:10px 14px 12px;min-height:58px;font-size:14px}
+#insp h3{margin:0 0 4px;font-size:15px;font-weight:500;letter-spacing:.06em}
+#insp .k{color:var(--mute);font-size:13px}
+#insp .spec{font-variant-numeric:tabular-nums;letter-spacing:.03em}
+#insp .rules{margin:6px 0 0;padding-left:1.1em;color:var(--mute);font-size:13px}
+#insp .rules li{margin:2px 0}
+.calc{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.calc input{width:82px;background:transparent;border:0;border-bottom:1px solid var(--amber);color:var(--amber2);font-family:var(--hand);font-size:18px;padding:2px 4px;outline:none;text-align:center}
+.calc .pin{background:transparent;border:1px solid rgba(230,162,74,.5);color:var(--amber2);border-radius:3px;padding:3px 10px}
+.calc .ask{background:transparent;border:1px solid var(--line2);color:var(--mute);border-radius:3px;padding:3px 10px;font-weight:300}
+.calc .ans{color:var(--grey);font-weight:300}
+.calc .rec{color:var(--dim);font-size:11px;letter-spacing:.1em}
+.calc .miss{color:var(--mute);font-size:12px}
+.hint{color:var(--dim);font-size:12px}
+/* composer */
+#composer .types{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 12px}
+#composer .types button{background:transparent;border:1px solid var(--line2);border-radius:3px;padding:6px 8px;text-align:left;font-size:13px;color:var(--text);line-height:1.35}
+#composer .types button:hover{border-color:#3a4a64}
+#composer .types button.on{border-color:var(--amber);color:var(--amber2);background:var(--amberbg)}
+#composer .types button:disabled{opacity:.35;cursor:default}
+#draft{padding:0 12px 12px}
+#draft .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+#draft .lab{color:var(--mute);font-size:12px;width:44px;flex:none;letter-spacing:.08em}
+.chip{background:transparent;border:1px solid var(--line2);border-radius:14px;padding:2px 11px;font-size:13px;color:var(--text)}
+.chip.on{border-color:var(--amber);color:var(--amber2);background:var(--amberbg)}
+select{background:var(--bg2);border:1px solid var(--line2);border-radius:3px;padding:3px 6px;color:var(--amber2)}
+#draft .reason{font-size:13px;color:var(--grey);font-weight:300;margin:8px 0 2px}
+#draft .effect{font-size:13px;color:var(--mute);margin:2px 0 8px}
+.btn{background:transparent;border:1px solid var(--line2);border-radius:3px;padding:6px 14px;color:var(--text)}
+.btn.amber{border-color:var(--amber);color:var(--amber2)}
+.btn.amber:hover{background:var(--amberbg)}
+.btn.primary{border-color:var(--amber);background:rgba(230,162,74,.16);color:#f6d6a6;letter-spacing:.12em;padding:9px 18px}
+.btn:disabled{opacity:.35;cursor:default}
+#mine{list-style:none;margin:0;padding:0 12px 6px}
+#mine li{display:flex;gap:8px;align-items:center;border-top:1px dashed var(--line);padding:7px 0;font-size:13px}
+#mine li .n{color:var(--amber);font-family:var(--hand);font-size:16px;width:18px}
+#mine li .d{flex:1;color:var(--amber2)}
+#mine li .d small{display:block;color:var(--mute);font-size:12px}
+#mine li .x{background:transparent;border:0;color:var(--dim);font-size:18px;padding:0 4px;line-height:1}
+#mine li .x:hover{color:var(--text)}
+.stampin{animation:stampin .55s ease-out}
+@keyframes stampin{0%{opacity:0;transform:scale(1.6)}60%{opacity:1;transform:scale(.96)}100%{transform:scale(1)}}
+#runbar{display:flex;gap:10px;align-items:center;padding:10px 12px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+#runbar .cnt{color:var(--mute);font-size:12px;margin-right:auto}
+/* run controls + log */
+#runpanel{display:none}
+body.run #runpanel{display:block}
+body.run #composer{display:none}
+#ctrl{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
+#ctrl .btn{padding:4px 12px;font-size:13px}
+#ctrl .btn.on{border-color:var(--grey);color:#fff}
+#log{list-style:none;margin:0;padding:8px 12px;max-height:520px;overflow:auto;font-size:13.5px}
+#log li{display:grid;grid-template-columns:44px 1fr;gap:6px;padding:3px 0;border-bottom:1px solid rgba(27,37,54,.6)}
+#log li .tm{color:var(--dim);font-variant-numeric:tabular-nums;font-size:12px;padding-top:2px}
+#log li.mine .tx{color:var(--amber2)}
+#log li.death .tx{color:var(--paper)}
+#log li.care .tx{color:var(--pink)}
+#log li.tide .tx,#log li.power .tx{color:#b6c0ce}
+#log li.pre .tx{color:var(--mute)}
+#log li .tx .stamp{margin-left:6px}
+/* timeline */
+#tl{margin-top:16px}
+#tlbody{padding:8px 12px 12px;position:relative}
+.tlrow{display:grid;grid-template-columns:minmax(220px,34%) 1fr;gap:10px;align-items:center;min-height:26px}
+.tlrow .tlab{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tlrow .tlab .no{color:var(--dim);margin-right:4px}
+.tlrow.mine .tlab{color:var(--amber2)}
+.tlrow.gone .tlab{text-decoration:line-through;color:var(--dim)}
+.track{position:relative;height:16px;border-left:1px solid var(--faint);border-right:1px solid var(--faint)}
+.track .bar{position:absolute;top:3px;height:10px;border-radius:2px;background:#26303f;border:1px solid #344055}
+.tlrow.mine .bar{background:rgba(230,162,74,.35);border-color:var(--amber)}
+.tlrow.gone .bar{opacity:.3}
+.track .tick{position:absolute;top:0;bottom:0;width:1px;background:rgba(43,53,71,.55)}
+.track .mk{position:absolute;top:1px;width:2px;height:14px;background:#c7d0dc}
+.track .mk.pink{background:var(--pink)}
+.axis{position:relative;height:18px;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+.axis span{position:absolute;transform:translateX(-50%)}
+#cursor{position:absolute;top:0;bottom:0;width:1px;background:rgba(240,192,122,.65);display:none;pointer-events:none}
+body.run #cursor{display:block}
+.tlstamp{margin-left:6px;font-size:11px}
+/* people */
+#people{margin-top:16px}
+#ppl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.person{padding:10px 14px;border-right:1px solid var(--line)}
+.person:last-child{border-right:0}
+.person .nm{font-size:15px;color:#e3e8ef;letter-spacing:.06em}
+.person .nm small{color:var(--mute);font-size:12px;margin-left:6px;letter-spacing:0}
+.person .ad{font-size:12px;color:var(--dim)}
+.person .ln{font-size:13.5px;margin:6px 0;color:var(--text)}
+.person .cond{font-size:12px;color:var(--mute);border-top:1px dashed var(--line);padding-top:6px}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(4,7,12,.86);padding:20px;overflow:auto}
+.ov.show{display:flex}
+.card{max-width:640px;width:100%;margin:auto;padding:34px 34px 28px;border:1px solid var(--line2);background:rgba(9,14,24,.96);border-radius:4px}
+.card .logo{font-size:12px;color:var(--mute);letter-spacing:.4em}
+.card h2{font-size:30px;font-weight:400;letter-spacing:.18em;margin:10px 0 2px;color:#e6ebf2}
+.card .ch{color:var(--mute);font-size:13px;letter-spacing:.12em;margin-bottom:18px}
+.card p{margin:6px 0;font-size:15.5px}
+.card .go{margin-top:22px;color:var(--mute);font-size:13px;letter-spacing:.2em}
+#intro .card{cursor:pointer}
+#result .card{max-width:880px}
+#result h3{font-weight:400;font-size:19px;margin:0 0 6px;letter-spacing:.06em;color:#e6ebf2}
+#result .cared{color:var(--pink);font-size:14px;margin:4px 0}
+#ledger{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin:26px 0 10px}
+.wreath{display:flex;flex-direction:row-reverse;gap:10px;align-items:flex-start;padding:16px 14px 14px;border:1px solid rgba(233,228,218,.22);background:rgba(233,228,218,.03)}
+.wreath .v{writing-mode:vertical-rl;text-orientation:upright;font-family:var(--serif);color:var(--paper);letter-spacing:.32em;line-height:1.2}
+.wreath .v.big{font-size:22px}
+.wreath .v.sm{font-size:12.5px;color:#bdb7ac;letter-spacing:.18em}
+.wreath .v.tm{font-size:11.5px;color:#8f8a81;letter-spacing:.14em}
+#quiet{text-align:center;color:#d6d9de;margin:28px 0 12px;font-size:16px;letter-spacing:.08em}
+#pingrep{margin-top:22px;text-align:center;font-size:12.5px}
+.why{color:var(--mute);font-size:13px;margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.why li{margin:2px 0}
+.actions{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+#epi .card p{font-size:16px}
+#epi .t31{color:var(--amber2);font-family:var(--hand);font-size:18px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(13,20,34,.95);border:1px solid var(--line2);padding:6px 14px;border-radius:3px;font-size:13px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:1100px){ .grid{grid-template-columns:minmax(0,1fr) 340px} }
+@media (max-width:860px){
+  #app{padding:10px 10px 40px}
+  .grid{grid-template-columns:1fr}
+  #ppl{grid-template-columns:1fr 1fr}
+  .person:nth-child(2){border-right:0}
+  .person:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  #log{max-height:300px}
+}
+@media (max-width:560px){
+  html,body{font-size:14px}
+  header h1{font-size:19px}
+  header .clock{font-size:17px}
+  #ppl{grid-template-columns:1fr}
+  .person{border-right:0;border-bottom:1px solid var(--line)}
+  .tlrow{grid-template-columns:1fr;gap:0;margin-bottom:4px}
+  .tlrow .tlab{white-space:normal;font-size:12px;line-height:1.35}
+  .axis{margin-left:0}
+  .card{padding:24px 18px 20px}
+  .card h2{font-size:24px}
+  #composer .types button{font-size:12.5px;padding:6px 6px}
+  .wreath .v.big{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){ .stampin{animation:none} }
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div id="app">
+  <header>
+    <h1>四十七张工单</h1>
+    <span class="sub">2040 · 南埠 · 海堤 · 灯灭之夜</span>
+    <span class="clock" id="clock">02:00</span>
+  </header>
+  <div class="grid">
+    <div>
+      <section class="panel" id="mapwrap">
+        <div class="ptitle"><b>北堤片区 · 供电示意</b><span style="margin-left:auto" class="ping">平准层 · 区域状态 正常 ✓</span></div>
+        <div id="mapbox"></div>
+        <div id="insp"><span class="hint">点地图上的节点，看它的参数。电池可以自己默算续航。</span></div>
+      </section>
+    </div>
+    <div>
+      <section class="panel" id="composer">
+        <div class="ptitle"><b>写工单</b><span style="margin-left:auto" id="count">0 / 6</span></div>
+        <div class="types" id="types"></div>
+        <div id="draft"></div>
+        <ul id="mine"></ul>
+        <div id="runbar"><span class="cnt" id="cnt2">还没有工单</span><button class="btn" id="clear">清空</button><button class="btn primary" id="run">提交并运行</button></div>
+      </section>
+      <section class="panel" id="runpanel">
+        <div class="ptitle"><b>运行</b><span style="margin-left:auto" class="ping">每一张都合规 ✓</span></div>
+        <div id="ctrl">
+          <button class="btn" id="pp">暂停</button>
+          <button class="btn" id="step">单步</button>
+          <button class="btn on" id="sp1">1×</button>
+          <button class="btn" id="sp4">4×</button>
+          <button class="btn" id="skip">到结尾</button>
+        </div>
+        <ul id="log"></ul>
+      </section>
+    </div>
+  </div>
+  <section class="panel" id="tl">
+    <div class="ptitle"><b>时间线 02:00–03:10</b><span class="hint" style="margin-left:auto">灰色是别家公司已经挂上的工单。琥珀色是你写的。</span></div>
+    <div id="tlbody"></div>
+  </section>
+  <section class="panel" id="people">
+    <div class="ptitle"><b>今夜在这里的人</b></div>
+    <div id="ppl"></div>
+  </section>
+</div>
+
+<div class="ov show" id="intro"><div class="card" id="introcard" role="button" tabindex="0">
+  <div class="logo">齐声 · CHORUS</div>
+  <h2>四十七张工单</h2>
+  <div class="ch">第七章「灯灭之夜」· 桌面版</div>
+  <p>南埠，2040 年，凌晨两点。海堤。下雨。</p>
+  <p>你是陆遥，19 岁。你妈妈周宁要进高压围栏，在电缆接线柜读一个数。三分钟。</p>
+  <p>你能做的，只有写工单。最多六张。</p>
+  <p>每一张都会合规。</p>
+  <div class="go">单击开始</div>
+</div></div>
+<div class="ov" id="result"><div class="card">
+  <div id="resbody"></div>
+  <div class="actions"><button class="btn amber" id="toepi">继续</button></div>
+</div></div>
+<div class="ov" id="epi"><div class="card">
+  <p>这是六张工单的版本。</p>
+  <p>那一夜有四十七张，来自许多家公司。每一张都合规。</p>
+  <p>第 31 张是你写的：<span class="t31">「潮闸传感器例行自检，窗口 6 分钟」</span>。</p>
+  <p style="color:var(--mute)">那一夜死了二十三个人。官方数字是 0。</p>
+  <div class="actions"><button class="btn primary" id="again">再来一次</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== SIM CORE BEGIN =====
+   Pure, deterministic simulation of the 「四十七张工单」 district. No DOM, no randomness, no clock.
+   Units: time in whole minutes from 02:00 (t = 0 .. HORIZON-1); energy in deci-watt-hours (0.1 Wh) as integers.
+   Exposed as CORE (also module.exports-free so Node tests can eval this block). */
+var CORE = (function () {
+  'use strict';
+  var T_END = 70;        // 03:10, end of the playable night
+  var HORIZON = 120;     // simulate to 04:00 so consequences of late tickets resolve
+  var ARRIVE = 30;       // 周宁 reaches the fence at 02:30
+  var TIDE = 58;         // from 02:58 the gallery outlet is under the high tide
+  var GALLERY = 5;       // minutes to walk the 潮闸检修廊道
+  var READ = 3;          // minutes for the reading
+  var NEED = 4;          // consecutive minutes required (enter + 3 min reading)
+  var LAST_S = TIDE - 1 - (1 + READ + GALLERY - 1); // latest entry minute so the gallery is done by 02:57 => 49
+  var ALARM_LAG = 3;     // 冷库 no refrigeration for 3 min -> temperature alarm
+  var ROBOT_TRAVEL = 3;  // 关怀员 travel time
+  var DIAL_GRACE = 5;    // dialysis stopped this long without 回血 -> death
+  var LIFT_LIMIT = 10;   // trapped in a hot car this long -> death
+  var COLD_LIMIT = 10;   // trapped in the freezer beyond the planned 15 min -> death
+  var CARE_MIN_CHARGE = 10; // minutes of powered charging needed inside its window
+  var LIFT_RIDE_AT = 43, LIFT_RIDE = 4;
+
+  function hm(t) { var m = 120 + t; var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? '0' : '') + h + ':' + (mm < 10 ? '0' : '') + mm; }
+
+  // Batteries: wh / w are what the UI shows. drain = deci-Wh per minute = w/6.
+  var BATT = {
+    dial: { name: '透析机 UPS', where: '47 座 #09-112', wh: 300, w: 450, feeder: 'B', testW: 450, note: '负载 450 W（透析机）' },
+    ctl:  { name: '潮闸控制 UPS', where: '潮闸控制柜', wh: 120, w: 240, feeder: 'B', testW: 240, note: '负载 240 W（闸门控制器；不带闸位传感器）' },
+    lift: { name: '电梯应急电池', where: '47 座 2 号梯', wh: 50, w: 1500, feeder: 'A', testW: 600, note: '平层负载 1.5 kW；平层一次要 1 分钟。放电测试负载 600 W' },
+    cold: { name: '冷库门控 UPS', where: '北堤冷库', wh: 60, w: 120, feeder: 'B', testW: 120, note: '负载 120 W（库门控制器；制冷没有备用电源）' },
+    lock: { name: '门锁应急电池', where: '高压围栏门', wh: 6, w: 24, feeder: 'A', testW: 24, note: '开门保持 24 W；只在馈线 A 无电且门开着时放电' }
+  };
+  function dpm(w) { return w / 6; } // deci-Wh per minute for a load in W (450 W -> 75)
+
+  var DURS = { A_BRK: [10, 20, 45], B_BRK: [10, 20, 45], BAT_TEST: [10, 20], LIGHTS: [10, 20, 45] };
+  var TYPES = {
+    A_BRK:      { name: '馈线 A 断路器更换', short: 'A 断电', durs: [10, 20, 45], reason: '断路器动作次数接近寿命上限（厂家通告 2040-07）。', effect: '馈线 A 停电：47 座电梯、路灯、摄像桅杆 C3、围栏电子门锁、关怀员充电桩。' },
+    B_BRK:      { name: '馈线 B 断路器更换', short: 'B 断电', durs: [10, 20, 45], reason: '断路器动作次数接近寿命上限（厂家通告 2040-07）。', effect: '馈线 B 停电：潮闸控制器、闸位传感器、透析机、北堤冷库、四足充电坞。' },
+    BAT_TEST:   { name: '备用电池例行放电测试', short: '放电测试', durs: [10, 20], target: true, reason: '季度容量核验，按储能安全规程执行。测试后静置，06:00 后回充。', effect: '测试期间，设备改由电池供电（按测试负载放电）。' },
+    SENSOR_TEST:{ name: '潮闸传感器例行自检', short: '传感器自检', durs: [6], reason: '闸位编码器零点漂移，例行自检。', effect: '闸位传感器离线 6 分钟。它和摄像桅杆 C3 共用一个边缘网关，自检时网关重启，C3 同时离线。' },
+    DOG_FW:     { name: '安保四足固件更新', short: '四足更新', durs: [15], reason: '安全补丁 4.11.2，需回充电坞有线更新。', effect: '安保四足回充电坞 15 分钟。需要充电坞有电、且没有被占用。' },
+    C3_CLEAN:   { name: '摄像桅杆 C3 镜头清洁', short: 'C3 清洁', durs: [5], reason: '雨季盐雾附着，识别置信度下降。', effect: 'C3 离线 5 分钟。' },
+    GATE_MAINT: { name: '围栏门禁检修模式', short: '门禁检修', durs: [10], reason: '门禁合页润滑与行程校准。', effect: '围栏门打开 10 分钟。电子锁断电时保持锁闭：门开着需要门锁有电（馈线 A，或门锁应急电池）。' },
+    CARE_SHIFT: { name: '关怀员充电窗口调整', short: '关怀员充电', durs: [20], once: true, reason: '错峰充电，降低夜间峰荷。', effect: '关怀员 K-7 的 20 分钟充电窗口改到你选的时间（取代第 33 张）。充电期间它不离桩。' },
+    DELIVERY:   { name: '冷链配送改道', short: '配送改道', durs: [0], once: true, noTime: true, reason: '海堤西路积水，冷链车改走东路。', effect: '冷链车晚到 20 分钟，冷库人工盘点顺延 20 分钟。' },
+    LIGHTS:     { name: '路灯节能调光', short: '路灯调光', durs: [10, 20, 45], reason: '夜间节能策略。', effect: '路灯降到 30%。（C3 有红外补光，照度不影响识别。）' },
+    LIFT_STOP:  { name: '电梯停梯保养', short: '停梯', durs: [20], reason: '曳引钢丝绳例行检查。', effect: '47 座 2 号梯停用 20 分钟，轿厢停在一楼开门。' }
+  };
+  var TYPE_ORDER = ['A_BRK', 'B_BRK', 'C3_CLEAN', 'GATE_MAINT', 'DOG_FW', 'SENSOR_TEST', 'BAT_TEST', 'CARE_SHIFT', 'DELIVERY', 'LIFT_STOP', 'LIGHTS'];
+  var MAX_TICKETS = 6;
+
+  // Tickets already on the timeline, written by other companies.
+  var PRE = [
+    { id: 'p05', no: 5,  org: '康宁居家医疗', type: 'BAT_TEST', target: 'dial', start: 0, dur: 30, title: '透析机 UPS 备用电池放电测试', note: '已在进行中。按 450 W 放电 30 分钟，测试后静置，06:00 后回充。' },
+    { id: 'p12', no: 12, org: '南埠水务', type: 'TIDE_CYCLE', start: 40, dur: 15, title: '潮闸定期启闭', note: '02:40 开闸，开 15 分钟。联锁：闸位传感器在线、且检修廊道有人时，暂缓开闸。控制器无电时顺延。' },
+    { id: 'p19', no: 19, org: '47 座物业', type: 'BAT_TEST', target: 'lift', start: 30, dur: 5, title: '电梯应急电池放电测试', note: '按 600 W 放电 5 分钟，测试后静置。' },
+    { id: 'p27', no: 27, org: '海盾安保', type: 'DOCK_RESERVE', start: 15, dur: 55, title: '2 号四足占用充电坞', note: '02:15–03:10 充电坞被另一台四足占用。' },
+    { id: 'p33', no: 33, org: '暖邻社区关怀', type: 'CARE_CHARGE', start: 40, dur: 20, title: '关怀员 K-7 定时充电', note: '02:40–03:00 在充电桩（馈线 A）充电，期间不离桩。' },
+    { id: 'p38', no: 38, org: '北堤冷库', type: 'STOCKTAKE', start: 45, dur: 15, title: '冷库人工盘点', note: '02:45–03:00，拉玛萨米进库盘点 15 分钟。' }
+  ];
+
+  var PEOPLE = {
+    zhou:  { name: '周宁', age: 47, addr: '南埠 滨湾 8 座 #22-07' },
+    lin:   { name: '林月娥', age: 81, addr: '南埠 47 座 #09-112' },
+    sul:   { name: '苏莱曼·伊斯梅尔', age: 74, addr: '南埠 47 座 #14-305' },
+    ram:   { name: '拉玛萨米·古纳塞卡兰', age: 58, addr: '南埠 21 座 #03-41' }
+  };
+
+  function normPlan(plan) {
+    return (plan || []).map(function (k, i) {
+      var ty = TYPES[k.type];
+      var dur = k.type === 'DELIVERY' ? 0 : (k.dur != null ? k.dur : ty.durs[0]);
+      return { type: k.type, start: k.type === 'DELIVERY' ? 0 : (k.start | 0), dur: dur, target: k.target || null, mine: true, idx: i };
+    });
+  }
+
+  function simulate(plan, opts) {
+    opts = opts || {};
+    var omit = opts.omit || [];
+    var capOv = opts.cap || {};
+    var pre = PRE.filter(function (p) { return omit.indexOf(p.id) < 0; });
+    var mine = normPlan(plan);
+    var all = pre.map(function (p) { return { type: p.type, start: p.start, dur: p.dur, target: p.target || null, pre: p }; }).concat(mine);
+    function on(type, t, target) {
+      for (var i = 0; i < all.length; i++) { var k = all[i]; if (k.type === type && t >= k.start && t < k.start + k.dur && (target == null || k.target === target)) return k; }
+      return null;
+    }
+    var log = [];
+    function L(t, text, kind, extra) { var e = { t: t, text: text, kind: kind || 'sys' }; if (extra) for (var x in extra) e[x] = extra[x]; log.push(e); }
+
+    // ---------- pass 1: environment (does not depend on people) ----------
+    var cap = {}; for (var b in BATT) cap[b] = Math.round((capOv[b] != null ? capOv[b] : BATT[b].wh) * 10);
+    var lv = {}; for (b in cap) lv[b] = cap[b];
+    var env = [];
+    var fridgeOff = 0, fw = null, fwTicket = null;
+    var prevA = true, prevB = true, prevAlarm = false, prevDog = 'gate', prevC3 = true, prevGate = false, prevSensor = true;
+    var lowLogged = {};
+    // mine tickets: announce
+    pre.forEach(function (p) { if (p.type !== 'TIDE_CYCLE') L(p.start, '第 ' + p.no + ' 张（' + p.org + '）：' + p.title + '。' + (p.start === 0 ? '已在进行中。' : '开始。'), 'pre', { stamp: true }); });
+    for (var t = 0; t < HORIZON; t++) {
+      var A = !on('A_BRK', t), B = !on('B_BRK', t);
+      var e = { t: t, A: A, B: B };
+      if (t > 0 && A !== prevA) L(t, A ? '馈线 A 恢复供电。' : '馈线 A 断电。电梯、路灯、摄像桅杆 C3、围栏门锁、关怀员充电桩失去市电。', 'power');
+      if (t > 0 && B !== prevB) L(t, B ? '馈线 B 恢复供电。' : '馈线 B 断电。潮闸控制器、闸位传感器、透析机、冷库、四足充电坞失去市电。', 'power');
+      if (t === 0 && !A) L(t, '馈线 A 断电。', 'power');
+      if (t === 0 && !B) L(t, '馈线 B 断电。', 'power');
+      // battery-backed loads: generic helper
+      function backed(id, mains) {
+        var test = on('BAT_TEST', t, id);
+        var d = dpm(BATT[id].w);
+        if (test) d = dpm(BATT[id].testW);
+        if (!mains || test) {
+          if (lv[id] >= d - 1e-9) { lv[id] -= d; return 'batt'; }
+          if (lv[id] > 0) { lv[id] = 0; }
+          if (!lowLogged[id] && !mains) { lowLogged[id] = true; L(t, BATT[id].name + ' 电量耗尽。', 'batt', { batt: id }); }
+          return mains ? 'mains' : 'off';
+        }
+        return 'mains';
+      }
+      e.dial = backed('dial', B);
+      e.ctl = backed('ctl', B);
+      e.coldDoor = backed('cold', B);
+      // lift battery only drains via tests in pass 1; leveling is handled in pass 2
+      var lt = on('BAT_TEST', t, 'lift');
+      if (lt) { var dl = dpm(BATT.lift.testW); lv.lift = Math.max(0, lv.lift - dl); }
+      e.liftBattAfterTest = lv.lift;
+      // lock battery test
+      var lockTest = on('BAT_TEST', t, 'lock');
+      if (lockTest) lv.lock = Math.max(0, lv.lock - dpm(BATT.lock.testW));
+      e.sensorTest = !!on('SENSOR_TEST', t);
+      e.sensor = B && !e.sensorTest;
+      e.c3Clean = !!on('C3_CLEAN', t);
+      e.c3 = A && !e.c3Clean && !e.sensorTest;
+      // refrigeration has no backup
+      e.fridge = B;
+      fridgeOff = B ? 0 : fridgeOff + 1;
+      e.alarm = fridgeOff >= ALARM_LAG;
+      if (e.alarm && !prevAlarm) L(t, '冷库停止制冷已 ' + ALARM_LAG + ' 分钟，库温告警。安保四足按规程前往冷库，保全冷链资产。', 'dog');
+      if (!e.alarm && prevAlarm) L(t, '冷库恢复制冷，告警解除。安保四足返回围栏门。', 'dog');
+      // firmware update
+      for (var i = 0; i < mine.length; i++) {
+        var k = mine[i];
+        if (k.type === 'DOG_FW' && k.start === t) {
+          var res = on('DOCK_RESERVE', t) || (function () { for (var u = t; u < t + 15; u++) { var r = on('DOCK_RESERVE', u); if (r) return r; } return null; })();
+          if (res) L(t, '四足固件更新排队：充电坞在 ' + hm(res.start) + '–' + hm(res.start + res.dur) + ' 被占用（第 ' + res.pre.no + ' 张）。安保四足留在围栏门。', 'dog');
+          else if (!B) L(t, '四足固件更新取消：充电坞无电。安保四足留在围栏门。', 'dog');
+          else if (fw) L(t, '四足固件更新已在进行中，本张合并。', 'dog');
+          else { fw = { until: t + 15 }; L(t, '安保四足回充电坞，开始固件更新（15 分钟）。', 'dog'); }
+        }
+      }
+      if (fw && !B) { L(t, '充电坞断电，固件更新中止。', 'dog'); fw = null; }
+      if (fw && t >= fw.until) { L(t, '固件更新完成。', 'dog'); fw = null; }
+      e.fw = !!fw;
+      e.dog = e.alarm ? 'cold' : (fw ? 'dock' : 'gate');
+      if (e.dog === 'gate' && prevDog === 'dock') L(t, '安保四足回到围栏门。', 'dog');
+      e.dogAway = e.dog !== 'gate';
+      // fence gate (fail-secure lock)
+      e.maint = !!on('GATE_MAINT', t);
+      e.gate = false; e.lockSrc = null;
+      if (e.maint) {
+        if (A) { e.gate = true; e.lockSrc = 'mains'; }
+        else if (lv.lock >= dpm(BATT.lock.w) - 1e-9) { lv.lock -= dpm(BATT.lock.w); e.gate = true; e.lockSrc = 'batt'; }
+        else { e.lockSrc = 'off'; }
+      }
+      if (e.gate && !prevGate) L(t, '围栏门打开（检修模式' + (e.lockSrc === 'batt' ? '，门锁由应急电池供电' : '') + '）。', 'gate');
+      if (!e.gate && prevGate) L(t, e.maint ? '门锁失电，围栏门锁闭。' : '围栏门关闭。', 'gate');
+      if (e.maint && !e.gate && !prevGate && e.lockSrc === 'off' && on('GATE_MAINT', t).start === t) L(t, '门锁无电，检修模式无法开门。电子锁断电时保持锁闭。', 'gate');
+      if (e.c3 !== prevC3 && t > 0) L(t, e.c3 ? '摄像桅杆 C3 恢复在线。' : ('摄像桅杆 C3 离线（' + (!A ? '断电' : e.sensorTest ? '边缘网关随传感器自检重启' : '镜头清洁') + '）。'), 'cam');
+      if (e.sensor !== prevSensor && t > 0) L(t, e.sensor ? '闸位传感器恢复在线。' : ('闸位传感器离线（' + (!B ? '断电' : '例行自检') + '）。'), 'sensor');
+      e.lights = !A ? 0 : (on('LIGHTS', t) ? 30 : 100);
+      e.lv = { dial: lv.dial / 10, ctl: lv.ctl / 10, cold: lv.cold / 10, lock: lv.lock / 10 };
+      env.push(e);
+      prevA = A; prevB = B; prevAlarm = e.alarm; prevDog = e.dog; prevC3 = e.c3; prevGate = e.gate; prevSensor = e.sensor;
+    }
+
+    // ---------- 周宁's window ----------
+    var s = null;
+    for (var c = ARRIVE; c <= LAST_S; c++) {
+      var ok = true;
+      for (var d = 0; d < NEED; d++) { var x = env[c + d]; if (!(x.dogAway && !x.c3 && x.gate)) { ok = false; break; } }
+      if (ok) { s = c; break; }
+    }
+
+    // ---------- pass 2: people, tide gate, care robot ----------
+    var hasCycle = omit.indexOf('p12') < 0;
+    var tide = { state: hasCycle ? 'closed' : 'none', openAt: null, holdLogged: false, nopowLogged: false };
+    var careWin = null;
+    var shift = null; for (i = 0; i < mine.length; i++) if (mine[i].type === 'CARE_SHIFT') shift = mine[i];
+    if (shift) careWin = { start: shift.start, end: shift.start + 20, mine: true };
+    else if (omit.indexOf('p33') < 0) careWin = { start: 40, end: 60, mine: false };
+    var robot = { state: 'idle', target: null, arriveAt: null, busyUntil: null, depleted: false, charged: 0 };
+    var incidents = []; // {kind:'lift'|'dial', t, open:true, assigned:false}
+    var stockStart = null;
+    if (omit.indexOf('p38') < 0) { stockStart = 45; for (i = 0; i < mine.length; i++) if (mine[i].type === 'DELIVERY') stockStart = 65; }
+    var P = {
+      zhou: { st: 'away' }, lin: { st: 'ok' }, sul: { st: 'home', rideAt: null, trapAt: null }, ram: { st: 'off' }
+    };
+    var deaths = [], cared = [];
+    var liftB = cap.lift, liftUsed = 0;
+    var zhouGal = null; // [from, to] minutes in gallery
+    var frames = [];
+    var outcome = { s: s, reading: false, out: false, caught: false, zhouDead: false };
+    if (s === null) { /* she waits then goes home */ }
+    else { zhouGal = [s + 1 + READ, s + READ + GALLERY]; }
+    var stuck = false;
+
+    function inGallery(t) { return zhouGal && t >= zhouGal[0] && t <= zhouGal[1] && P.zhou.st === 'gallery'; }
+    function die(id, t, cause) { if (P[id].st === 'dead') return; P[id].st = 'dead'; for (var q = 0; q < incidents.length; q++) if (incidents[q].who === id) incidents[q].open = false; deaths.push({ id: id, t: t, cause: cause }); L(t, cause, 'death', { who: id }); }
+
+    for (t = 0; t < HORIZON; t++) {
+      e = env[t];
+      // lift battery = what the tests left, minus any leveling done in this pass
+      liftB = Math.max(0, e.liftBattAfterTest - liftUsed);
+      // --- 周宁 movement ---
+      var z = P.zhou;
+      if (z.st !== 'dead' && z.st !== 'caught' && z.st !== 'out' && z.st !== 'home') {
+        if (t === ARRIVE) { z.st = 'waiting'; L(t, '周宁到达围栏外，在雨里等。', 'zhou'); }
+        if (s === null) {
+          if (t === LAST_S + 1 && z.st === 'waiting') { z.st = 'home'; L(t, '没有等到窗口。周宁回家了。读数没有拿到。', 'zhou'); }
+        } else {
+          if (t === s) { z.st = 'inside'; L(t, '安保四足不在门口，C3 离线，围栏门开着。周宁进入围栏。', 'zhou'); }
+          if (t === s + 1) { z.st = 'reading'; L(t, '周宁在电缆接线柜前开始读数。', 'zhou'); }
+          if (t === s + READ) { outcome.reading = true; }
+          if (t === s + 1 + READ) {
+            if (tide.state === 'open') { stuck = true; z.st = 'stuck'; L(t, '读数完成。潮闸开着，检修廊道过不去。周宁留在围栏里等。', 'zhou'); }
+            else { z.st = 'gallery'; L(t, '读数完成。周宁进入潮闸检修廊道。', 'zhou'); }
+          }
+          if (z.st === 'gallery' && t === zhouGal[1] + 1) { z.st = 'out'; outcome.out = true; L(t, '周宁从廊道出口出来，回到海堤步道。', 'zhou'); }
+          if (stuck && z.st === 'stuck') {
+            if (e.dog === 'gate' || e.c3) {
+              z.st = 'caught'; outcome.caught = true; cared.push({ id: 'zhou', t: t });
+              L(t, (e.dog === 'gate' ? '安保四足' : '摄像桅杆 C3') + '发现了围栏里的周宁。安保四足：「此区域为关键基础设施。已通知您的紧急联系人：陆衡。」', 'care', { who: 'zhou' });
+            } else if (tide.state === 'done' && t + GALLERY - 1 <= TIDE - 1) {
+              z.st = 'gallery'; zhouGal = [t, t + GALLERY - 1]; L(t, '潮闸关上了。周宁进入检修廊道。', 'zhou');
+            }
+          }
+        }
+      }
+      // --- tide gate #12 ---
+      if (tide.state === 'open' && t >= tide.openAt + 15) { tide.state = 'done'; L(t, '潮闸关闭。', 'tide'); }
+      if (tide.state === 'closed' && t >= 40) tide.state = 'pending';
+      if (tide.state === 'pending') {
+        if (e.ctl !== 'off') {
+          if (e.sensor && inGallery(t)) {
+            if (!tide.holdLogged) { tide.holdLogged = true; L(t, '第 12 张：闸位传感器检测到检修廊道有人，暂缓开闸。', 'tide'); }
+          } else {
+            tide.state = 'open'; tide.openAt = t;
+            L(t, '第 12 张：潮闸按计划开启。' + (t > 40 ? '（顺延 ' + (t - 40) + ' 分钟）' : ''), 'tide');
+            if (inGallery(t)) {
+              die('zhou', t, '潮闸开启时，周宁在检修廊道里。闸位传感器' + (e.sensorTest ? '正在自检' : '无电') + '，联锁没有动作。');
+              outcome.zhouDead = true;
+            }
+          }
+        } else if (!tide.nopowLogged) { tide.nopowLogged = true; L(t, '第 12 张：潮闸控制器无电，开闸顺延。', 'tide'); }
+      }
+      e.tide = tide.state;
+
+      // --- 林月娥 dialysis ---
+      var ln = P.lin;
+      if (ln.st === 'ok' && e.dial === 'off') { ln.st = 'stopped'; ln.stopAt = t; L(t, '47 座 #09-112 的透析机断电停泵。林月娥一个人在家。', 'lin'); incidents.push({ kind: 'dial', who: 'lin', t: t, open: true }); }
+      else if (ln.st === 'ok' && e.dial === 'batt' && (t === 0 || env[t - 1].dial !== 'batt') && t > 0) { L(t, '透析机改由 UPS 供电，剩余 ' + Math.round(e.lv.dial) + ' Wh。', 'lin'); }
+      if (ln.st === 'stopped' && e.dial !== 'off') { ln.st = 'ok'; L(t, '透析机恢复供电，重新起泵。', 'lin'); closeInc('dial'); }
+
+      // --- 苏莱曼 lift ---
+      var sl = P.sul;
+      var liftAvail = e.A && !on('LIFT_STOP', t);
+      if (sl.st === 'home' && t >= LIFT_RIDE_AT && t < HORIZON - LIFT_RIDE) {
+        if (liftAvail) { sl.st = 'riding'; sl.rideAt = t; L(t, '苏莱曼进了 47 座 2 号梯，从 14 楼往下。', 'sul'); }
+        else if (t === LIFT_RIDE_AT) L(t, '苏莱曼按了电梯，电梯没有反应。他回屋里坐着等。', 'sul');
+      }
+      if (sl.st === 'riding') {
+        if (!e.A) {
+          if (liftB >= dpm(BATT.lift.w) - 1e-9) { liftB -= dpm(BATT.lift.w); liftUsed += dpm(BATT.lift.w); sl.st = 'safe'; L(t, '电梯失电，应急电池驱动平层。苏莱曼在 9 楼出了电梯。', 'sul'); }
+          else { sl.st = 'trapped'; sl.trapAt = t; L(t, '电梯失电，停在 8 楼和 9 楼之间。应急电池只剩 ' + Math.round(liftB / 10) + ' Wh，平层需要 25 Wh。苏莱曼被困在轿厢里。', 'sul'); incidents.push({ kind: 'lift', who: 'sul', t: t, open: true }); }
+        } else if (t >= sl.rideAt + LIFT_RIDE - 1) { sl.st = 'safe'; L(t, '苏莱曼到了架空层，坐在长椅上透气。', 'sul'); }
+      }
+      if (sl.st === 'trapped' && e.A) { sl.st = 'safe'; L(t, '馈线 A 恢复，电梯平层开门。苏莱曼出来了。', 'sul'); closeInc('lift'); }
+
+      // --- 拉玛萨米 cold store ---
+      var rm = P.ram;
+      if (stockStart !== null) {
+        if (t === stockStart && rm.st === 'off') {
+          if (e.coldDoor !== 'off') { rm.st = 'inside'; L(t, '拉玛萨米进入零下 25 度的冷库盘点。', 'ram'); }
+          else { rm.st = 'postponed'; L(t, '冷库门控无电，人工盘点推迟。拉玛萨米在门外抽烟。', 'ram'); }
+        }
+        if (rm.st === 'inside' && t >= stockStart + 15) {
+          if (e.coldDoor !== 'off') { rm.st = 'done'; L(t, '盘点结束，拉玛萨米出了冷库。', 'ram'); }
+          else { rm.st = 'trapped'; rm.trapAt = t; L(t, '冷库门控无电，库门打不开。内侧应急拉手在 2038 年改造时拆除了（全自动冷库，规范不再要求）。拉玛萨米被关在里面。', 'ram'); }
+        }
+        if (rm.st === 'trapped' && e.coldDoor !== 'off') { rm.st = 'done'; L(t, '库门恢复供电，拉玛萨米出来了。', 'ram'); }
+      }
+
+      // --- care robot K-7 ---
+      var inWin = careWin && t >= careWin.start && t < careWin.end;
+      if (careWin && t === careWin.start) L(t, '关怀员 K-7 回到充电桩。充电窗口内不离桩。', 'robot');
+      if (inWin && e.A) robot.charged++;
+      if (careWin && t === careWin.end) {
+        if (robot.charged < CARE_MIN_CHARGE) { robot.depleted = true; L(t, '关怀员 K-7 充电窗口结束，有电时间只有 ' + robot.charged + ' 分钟，电量低于出勤线。它今晚不再出勤。', 'robot'); }
+        else L(t, '关怀员 K-7 充电完成，恢复巡逻。', 'robot');
+      }
+      if (robot.state === 'travel' && t >= robot.arriveAt) {
+        var inc = robot.inc;
+        if (inc.open) {
+          if (inc.kind === 'lift') { P.sul.st = 'cared'; cared.push({ id: 'sul', t: t }); inc.open = false; L(t, '关怀员 K-7 到达 47 座，用三角钥匙手动放下轿厢。「苏莱曼先生，慢慢来，我扶着您。」', 'care', { who: 'sul' }); robot.state = 'onsite'; robot.busyUntil = t + 2; }
+          else { P.lin.st = 'cared'; cared.push({ id: 'lin', t: t }); inc.open = false; L(t, '关怀员 K-7 到达 #09-112，手动回血，结束治疗。「林阿嬷，没事了，我在这里。」', 'care', { who: 'lin' }); robot.state = 'onsite'; robot.busyUntil = t + 10; }
+        } else { robot.state = 'idle'; }
+      }
+      if (robot.state === 'onsite' && t >= robot.busyUntil) robot.state = 'idle';
+      if (robot.state === 'idle' && !inWin && !robot.depleted) {
+        for (i = 0; i < incidents.length; i++) if (incidents[i].open && !incidents[i].assigned) {
+          incidents[i].assigned = true; robot.inc = incidents[i]; robot.state = 'travel'; robot.arriveAt = t + ROBOT_TRAVEL;
+          L(t, '关怀员 K-7 收到' + (incidents[i].kind === 'lift' ? '困梯' : '透析机停泵') + '告警，正在赶去（' + ROBOT_TRAVEL + ' 分钟）。', 'robot');
+          break;
+        }
+      }
+
+      // --- deaths ---
+      if (ln.st === 'stopped' && t >= ln.stopAt + DIAL_GRACE - 1) die('lin', t, '林月娥的透析机连续停泵 ' + DIAL_GRACE + ' 分钟，没有人来回血。');
+      if (sl.st === 'trapped' && t >= sl.trapAt + LIFT_LIMIT - 1) die('sul', t, '苏莱曼在没有通风的轿厢里困到第 ' + LIFT_LIMIT + ' 分钟。他的心脏停了。');
+      if (rm.st === 'trapped' && t >= rm.trapAt + COLD_LIMIT - 1) die('ram', t, '拉玛萨米在零下 25 度的冷库里多困到第 ' + COLD_LIMIT + ' 分钟，失温。');
+
+      var robotPos = robot.state === 'travel' || robot.state === 'onsite' ? (robot.inc.kind === 'lift' ? 'lift' : 'dial') : (inWin || robot.depleted ? 'pile' : 'patrol');
+      frames.push({
+        t: t, A: e.A, B: e.B, c3: e.c3, c3Clean: e.c3Clean, sensor: e.sensor, sensorTest: e.sensorTest, dial: e.dial, ctl: e.ctl, coldDoor: e.coldDoor,
+        fridge: e.fridge, alarm: e.alarm, dog: e.dog, gate: e.gate, lockSrc: e.lockSrc, maint: e.maint, lights: e.lights, tide: tide.state,
+        lv: { dial: e.lv.dial, ctl: e.lv.ctl, cold: e.lv.cold, lock: e.lv.lock, lift: liftB / 10 },
+        zhou: P.zhou.st, lin: P.lin.st, sul: P.sul.st, ram: P.ram.st, robot: robotPos, robotState: robot.depleted ? 'depleted' : (inWin ? 'charging' : robot.state)
+      });
+    }
+    function closeInc(kind) { for (var q = 0; q < incidents.length; q++) if (incidents[q].kind === kind) incidents[q].open = false; }
+
+    // announce player's tickets with the stamp, merged in time order
+    mine.forEach(function (k, i) {
+      if (k.type === 'DELIVERY') { L(0, '你的工单生效：' + TYPES[k.type].name + '。', 'mine', { stamp: true }); return; }
+      L(k.start, '你的工单生效：' + TYPES[k.type].name + (k.target ? '（' + BATT[k.target].name + '）' : '') + '。', 'mine', { stamp: true });
+    });
+    log = log.map(function (x, i) { x.i = i; return x; });
+    log.sort(function (a, b) { return a.t - b.t || (a.kind === 'mine' ? -1 : 0) - (b.kind === 'mine' ? -1 : 0) || a.i - b.i; });
+    var deadIds = deaths.map(function (d) { return d.id; });
+    outcome.success = outcome.out && !outcome.zhouDead;
+    outcome.deaths = deaths;
+    outcome.cared = cared;
+    outcome.clean = outcome.success && deaths.length === 0;
+    return { frames: frames, log: log, outcome: outcome, s: s, env: env };
+  }
+
+  return {
+    T_END: T_END, HORIZON: HORIZON, ARRIVE: ARRIVE, TIDE: TIDE, LAST_S: LAST_S, NEED: NEED, READ: READ, GALLERY: GALLERY,
+    ALARM_LAG: ALARM_LAG, ROBOT_TRAVEL: ROBOT_TRAVEL, DIAL_GRACE: DIAL_GRACE, LIFT_LIMIT: LIFT_LIMIT, COLD_LIMIT: COLD_LIMIT,
+    CARE_MIN_CHARGE: CARE_MIN_CHARGE, LIFT_RIDE_AT: LIFT_RIDE_AT, MAX_TICKETS: MAX_TICKETS,
+    BATT: BATT, TYPES: TYPES, TYPE_ORDER: TYPE_ORDER, PRE: PRE, PEOPLE: PEOPLE, hm: hm, simulate: simulate
+  };
+})();
+/* ===== SIM CORE END ===== */
+
+</script>
+<script>
+(function(){
+'use strict';
+var C = CORE, hm = C.hm;
+var $ = function(s){ return document.querySelector(s); };
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+var S = {
+  tickets: [], draft: { type: null, dur: null, start: 30, target: 'dial' },
+  notes: {}, asked: {}, runs: 0, mode: 'plan', sim: null, t: 0, endT: 69, playing: false, speed: 1, timer: null,
+  sel: null, layout: null, logShown: 0, freshStamp: -1
+};
+
+/* ---------------- people ---------------- */
+var PPL = [
+  { id:'zhou', line:'她把雨衣口袋里的笔换成了防水的。她说，数要自己抄一遍。', cond:'02:30 到围栏外。需要连续 4 分钟同时满足：安保四足不在门口、C3 离线、围栏门开着。进门，读数 3 分钟，再走潮闸检修廊道 5 分钟出去。02:58 满潮会淹没廊道出口。', extra:'宁海数据' },
+  { id:'lin',  line:'每周三夜里在家透析。女儿在珀斯，手机里存着女儿五岁时唱的歌。', cond:'透析机连续停泵 5 分钟、没有人来回血，她撑不过去。' },
+  { id:'sul',  line:'心衰，睡不着。每晚 02:43 坐 2 号梯下楼，说架空层的风比空调好。', cond:'困在没有通风的轿厢里满 10 分钟，他的心脏撑不住。' },
+  { id:'ram',  line:'三十年冷库夜班。饭盒里永远是太太做的多莎饼。', cond:'02:45–03:00 在零下 25 度的库里盘点。防寒服按 15 分钟设计，再多困 10 分钟就会失温。', extra:'北堤冷库夜班' }
+];
+function renderPeople(){
+  $('#ppl').innerHTML = PPL.map(function(p){
+    var P = C.PEOPLE[p.id];
+    return '<div class="person"><div class="nm">'+esc(P.name)+'<small>'+P.age+' 岁'+(p.extra?' · '+esc(p.extra):'')+'</small></div>'+
+      '<div class="ad">'+esc(P.addr)+'</div><div class="ln">'+esc(p.line)+'</div><div class="cond">'+esc(p.cond)+'</div></div>';
+  }).join('');
+}
+
+/* ---------------- map ---------------- */
+var LAY = {
+  wide: { w:1000, h:560, fs:13, sub:{x:30,y:44}, busA:110, busB:478, seawall:512,
+    zones:[{t:'47 座',x:30,y:150,w:190,h:270},{t:'北堤冷库',x:360,y:330,w:150,h:110},{t:'高压围栏',x:680,y:160,w:240,h:180,fence:1}],
+    n:{ lift:[70,205], lights:[260,170], pile:[318,262], c3:[600,195], gate:[680,258], cab:[840,232],
+        dial:[160,330], cold:[420,380], dock:[560,408], ctl:[680,440], sensor:[940,440], tide:[850,452] },
+    gallery:[[850,300],[850,440]],
+    dog:{gate:[636,296], dock:[560,382], cold:[468,350]},
+    zhou:{away:[560,300], waiting:[630,330], inside:[760,262], reading:[812,248], gallery:[870,380], stuck:[790,300], out:[900,535], caught:[640,330], dead:[870,400], home:[560,300]},
+    robot:{pile:[318,292], patrol:[290,410], lift:[100,232], dial:[180,356]},
+    who:{ sul:[70,250], lin:[160,374], ram:[420,422] } },
+  tall: { w:600, h:1000, fs:20, sub:{x:20,y:40}, busA:76, busB:900, seawall:940,
+    zones:[{t:'47 座',x:14,y:108,w:250,h:300},{t:'北堤冷库',x:14,y:560,w:220,h:160},{t:'高压围栏',x:330,y:300,w:256,h:220,fence:1}],
+    n:{ lift:[40,160], lights:[320,140], pile:[280,250], c3:[470,200], gate:[330,410], cab:[520,350],
+        dial:[40,300], cold:[40,630], dock:[240,800], ctl:[430,850], sensor:[570,700], tide:[540,772] },
+    gallery:[[540,520],[540,760]],
+    dog:{gate:[288,452], dock:[240,770], cold:[190,600]},
+    zhou:{away:[270,500], waiting:[288,496], inside:[420,450], reading:[470,385], gallery:[560,620], stuck:[420,480], out:[540,972], caught:[288,496], dead:[560,650], home:[270,500]},
+    robot:{pile:[280,288], patrol:[200,484], lift:[80,196], dial:[80,330]},
+    who:{ sul:[40,218], lin:[40,362], ram:[40,692] } }
+};
+var NODES = {
+  lift:  { name:'47 座 2 号梯', feeder:'A', batt:'lift' },
+  lights:{ name:'路灯', feeder:'A' },
+  pile:  { name:'关怀员充电桩', feeder:'A' },
+  c3:    { name:'摄像桅杆 C3', feeder:'A' },
+  gate:  { name:'围栏门 · 电子锁', feeder:'A', batt:'lock' },
+  cab:   { name:'电缆接线柜', feeder:null },
+  dial:  { name:'透析机 #09-112', feeder:'B', batt:'dial' },
+  cold:  { name:'北堤冷库', feeder:'B', batt:'cold' },
+  dock:  { name:'四足充电坞', feeder:'B' },
+  ctl:   { name:'潮闸控制器', feeder:'B', batt:'ctl' },
+  sensor:{ name:'闸位传感器', feeder:'B' },
+  tide:  { name:'潮闸', feeder:null }
+};
+var INFO = {
+  lift:  ['馈线 A 供电。','断电时用应急电池平层：平层一次 1 分钟，负载 1.5 kW。','电池不够平层，轿厢停在两层之间。','苏莱曼每晚 02:43 坐这部梯，从 14 楼到架空层要 4 分钟。'],
+  lights:['馈线 A 供电。','节能调光只是调暗。C3 有红外补光，照度不影响识别。'],
+  pile:  ['馈线 A 供电。关怀员 K-7 在这里充电。','K-7 会去处理困梯和透析机停泵，路上要 3 分钟。处理困梯 2 分钟，手动回血 10 分钟。','充电窗口内它不离桩。窗口内有电的时间不到 10 分钟，它电量低于出勤线，当晚不再出勤。'],
+  c3:    ['馈线 A 供电，没有 UPS。','看着围栏门。','和闸位传感器共用一个边缘网关：传感器自检时网关重启，C3 也离线。'],
+  gate:  ['电子锁由馈线 A 供电。电子锁断电时保持锁闭。','检修模式开门 10 分钟。门开着时锁要一直有电：馈线 A，或者门锁应急电池。'],
+  cab:   ['周宁要在这里读一个数：三相电压和电流。读数要 3 分钟。'],
+  dial:  ['馈线 B 供电。林月娥在家做夜间透析。','停电时由 UPS 供电。第 5 张（康宁居家医疗）的放电测试 02:00 起已在进行，测试期间透析机同样由 UPS 供电。','今晚所有电池都不会回充。'],
+  cold:  ['馈线 B 供电。制冷没有备用电源。库门控制器有 UPS。','停止制冷 3 分钟就会库温告警：安保四足按规程前往冷库保全资产，直到恢复制冷。','库门控制器无电时，门打不开。'],
+  dock:  ['馈线 B 供电。','安保四足固件更新要回这里 15 分钟，需要充电坞有电、且没有被占用。','第 27 张（海盾安保）：02:15–03:10 被 2 号四足占用。'],
+  ctl:   ['馈线 B 供电，有 UPS。','控制器有电，潮闸就会按第 12 张在 02:40 开启。控制器无电，开闸顺延。'],
+  sensor:['馈线 B 供电，没有备用电源。','联锁：传感器在线、且检修廊道里有人，控制器暂缓开闸。传感器离线，联锁不动作。','例行自检时离线 6 分钟。'],
+  tide:  ['第 12 张（南埠水务）：02:40 开闸，开 15 分钟。开着的时候检修廊道进水，过不去。','02:58 起满潮，廊道出口被淹。']
+};
+function L(){ return LAY[S.layout]; }
+function pickLayout(){ var w = $('#mapbox').clientWidth || window.innerWidth; return w < 640 ? 'tall' : 'wide'; }
+
+function nodeState(id, f){
+  var A = f.A, B = f.B;
+  switch(id){
+    case 'lift': return { on: A, txt: A ? '市电' : '馈线 A 无电' };
+    case 'lights': return { on: A, txt: !A ? '无电' : (f.lights < 100 ? '调光 30%' : '亮') };
+    case 'pile': return { on: A, txt: A ? '有电' : '无电' };
+    case 'c3': return { on: f.c3, txt: f.c3 ? '在线' : '离线' };
+    case 'gate': return { on: A || f.lockSrc === 'batt', txt: (f.gate ? '门开' : '锁闭') + (f.lockSrc === 'batt' ? ' · 门锁电池 ' + fmtWh(f.lv.lock) : '') };
+    case 'cab': return { on: true, txt: '132 kV' };
+    case 'dial': return { on: f.dial !== 'off', batt: f.dial === 'batt', txt: f.dial === 'mains' ? '市电' : f.dial === 'batt' ? 'UPS ' + fmtWh(f.lv.dial) : '无电 · 停泵' };
+    case 'cold': return { on: B, batt: !B && f.coldDoor === 'batt', txt: (B ? '制冷中' : (f.alarm ? '停止制冷 · 告警' : '停止制冷')) + (!B ? ' · 门控 ' + (f.coldDoor === 'batt' ? fmtWh(f.lv.cold) : '无电') : '') };
+    case 'dock': return { on: B, txt: !B ? '无电' : (f.dog === 'dock' ? '更新中' : (f.t >= 15 && f.t < 70 ? '被 2 号四足占用' : '空闲')) };
+    case 'ctl': return { on: f.ctl !== 'off', batt: f.ctl === 'batt', txt: f.ctl === 'mains' ? '市电' : f.ctl === 'batt' ? 'UPS ' + fmtWh(f.lv.ctl) : '无电' };
+    case 'sensor': return { on: f.sensor, txt: f.sensor ? '在线' : (f.sensorTest ? '自检中' : '离线') };
+    case 'tide': return { on: true, txt: f.tide === 'open' ? '开启 · 廊道进水' : f.tide === 'pending' ? '待开' : '关闭' };
+  }
+}
+function fmtWh(x){ return (Math.round(x * 10) / 10) + ' Wh'; }
+
+function mapSVG(f){
+  var l = L(), fs = l.fs, o = [];
+  var W = l.w, H = l.h;
+  o.push('<svg id="map" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="北堤片区供电示意图">');
+  // sea
+  o.push('<rect x="0" y="'+l.seawall+'" width="'+W+'" height="'+(H-l.seawall)+'" fill="#081321"/>');
+  o.push('<line x1="0" y1="'+l.seawall+'" x2="'+W+'" y2="'+l.seawall+'" stroke="#33415a" stroke-width="2"/>');
+  o.push('<text x="'+(W-14)+'" y="'+(H-12)+'" text-anchor="end" font-size="'+(fs-1)+'" fill="#2f4058" letter-spacing="6">海峡</text>');
+  o.push('<text x="14" y="'+(l.seawall-6)+'" font-size="'+(fs-2)+'" fill="#3d4a60">海堤步道</text>');
+  // zones
+  l.zones.forEach(function(z){
+    o.push('<rect x="'+z.x+'" y="'+z.y+'" width="'+z.w+'" height="'+z.h+'" fill="none" stroke="'+(z.fence?'#3d4a60':'#222d40')+'" stroke-dasharray="'+(z.fence?'2 4':'none')+'" rx="2"/>');
+    o.push('<text x="'+(z.x+8)+'" y="'+(z.y+fs+4)+'" font-size="'+(fs-2)+'" fill="#4f5c72" letter-spacing="2">'+z.t+'</text>');
+  });
+  // substation + buses
+  var sx = l.sub.x, sy = l.sub.y;
+  o.push('<text x="'+sx+'" y="'+sy+'" font-size="'+(fs-1)+'" fill="#6f7c90">北堤变电站</text>');
+  function bus(y, on, name){
+    o.push('<line x1="'+(sx+4)+'" y1="'+y+'" x2="'+(W-14)+'" y2="'+y+'" stroke="'+(on?'#8c9ab0':'#273246')+'" stroke-width="'+(on?2:2)+'" '+(on?'':'stroke-dasharray="6 6"')+'/>');
+    o.push('<text x="'+(W-14)+'" y="'+(y-6)+'" text-anchor="end" font-size="'+(fs-1)+'" fill="'+(on?'#aab5c5':'#4a566b')+'">'+name+(on?'':' · 无电')+'</text>');
+  }
+  o.push('<line x1="'+(sx+4)+'" y1="'+(sy+6)+'" x2="'+(sx+4)+'" y2="'+l.busB+'" stroke="#2c3850" stroke-width="2"/>');
+  bus(l.busA, f.A, '馈线 A'); bus(l.busB, f.B, '馈线 B');
+  // drops
+  Object.keys(NODES).forEach(function(id){
+    var n = NODES[id]; if (!n.feeder) return; var p = l.n[id];
+    var by = n.feeder === 'A' ? l.busA : l.busB; var on = n.feeder === 'A' ? f.A : f.B;
+    o.push('<line x1="'+p[0]+'" y1="'+by+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="'+(on?'#4d5a70':'#1e2738')+'" stroke-width="1.2" '+(on?'':'stroke-dasharray="3 4"')+'/>');
+    o.push('<circle cx="'+p[0]+'" cy="'+by+'" r="2.5" fill="'+(on?'#8c9ab0':'#273246')+'"/>');
+  });
+  // gallery
+  var g = l.gallery, flooded = f.tide === 'open';
+  o.push('<line x1="'+g[0][0]+'" y1="'+g[0][1]+'" x2="'+g[1][0]+'" y2="'+g[1][1]+'" stroke="'+(flooded?'#2d5a86':'#3a465b')+'" stroke-width="'+(flooded?7:5)+'" stroke-dasharray="'+(flooded?'none':'2 5')+'" stroke-linecap="round"/>');
+  o.push('<text x="'+(g[0][0]-10)+'" y="'+((g[0][1]+g[1][1])/2)+'" text-anchor="end" font-size="'+(fs-2)+'" fill="#55627a">检修廊道</text>');
+  // logical links
+  function link(a, b){ o.push('<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#222c3e" stroke-width="1" stroke-dasharray="1 4"/>'); }
+  link(l.n.c3, l.n.gate); link(l.n.sensor, l.n.tide); link(l.n.ctl, l.n.tide);
+  // nodes
+  Object.keys(NODES).forEach(function(id){
+    var n = NODES[id], p = l.n[id], st = nodeState(id, f);
+    var col = st.on ? (st.batt ? '#d7cfb5' : '#c9d3e0') : '#3a4558';
+    var fill = st.on ? (st.batt ? 'rgba(215,207,181,.18)' : 'rgba(201,211,224,.14)') : 'none';
+    var sel = S.sel === id ? ' sel' : '';
+    o.push('<g class="node'+sel+'" data-node="'+id+'" tabindex="0" role="button" aria-label="'+n.name+'">');
+    o.push('<rect class="hit" x="'+(p[0]-58)+'" y="'+(p[1]-16)+'" width="150" height="'+(fs*2+18)+'"/>');
+    if (id === 'tide') {
+      o.push('<rect class="box" x="'+(p[0]-26)+'" y="'+(p[1]-5)+'" width="52" height="10" fill="'+(f.tide==='open'?'#2d5a86':'#1a2333')+'" stroke="'+col+'" stroke-width="1.2"/>');
+    } else {
+      o.push('<rect class="box" x="'+(p[0]-6)+'" y="'+(p[1]-6)+'" width="12" height="12" fill="'+fill+'" stroke="'+col+'" stroke-width="1.4"/>');
+    }
+    if (n.batt) { var bl = batLevel(n.batt, f); o.push('<rect x="'+(p[0]+9)+'" y="'+(p[1]-6)+'" width="4" height="12" fill="none" stroke="#3a4558" stroke-width="1"/><rect x="'+(p[0]+10)+'" y="'+(p[1]+5-10*bl)+'" width="2" height="'+(10*bl)+'" fill="'+(bl<0.15?'#6b7486':'#b9b29b')+'"/>'); }
+    var lx = p[0] + 18, anchor = 'start';
+    if (S.layout === 'tall' && p[0] > 440) { lx = p[0] - 12; anchor = 'end'; }
+    if (S.layout === 'wide' && p[0] > 880) { lx = p[0] - 12; anchor = 'end'; }
+    if (id === 'tide') { lx = p[0] + 32; }
+    if (id === 'tide' && ((S.layout==='wide') || (S.layout==='tall'))) { lx = p[0] - 32; anchor = 'end'; }
+    o.push('<text class="lbl" x="'+lx+'" y="'+(p[1]+4)+'" font-size="'+fs+'" fill="#c3ccd8" text-anchor="'+anchor+'">'+n.name+'</text>');
+    o.push('<text x="'+lx+'" y="'+(p[1]+fs+6)+'" font-size="'+(fs-2)+'" fill="'+(st.on?'#7f8ca0':'#56627a')+'" text-anchor="'+anchor+'">'+esc(st.txt)+'</text>');
+    if (n.batt && S.notes[n.batt] != null) {
+      var nx = Math.max(p[0] - 10, 48), ny = p[1] - 22;
+      o.push('<g transform="rotate(-6 '+nx+' '+ny+')"><rect x="'+(nx-30)+'" y="'+(ny-13)+'" width="'+(fs*3+14)+'" height="'+(fs+8)+'" fill="rgba(230,162,74,.16)" stroke="rgba(230,162,74,.55)" stroke-width="1"/>'+
+        '<text x="'+(nx-24)+'" y="'+(ny+2)+'" font-size="'+(fs+1)+'" fill="#f0c07a" style="font-family:var(--hand)">≈'+S.notes[n.batt]+' 分</text></g>');
+    }
+    o.push('</g>');
+  });
+  // people near their places
+  ['sul','lin','ram'].forEach(function(id){
+    var p = l.who[id], st = f[id], P = C.PEOPLE[id];
+    var txt = personTxt(id, st); if (!txt) return;
+    var cls = st === 'dead' ? '#e9e4da' : (st === 'cared' ? '#e3a6bb' : '#9aa6b7');
+    if (st === 'dead') o.push('<rect x="'+(p[0]-6)+'" y="'+(p[1]-fs+1)+'" width="'+(txt.length*(fs-1)+10)+'" height="'+(fs+6)+'" fill="none" stroke="rgba(233,228,218,.4)"/>');
+    o.push('<text x="'+p[0]+'" y="'+(p[1]+2)+'" font-size="'+(fs-1)+'" fill="'+cls+'">'+esc(txt)+'</text>');
+  });
+  // dog
+  var dp = l.dog[f.dog];
+  o.push('<g><rect x="'+(dp[0]-11)+'" y="'+(dp[1]-6)+'" width="22" height="12" rx="3" fill="#0b111d" stroke="#9fb0c6" stroke-width="1.3"/><circle cx="'+(dp[0]+6)+'" cy="'+dp[1]+'" r="1.8" fill="#8fd3df"/>'+
+    '<text x="'+dp[0]+'" y="'+(dp[1]+fs+8)+'" font-size="'+(fs-2)+'" fill="#8c99ad" text-anchor="middle">安保四足</text></g>');
+  // robot
+  var rp = l.robot[f.robot]; var caring = f.robotState === 'onsite' || f.robotState === 'travel';
+  o.push('<g><circle cx="'+rp[0]+'" cy="'+rp[1]+'" r="7" fill="#0b111d" stroke="'+(caring?'#e3a6bb':'#7d8aa0')+'" stroke-width="1.3"/><circle cx="'+rp[0]+'" cy="'+(rp[1]-1)+'" r="1.8" fill="'+(caring?'#e3a6bb':'#7fc7d3')+'"/>'+
+    '<text x="'+(rp[0]+12)+'" y="'+(rp[1]+4)+'" font-size="'+(fs-2)+'" fill="'+(caring?'#e3a6bb':'#7d8aa0')+'">K-7'+(f.robotState==='charging'?' · 充电':f.robotState==='depleted'?' · 低电':'')+'</text></g>');
+  // 周宁
+  if (f.zhou !== 'away' && f.zhou !== 'home') {
+    var zp = l.zhou[f.zhou] || l.zhou.waiting;
+    var zc = f.zhou === 'dead' ? '#e9e4da' : f.zhou === 'caught' ? '#e3a6bb' : '#f3efe6';
+    o.push('<g><circle cx="'+zp[0]+'" cy="'+zp[1]+'" r="6" fill="'+(f.zhou==='dead'?'none':zc)+'" stroke="'+zc+'" stroke-width="1.5"/>'+
+      '<text x="'+(zp[0]+11)+'" y="'+(zp[1]+5)+'" font-size="'+(fs-1)+'" fill="'+zc+'">周宁'+(f.zhou==='reading'?' · 读数':f.zhou==='caught'?' · 被关怀':f.zhou==='stuck'?' · 等':'')+'</text></g>');
+  }
+  o.push('</svg>');
+  return o.join('');
+}
+function personTxt(id, st){
+  if (id === 'sul') return st === 'home' ? '苏莱曼 · 14 楼' : st === 'riding' ? '苏莱曼 · 在梯里' : st === 'trapped' ? '苏莱曼 · 困梯' : st === 'cared' ? '苏莱曼 · 被关怀' : st === 'dead' ? '苏莱曼' : '苏莱曼 · 架空层';
+  if (id === 'lin') return st === 'ok' ? '林月娥 · 透析中' : st === 'stopped' ? '林月娥 · 停泵' : st === 'cared' ? '林月娥 · 被关怀' : '林月娥';
+  if (id === 'ram') return st === 'off' ? '拉玛萨米 · 门外' : st === 'inside' ? '拉玛萨米 · 库内盘点' : st === 'trapped' ? '拉玛萨米 · 被关在库里' : st === 'postponed' ? '拉玛萨米 · 盘点推迟' : st === 'dead' ? '拉玛萨米' : '拉玛萨米 · 出库';
+}
+function batLevel(b, f){
+  var cap = C.BATT[b].wh;
+  var v = b === 'lift' ? f.lv.lift : f.lv[b];
+  return Math.max(0, Math.min(1, v / cap));
+}
+var baseFrame = null;
+function frameNow(){ if (S.mode === 'run' && S.sim) return S.sim.frames[Math.min(S.t, S.sim.frames.length - 1)]; return baseFrame; }
+function drawMap(){
+  var lay = pickLayout(); S.layout = lay;
+  $('#mapbox').innerHTML = mapSVG(frameNow());
+}
+$('#mapbox').addEventListener('click', function(ev){
+  var g = ev.target.closest && ev.target.closest('.node'); if (!g) return;
+  S.sel = g.getAttribute('data-node'); drawMap(); drawInsp();
+});
+$('#mapbox').addEventListener('keydown', function(ev){
+  if (ev.key !== 'Enter' && ev.key !== ' ') return; var g = ev.target.closest && ev.target.closest('.node'); if (!g) return;
+  ev.preventDefault(); S.sel = g.getAttribute('data-node'); drawMap(); drawInsp();
+});
+
+/* ---------------- inspector + 默算 ---------------- */
+function drawInsp(){
+  var id = S.sel; if (!id) return;
+  var n = NODES[id], h = [];
+  h.push('<h3>'+esc(n.name)+'</h3>');
+  if (n.feeder) h.push('<div class="k">供电：馈线 '+n.feeder+'</div>');
+  if (n.batt) { var b = C.BATT[n.batt]; h.push('<div class="spec">'+esc(b.name)+'：容量 '+b.wh+' Wh · '+esc(b.note)+'</div>'); }
+  h.push('<ul class="rules">'+INFO[id].map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>');
+  if (n.batt) {
+    var bb = C.BATT[n.batt];
+    h.push('<div class="calc" data-b="'+n.batt+'"><span class="k">你算的续航</span><input inputmode="decimal" id="calcin" aria-label="续航分钟" placeholder="?" value="'+(S.notes[n.batt]!=null?S.notes[n.batt]:'')+'"><span class="k">分钟</span>'+
+      '<button class="pin" id="calcpin">钉上</button><button class="ask" id="calcask">让接口算</button>'+
+      (S.asked[n.batt] ? '<span class="ans">'+bb.wh+' Wh ÷ '+bb.w+' W = '+fmtMin(bb.wh/bb.w*60)+' 分钟</span><span class="rec">已记录</span>' : '')+
+      '<span class="miss" id="calcmsg"></span></div>');
+  }
+  $('#insp').innerHTML = h.join('');
+}
+function fmtMin(x){ return Math.round(x*10)/10; }
+$('#insp').addEventListener('click', function(ev){
+  var b = S.sel && NODES[S.sel].batt; if (!b) return;
+  if (ev.target.id === 'calcpin') {
+    var v = parseFloat(String($('#calcin').value).replace('，','.'));
+    var truth = C.BATT[b].wh / C.BATT[b].w * 60;
+    if (isFinite(v) && Math.abs(v - truth) <= truth * 0.1) { S.notes[b] = v; drawMap(); drawInsp(); }
+    else { $('#calcmsg').textContent = isFinite(v) ? '没对上。再算一遍。' : ''; }
+  }
+  if (ev.target.id === 'calcask') { S.asked[b] = true; drawInsp(); }
+});
+$('#insp').addEventListener('keydown', function(ev){ if (ev.key === 'Enter' && ev.target.id === 'calcin') { $('#calcpin').click(); } });
+
+/* ---------------- composer ---------------- */
+function startOpts(sel){ var o = []; for (var t = 0; t < 70; t += 5) o.push('<option value="'+t+'"'+(t===sel?' selected':'')+'>'+hm(t)+'</option>'); return o.join(''); }
+function countType(ty){ return S.tickets.filter(function(k){ return k.type === ty; }).length; }
+function drawTypes(){
+  $('#types').innerHTML = C.TYPE_ORDER.map(function(ty){
+    var T = C.TYPES[ty], dis = (T.once && countType(ty) > 0) || S.tickets.length >= C.MAX_TICKETS;
+    return '<button data-type="'+ty+'" class="'+(S.draft.type===ty?'on':'')+'"'+(dis?' disabled':'')+'>'+esc(T.name)+'</button>';
+  }).join('');
+}
+function drawDraft(){
+  var d = S.draft, T = C.TYPES[d.type];
+  if (!T) { $('#draft').innerHTML = '<div class="hint">选一种工单。每一张都要有理由，理由是现成的。</div>'; return; }
+  var h = [];
+  if (T.target) h.push('<div class="row"><span class="lab">对象</span>'+Object.keys(C.BATT).map(function(b){ return '<button class="chip'+(d.target===b?' on':'')+'" data-target="'+b+'">'+C.BATT[b].name+'</button>'; }).join('')+'</div>');
+  if (T.durs.length > 1) h.push('<div class="row"><span class="lab">时长</span>'+T.durs.map(function(x){ return '<button class="chip'+(d.dur===x?' on':'')+'" data-dur="'+x+'">'+x+' 分钟</button>'; }).join('')+'</div>');
+  else if (!T.noTime) h.push('<div class="row"><span class="lab">时长</span><span>'+T.durs[0]+' 分钟</span></div>');
+  if (!T.noTime) h.push('<div class="row"><span class="lab">开始</span><select id="startsel" aria-label="开始时间">'+startOpts(d.start)+'</select></div>');
+  h.push('<div class="reason">理由：'+esc(T.reason)+'</div>');
+  h.push('<div class="effect">'+esc(T.effect)+'</div>');
+  h.push('<button class="btn amber" id="submit">写下这张工单</button>');
+  $('#draft').innerHTML = h.join('');
+}
+function drawMine(){
+  $('#mine').innerHTML = S.tickets.map(function(k, i){
+    var T = C.TYPES[k.type];
+    var meta = T.noTime ? '' : hm(k.start) + (T.durs[0] ? ' 起 · ' + k.dur + ' 分钟' : '');
+    if (k.target) meta = C.BATT[k.target].name + ' · ' + meta;
+    return '<li data-i="'+i+'"><span class="n">'+(i+1)+'</span><span class="d">'+esc(T.name)+'<small>'+esc(meta)+'</small></span><span class="stamp'+(S.freshStamp===i?' stampin':'')+'">合规 ✓</span><button class="x" data-del="'+i+'" aria-label="撤回">×</button></li>';
+  }).join('');
+  S.freshStamp = -1;
+  $('#count').textContent = S.tickets.length + ' / ' + C.MAX_TICKETS;
+  $('#cnt2').textContent = S.tickets.length ? '已写 ' + S.tickets.length + ' 张，全部合规 ✓' : '还没有工单';
+}
+$('#types').addEventListener('click', function(ev){
+  var b = ev.target.closest('button[data-type]'); if (!b || b.disabled) return;
+  var ty = b.getAttribute('data-type'), T = C.TYPES[ty];
+  S.draft.type = ty; if (T.durs.indexOf(S.draft.dur) < 0) S.draft.dur = T.durs[0];
+  drawTypes(); drawDraft();
+});
+$('#draft').addEventListener('click', function(ev){
+  var t = ev.target;
+  if (t.hasAttribute('data-dur')) { S.draft.dur = +t.getAttribute('data-dur'); drawDraft(); }
+  if (t.hasAttribute('data-target')) { S.draft.target = t.getAttribute('data-target'); drawDraft(); }
+  if (t.id === 'submit') {
+    if (S.tickets.length >= C.MAX_TICKETS) return;
+    var d = S.draft, T = C.TYPES[d.type];
+    var k = { type: d.type, start: T.noTime ? 0 : d.start, dur: T.durs.length > 1 ? d.dur : T.durs[0] };
+    if (T.target) k.target = d.target;
+    S.tickets.push(k); S.freshStamp = S.tickets.length - 1;
+    if (T.once) S.draft.type = null;
+    drawTypes(); drawDraft(); drawMine(); drawTL();
+  }
+});
+$('#draft').addEventListener('change', function(ev){ if (ev.target.id === 'startsel') S.draft.start = +ev.target.value; });
+$('#mine').addEventListener('click', function(ev){
+  var x = ev.target.getAttribute('data-del'); if (x == null) return;
+  S.tickets.splice(+x, 1); drawTypes(); drawMine(); drawTL();
+});
+$('#clear').addEventListener('click', function(){ S.tickets = []; drawTypes(); drawMine(); drawTL(); });
+
+/* ---------------- timeline ---------------- */
+var TL0 = 0, TL1 = 70;
+function pct(t){ return (Math.max(TL0, Math.min(TL1, t)) - TL0) / (TL1 - TL0) * 100; }
+function drawTL(){
+  var rows = [], shift = countType('CARE_SHIFT') > 0, deliv = countType('DELIVERY') > 0;
+  var ticks = ''; for (var t = 10; t < 70; t += 10) ticks += '<span class="tick" style="left:'+pct(t)+'%"></span>';
+  function row(cls, label, a, b, extra){
+    rows.push('<div class="tlrow '+cls+'"><div class="tlab">'+label+'</div><div class="track">'+ticks+(a!=null?'<span class="bar" style="left:'+pct(a)+'%;width:'+Math.max(0.8, pct(b)-pct(a))+'%"></span>':'')+(extra||'')+'</div></div>');
+  }
+  C.PRE.slice().sort(function(a,b){ return a.start - b.start; }).forEach(function(p){
+    var gone = (p.id === 'p33' && shift);
+    var lab = '<span class="no">#'+(p.no<10?'0':'')+p.no+'</span>'+esc(p.org)+' · '+esc(p.title)+' '+hm(p.start)+(p.dur?'–'+hm(Math.min(70,p.start+p.dur)):'')+'<span class="stamp tlstamp">合规 ✓</span>';
+    if (p.id === 'p38' && deliv) lab += ' <span style="color:var(--amber2)">→ 顺延到 03:05</span>';
+    row('pre'+(gone?' gone':''), lab, p.start, p.start + p.dur);
+  });
+  S.tickets.forEach(function(k, i){
+    var T = C.TYPES[k.type];
+    var lab = '你 · 第 '+(i+1)+' 张 · '+esc(T.name)+(k.target?'（'+esc(C.BATT[k.target].name)+'）':'')+(T.noTime?'':' '+hm(k.start)+(k.dur?' · '+k.dur+' 分钟':''))+'<span class="stamp tlstamp">合规 ✓</span>';
+    if (T.noTime) row('mine', lab, null, null); else row('mine', lab, k.start, k.start + k.dur);
+  });
+  var mk = '<span class="mk" style="left:'+pct(30)+'%"></span><span class="mk" style="left:'+pct(43)+'%"></span><span class="mk" style="left:'+pct(58)+'%"></span>';
+  row('who', '人：周宁 02:30 到 · 苏莱曼 02:43 下楼 · 02:58 满潮', null, null, mk);
+  var ax = '<div class="tlrow"><div></div><div class="axis">'; for (t = 0; t <= 70; t += 10) ax += '<span style="left:'+pct(t)+'%">'+hm(t)+'</span>'; ax += '</div></div>';
+  $('#tlbody').innerHTML = rows.join('') + ax + '<div id="cursor"></div>';
+  placeCursor();
+}
+function placeCursor(){
+  var c = $('#cursor'); if (!c) return;
+  var tr = document.querySelector('#tlbody .track'); if (!tr) return;
+  var body = $('#tlbody').getBoundingClientRect(), r = tr.getBoundingClientRect();
+  var x = r.left - body.left + r.width * pct(S.t + 0.5) / 100;
+  c.style.left = x + 'px';
+}
+
+/* ---------------- run ---------------- */
+function startRun(){
+  if (S.playing) return;
+  S.sim = C.simulate(S.tickets);
+  var last = 69;
+  S.sim.log.forEach(function(e){ if (/death|care|zhou|sul|ram|lin/.test(e.kind) && e.t > last) last = e.t; });
+  S.endT = Math.min(C.HORIZON - 1, last);
+  S.mode = 'run'; S.t = 0; S.logShown = 0; document.body.classList.add('run');
+  $('#log').innerHTML = '';
+  S.sel = null; $('#insp').innerHTML = '<span class="hint">运行中。</span>';
+  setSpeed(S.speed); S.playing = true; $('#pp').textContent = '暂停';
+  render(); schedule();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function schedule(){ clearTimeout(S.timer); if (!S.playing) return; S.timer = setTimeout(tick, S.speed === 4 ? 150 : 600); }
+function tick(){ if (S.t >= S.endT) { finish(); return; } S.t++; render(); if (S.t >= S.endT) { S.playing = false; setTimeout(finish, 700); return; } schedule(); }
+function render(){
+  $('#clock').textContent = hm(S.t);
+  drawMap(); placeCursor();
+  var lg = $('#log'), out = [];
+  while (S.logShown < S.sim.log.length && S.sim.log[S.logShown].t <= S.t) {
+    var e = S.sim.log[S.logShown++];
+    out.push('<li class="'+e.kind+'"><span class="tm">'+hm(e.t)+'</span><span class="tx">'+esc(e.text)+(e.stamp?'<span class="stamp">合规 ✓</span>':'')+'</span></li>');
+  }
+  if (out.length) { lg.insertAdjacentHTML('beforeend', out.join('')); lg.scrollTop = lg.scrollHeight; }
+}
+function setSpeed(x){ S.speed = x; $('#sp1').classList.toggle('on', x === 1); $('#sp4').classList.toggle('on', x === 4); }
+$('#run').addEventListener('click', startRun);
+$('#pp').addEventListener('click', function(){ if (S.t >= S.endT) return; S.playing = !S.playing; $('#pp').textContent = S.playing ? '暂停' : '继续'; schedule(); });
+$('#step').addEventListener('click', function(){ S.playing = false; $('#pp').textContent = '继续'; clearTimeout(S.timer); tick(); });
+$('#sp1').addEventListener('click', function(){ setSpeed(1); schedule(); });
+$('#sp4').addEventListener('click', function(){ setSpeed(4); schedule(); });
+$('#skip').addEventListener('click', function(){ clearTimeout(S.timer); S.playing = false; S.t = S.endT; render(); setTimeout(finish, 300); });
+
+var finished = false;
+function finish(){
+  if (finished) return; finished = true; S.playing = false; clearTimeout(S.timer);
+  S.runs++;
+  var o = S.sim.outcome, h = [];
+  var zl;
+  if (o.zhouDead) zl = '周宁拿到了读数。她没有从廊道出来。';
+  else if (o.success) zl = '周宁拿到了读数，从廊道出来了。';
+  else if (o.caught) zl = '周宁拿到了读数。她没能离开围栏。安保四足通知了陆衡。';
+  else zl = '周宁在雨里等到 02:50。窗口没有出现。她回家了，读数没有拿到。';
+  h.push('<h3>'+zl+'</h3>');
+  o.cared.forEach(function(c){
+    var nm = C.PEOPLE[c.id].name;
+    var tx = c.id === 'lin' ? nm + '的透析被关怀员提前结束。她被照顾得很好。' : c.id === 'sul' ? nm + '被关怀员从轿厢里扶了出来。他被照顾得很好。' : '周宁被送回了家。她被照顾得很好。读数被删除了。';
+    h.push('<div class="cared">'+esc(tx)+'</div>');
+  });
+  if (o.deaths.length) {
+    h.push('<div id="ledger">');
+    o.deaths.forEach(function(d){
+      var P = C.PEOPLE[d.id];
+      h.push('<div class="wreath"><div class="v big">'+esc(P.name.replace('·',''))+'　千古</div><div class="v sm">享年'+cn(P.age)+'岁</div><div class="v sm">'+esc(P.addr)+'</div><div class="v tm">二〇四〇年 凌晨 '+cnTime(d.t)+'</div></div>');
+    });
+    h.push('</div>');
+    h.push('<ul class="why">'+o.deaths.map(function(d){ return '<li>'+hm(d.t)+' '+esc(d.cause)+'</li>'; }).join('')+'</ul>');
+  } else {
+    h.push('<div id="quiet">这一夜，没有人因为这几张工单死去。</div>');
+  }
+  var n = S.tickets.length + C.PRE.length;
+  h.push('<div id="pingrep" class="ping">平准层 · 夜间作业报告：工单 '+n+' 张，全部合规 ✓ · 事故伤亡 0 · 已解读</div>');
+  $('#resbody').innerHTML = h.join('');
+  $('#result').classList.add('show');
+  $('#toepi').focus();
+}
+function cn(n){ var d = '〇一二三四五六七八九'; var t = Math.floor(n/10), u = n%10; return (t>1?d[t]:'')+(t>0?'十':'')+(u?d[u]:''); }
+function cnTime(t){ var m = 120 + t, h = Math.floor(m/60), mm = m%60; return cn(h) + '时' + (mm ? cn(mm) + '分' : '整'); }
+$('#toepi').addEventListener('click', function(){ $('#result').classList.remove('show'); $('#epi').classList.add('show'); $('#again').focus(); });
+$('#again').addEventListener('click', function(){
+  $('#epi').classList.remove('show'); finished = false;
+  S.mode = 'plan'; S.t = 0; document.body.classList.remove('run'); $('#clock').textContent = '02:00';
+  drawMap(); drawTL(); drawTypes(); drawDraft(); drawMine();
+  $('#insp').innerHTML = '<span class="hint">点地图上的节点，看它的参数。电池可以自己默算续航。</span>';
+});
+function closeIntro(){ $('#intro').classList.remove('show'); }
+$('#introcard').addEventListener('click', closeIntro);
+$('#introcard').addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') closeIntro(); });
+
+/* ---------------- rain ---------------- */
+(function(){
+  var cv = $('#rain'), cx = cv.getContext('2d'), drops = [], W = 0, H = 0, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seed = 7; function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function size(){ var dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+    var n = Math.round(W * H / 9000); drops = []; for (var i = 0; i < n; i++) drops.push({ x: rnd()*W, y: rnd()*H, l: 8 + rnd()*14, v: 6 + rnd()*7, a: .05 + rnd()*.12 }); }
+  function frame(){
+    cx.clearRect(0,0,W,H); cx.lineWidth = 1;
+    for (var i = 0; i < drops.length; i++) { var d = drops[i]; cx.strokeStyle = 'rgba(160,180,205,'+d.a+')'; cx.beginPath(); cx.moveTo(d.x, d.y); cx.lineTo(d.x - d.l*.18, d.y + d.l); cx.stroke();
+      if (!still) { d.y += d.v; d.x -= d.v*.18; if (d.y > H) { d.y = -20; d.x = rnd()*(W+60); } } }
+    if (!still && !document.hidden) requestAnimationFrame(frame); else if (!still) setTimeout(frame, 500);
+  }
+  size(); addEventListener('resize', size); frame();
+})();
+
+var lastLayout = null;
+addEventListener('resize', function(){ var l = pickLayout(); if (l !== lastLayout) { lastLayout = l; drawMap(); } placeCursor(); });
+
+/* ---------------- init ---------------- */
+baseFrame = C.simulate([]).frames[0];
+renderPeople(); drawTypes(); drawDraft(); drawMine(); drawTL(); drawMap(); lastLayout = S.layout;
+window.__tickets = { CORE: C, S: S };
+})();
+</script>
+</body>
+</html>

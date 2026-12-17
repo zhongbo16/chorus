@@ -1,0 +1,125 @@
+#!/bin/bash
+# gd: the one command the improvement loop may run besides plain file operations.
+# Every sub-command is a fixed command line; arguments are checked against a pattern. Before Godot starts, the code
+# scan must pass, and Godot gets a private user-data folder so nothing here touches the player's real save files.
+set -u
+GUARD="$(cd "$(dirname "$0")/.." && pwd -P)"
+. "$GUARD/lib/common.sh"
+loop_paths
+if [ "$(pwd -P)" != "$PROJ" ]; then echo "gd: run this from the game project folder: $PROJ"; exit 2; fi
+find_python || { echo "gd: python3 not found"; exit 2; }
+TMP="$PROJ/.loop_tmp"; mkdir -p "$TMP"
+
+ok_word() { case "$1" in ''|*[!A-Za-z0-9_]*) return 1 ;; esac; return 0; }
+ok_list() { case "$1" in ''|*[!A-Za-z0-9_,]*) return 1 ;; esac; return 0; }
+ok_label() { case "$1" in ''|*[!A-Za-z0-9_-]*) return 1 ;; esac; return 0; }
+
+start_engine() {
+  find_godot || { echo "gd: Godot.app not found (Applications or Downloads)"; exit 2; }
+  if [ "$(cat "$STATE/userdir_isolated" 2>/dev/null)" != "yes" ]; then
+    echo "gd: refused. The launcher has not confirmed that Godot keeps test data away from the real save files on this machine."
+    exit 3
+  fi
+  if ! "$PY" "$GUARD/gate/scan.py" check "$PROJ" "$STATE/scan_baseline.tsv"; then
+    echo "gd: refused to start Godot: the code scan failed (see above). Remove the new call and try again."
+    exit 3
+  fi
+  XDG="$(fresh_xdg "$TMP")" || { echo "gd: could not make a temp folder"; exit 2; }
+  export XDG_DATA_HOME="$XDG/data" XDG_CONFIG_HOME="$XDG/config" XDG_CACHE_HOME="$XDG/cache"
+}
+
+summary() {  # <log> [compare]
+  echo "---- last lines of $1"
+  tail -n "${2:-40}" "$1" | cut -c1-240
+  echo "---- $("$PY" "$GUARD/gate/ratchet.py" counts "$1")   (full log: ${1#$PROJ/})"
+}
+
+sub="${1:-help}"
+[ $# -gt 0 ] && shift
+case "$sub" in
+  validate)
+    "$PY" tools/validate_ch8.py; exit $? ;;
+  gen)
+    "$PY" tools/gen_layout_ch8.py; exit $? ;;
+  py)
+    s="${1:-}"; [ $# -gt 0 ] && shift
+    case "$s" in tools/*.py) ;; *) echo "gd py: only scripts under tools/ (tools/<name>.py)"; exit 2 ;; esac
+    case "$s" in *..*|*[!A-Za-z0-9_./-]*) echo "gd py: bad script name"; exit 2 ;; esac
+    [ -f "$s" ] || { echo "gd py: no such file $s"; exit 2; }
+    for a in "$@"; do case "$a" in *..*|*[!A-Za-z0-9_./=,:-]*) echo "gd py: argument not allowed: $a"; exit 2 ;; esac; done
+    "$PY" "$s" "$@"; exit $? ;;
+  scan)
+    "$PY" "$GUARD/gate/scan.py" check "$PROJ" "$STATE/scan_baseline.tsv"; exit $? ;;
+  import)
+    start_engine
+    run_to 900 "$GODOT" --headless --path . --import > "$TMP/last_import.log" 2>&1; rc=$?
+    tail -n 15 "$TMP/last_import.log" | cut -c1-240; echo "---- import exit=$rc"; exit $rc ;;
+  test)
+    m="${1:-}"; ok_word "$m" || { echo "gd test <mode>   (a test mode name: letters, digits, _)"; exit 2; }
+    start_engine
+    run_to "$(conf TEST_TIMEOUT 2400)" "$GODOT" --headless --path . --fixed-fps 60 -- --test "--v2=$m" > "$TMP/last_test_$m.log" 2>&1; rc=$?
+    summary "$TMP/last_test_$m.log"; echo "---- test $m exit=$rc"; exit $rc ;;
+  full)
+    start_engine
+    run_to "$(conf FULL_TEST_TIMEOUT 5400)" "$GODOT" --headless --path . --fixed-fps 60 -- --test > "$TMP/last_full.log" 2>&1; rc=$?
+    summary "$TMP/last_full.log" 25; echo "---- full run exit=$rc"
+    if [ -f "$STATE/baseline.names" ]; then
+      "$PY" "$GUARD/gate/ratchet.py" compare "$STATE/baseline.names" "$TMP/last_full.log" --base-fail "$(cat "$STATE/baseline.fail" 2>/dev/null || echo 0)" --base-err "$(cat "$STATE/baseline.err" 2>/dev/null || echo 0)"
+    fi
+    exit $rc ;;
+  script)
+    s="${1:-}"
+    case "$s" in res://tests/*.gd) ;; *) echo "gd script res://tests/<name>.gd"; exit 2 ;; esac
+    case "${s#res://tests/}" in *[!A-Za-z0-9_.]*|*..*) echo "gd script: bad name"; exit 2 ;; esac
+    start_engine
+    run_to 900 "$GODOT" --headless --path . --script "$s" > "$TMP/last_script.log" 2>&1; rc=$?
+    summary "$TMP/last_script.log"; echo "---- script exit=$rc"; exit $rc ;;
+  smoke)
+    p="${1:-shore}"
+    case "$p" in shore|med|turbine|compute|hall|exit) ;; *) echo "gd smoke <shore|med|turbine|compute|hall|exit>"; exit 2 ;; esac
+    start_engine
+    run_to 300 "$GODOT" --headless --path . --fixed-fps 60 --quit-after 900 -- "--goto=$p" > "$TMP/last_smoke.log" 2>&1; rc=$?
+    summary "$TMP/last_smoke.log" 15; echo "---- smoke $p exit=$rc"; exit $rc ;;
+  shots)
+    label="${1:-}"; names="${2:-}"
+    ok_label "$label" && ok_list "$names" || { echo "gd shots <label> <name,name,...>   pictures go to loop/shots/<label>/"; exit 2; }
+    start_engine
+    out="$PROJ/loop/shots/$label"; mkdir -p "$out"
+    if [ "$(uname -s)" = "Linux" ] && [ -z "${DISPLAY:-}" ] && command -v xvfb-run >/dev/null 2>&1; then
+      run_to 900 xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT" --path . --rendering-driver vulkan --audio-driver Dummy --fixed-fps 60 --resolution 640x360 -- "--shots=$out" "--only=$names" > "$TMP/last_shots.log" 2>&1; rc=$?
+    else
+      run_to 600 "$GODOT" --path . --fixed-fps 60 --resolution 1280x720 -- "--shots=$out" "--only=$names" > "$TMP/last_shots.log" 2>&1; rc=$?
+    fi
+    tail -n 12 "$TMP/last_shots.log" | cut -c1-240
+    echo "---- shots exit=$rc; files now in loop/shots/$label/:"; ls "$out" 2>/dev/null | tail -n 30
+    exit $rc ;;
+  perf)
+    label="${1:-}"; names="${2:-}"
+    ok_label "$label" && ok_list "$names" || { echo "gd perf <label> <name,name,...>   frame times go to loop/shots/<label>/perf.txt (the game must implement --perf=)"; exit 2; }
+    start_engine
+    out="$PROJ/loop/shots/$label"; mkdir -p "$out"
+    run_to 600 "$GODOT" --path . --resolution 1280x720 -- "--perf=$out/perf.txt" "--only=$names" > "$TMP/last_perf.log" 2>&1; rc=$?
+    tail -n 12 "$TMP/last_perf.log" | cut -c1-240
+    echo "---- perf exit=$rc"; [ -f "$out/perf.txt" ] && cat "$out/perf.txt" | head -n 40
+    exit $rc ;;
+  netprobe)   # used only by the launcher's self-test: this must FAIL inside the cage
+    curl -m 6 -sS -o /dev/null https://example.com > "$TMP/netprobe.err" 2>&1; rc=$?
+    echo "NETPROBE exit=$rc" | tee "$TMP/netprobe.txt"; exit 0 ;;
+  *)
+    cat <<'H'
+gd: what the loop can run
+  gd validate                 check story / layout / systems data (tools/validate_ch8.py)
+  gd gen                      regenerate chapters/ch8/layout.json from the generator modules
+  gd py tools/<name>.py ...   run one of the project's Python tools
+  gd scan                     the code scan the gate will run (no new process / network / outside-file calls)
+  gd import                   Godot import (after adding files)
+  gd test <mode>              one test process:  --test --v2=<mode>   (see tests/test_<mode>.gd)
+  gd full                     the whole test run, compared with the baseline the gate uses
+  gd script res://tests/<name>.gd   a pure-logic test script
+  gd smoke <place>            start the game at a place and run 15 s:  shore med turbine compute hall exit
+  gd shots <label> <names>    real screenshots (a game window opens briefly) into loop/shots/<label>/
+  gd perf <label> <names>     real frame times at named viewpoints into loop/shots/<label>/perf.txt
+                              (starts the game with --perf=<file> --only=<names>; the game has to implement --perf=)
+H
+    exit 0 ;;
+esac

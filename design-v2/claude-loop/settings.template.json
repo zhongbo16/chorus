@@ -1,0 +1,69 @@
+{
+  "_doc": "Template. The launcher fills in the @@...@@ parts and writes state/settings.json, which is passed to Claude Code with --settings. Do not edit state/settings.json by hand; edit this file or gate/protected.txt.",
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "disableBypassPermissionsMode": "disable",
+    "blockWritesOutsideWorkingDirectories": true,
+    "blockReadsOutsideWorkingDirectories": "@@BLOCK_READS@@",
+    "allow": [
+      "Edit(//@@PROJ@@/**)",
+      "Bash(@@GD@@ *)",
+      "Bash(@@GD@@)",
+      "Bash(mkdir *)",
+      "Bash(cp *)",
+      "Bash(mv *)",
+      "Bash(rm *)",
+      "Bash(touch *)"
+    ],
+    "deny": [
+      "WebFetch",
+      "WebSearch",
+      "mcp__*",
+      "Edit(//@@GUARD@@/**)",
+      "Edit(//@@PROJ@@/.git/**)",
+      "Edit(~/.claude/**)",
+      "Bash(git push *)",
+      "Bash(git remote *)",
+      "Bash(git config *)",
+      "Bash(git clone *)",
+      "Bash(git fetch *)",
+      "Bash(git pull *)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(nc *)",
+      "Bash(open *)",
+      "Bash(osascript *)",
+      "Bash(sudo *)",
+      "Bash(brew *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(pip *)",
+      "Bash(pip3 *)",
+      "Bash(launchctl *)",
+      "Bash(crontab *)",
+      "Bash(defaults *)",
+      "Bash(chmod *)",
+      "Bash(ln *)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": false,
+    "excludedCommands": "@@EXCLUDED@@",
+    "filesystem": {
+      "denyWrite": ["@@GUARD_ABS@@", "@@PROJ_ABS@@/.git/hooks", "@@PROJ_ABS@@/.git/config", "@@PROJ_ABS@@/.claude", "@@PROJ_ABS@@/.mcp.json", "@@PROJ_ABS@@/CLAUDE.md"]
+    },
+    "network": {
+      "allowedDomains": []
+    }
+  },
+  "enableAllProjectMcpServers": false,
+  "disableAllHooks": true,
+  "env": {
+    "CHORUS_LOOP": "1"
+  }
+}

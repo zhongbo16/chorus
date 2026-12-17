@@ -1,0 +1,564 @@
+{
+ "_doc": "北岸 2.0 · 第 B 步的规则数字。放进工程的 chapters/ch8/systems.json。代码里不写这些数；要调手感就改这里。时间单位是游戏里的秒，距离是米，温度是摄氏度。",
+ "format": 1,
+ "tickets": {
+  "id_start": 2231,
+  "player_open_max": 3,
+  "window_len_s": 120,
+  "window_start_s": {
+   "now": 0,
+   "in3": 180,
+   "in6": 360
+  },
+  "routine_min_delay_s": 180,
+  "travel_speed_mult": 1.3,
+  "busy_priorities": [
+   1,
+   2
+  ],
+  "unconfirmed_after_s": 150,
+  "repeat_fault": {
+   "count": 3,
+   "within_s": 600,
+   "escalate_to": 1,
+   "robots": 2,
+   "hold_s": 120
+  },
+  "actions": {
+   "patrol_line": {
+    "takers": [
+     "dog"
+    ],
+    "work_s": 0,
+    "lasts": "window"
+   },
+   "inspect": {
+    "takers": [
+     "dog",
+     "care",
+     "guide"
+    ],
+    "work_s": 20
+   },
+   "clean": {
+    "takers": [
+     "cleaner"
+    ],
+    "work_s": 45
+   },
+   "clear": {
+    "takers": [
+     "care"
+    ],
+    "work_s": 25
+   },
+   "escort": {
+    "takers": [
+     "guide"
+    ],
+    "work_s": 0,
+    "lasts": "route"
+   },
+   "reset": {
+    "takers": [
+     "dog",
+     "care",
+     "cleaner",
+     "cart"
+    ],
+    "work_s": 45,
+    "then": "remote_reset"
+   },
+   "verify_sign": {
+    "takers": [
+     "guide"
+    ],
+    "work_s": 10
+   },
+   "return_visitor": {
+    "takers": [
+     "care"
+    ],
+    "work_s": 0,
+    "clock_cost_s": 240
+   },
+   "care_visit": {
+    "takers": [
+     "care",
+     "dog"
+    ],
+    "work_s": 8
+   },
+   "wait": {
+    "takers": [
+     "care",
+     "dog"
+    ],
+    "work_s": 0,
+    "lasts": "until_resolved"
+   }
+  },
+  "player_actions": [
+   "patrol_line",
+   "inspect",
+   "clean",
+   "clear",
+   "escort"
+  ],
+  "reason_priority": {
+   "routine": 4,
+   "reading": 2,
+   "wet": 3,
+   "leak": 2,
+   "dark": 2,
+   "heat": 3,
+   "visitor": 3,
+   "blocked": 3
+  },
+  "reason_for_action": {
+   "patrol_line": [
+    "routine",
+    "reading",
+    "leak",
+    "dark"
+   ],
+   "inspect": [
+    "routine",
+    "reading",
+    "leak",
+    "dark",
+    "heat"
+   ],
+   "clean": [
+    "routine",
+    "wet"
+   ],
+   "clear": [
+    "blocked"
+   ],
+   "escort": [
+    "visitor"
+   ]
+  }
+ },
+ "roster": {
+  "_doc": "厂里的机器人。感知参数沿用第0章的 robots.types（dog / care / delivery / cleaner）。",
+  "dog_turbine": {
+   "type": "dog",
+   "home_line": "turbine_a",
+   "lines": [
+    "turbine_a",
+    "turbine_b",
+    "turbine_c"
+   ]
+  },
+  "dog_compute": {
+   "type": "dog",
+   "home_line": "compute_c",
+   "lines": [
+    "compute_a",
+    "compute_b",
+    "compute_c"
+   ]
+  },
+  "care_yard": {
+   "type": "care",
+   "area": [
+    "visitor",
+    "med",
+    "apron",
+    "gallery"
+   ]
+  },
+  "care_road": {
+   "type": "care",
+   "area": [
+    "road",
+    "lng",
+    "apron",
+    "switchgear"
+   ]
+  },
+  "guide": {
+   "type": "guide",
+   "post": "visitor"
+  },
+  "cleaner_turbine": {
+   "type": "cleaner",
+   "area": [
+    "turbine",
+    "switchgear"
+   ],
+   "starts": "active"
+  },
+  "cleaner_compute": {
+   "type": "cleaner",
+   "area": [
+    "compute",
+    "dock"
+   ],
+   "starts": "docked"
+  },
+  "cleaner_north": {
+   "type": "cleaner",
+   "area": [
+    "hall",
+    "room"
+   ],
+   "starts": "docked"
+  },
+  "cart_a": {
+   "type": "delivery",
+   "loop": "service",
+   "phase": 0.0
+  },
+  "cart_b": {
+   "type": "delivery",
+   "loop": "service",
+   "phase": 0.5
+  }
+ },
+ "perception": {
+  "_doc": "亮处照第0章的参数。暗处用红外：背景不低于 ir_warm_min 的地方她不被发现。室外下雨时湿雨衣算作背景温度。蒸汽挡住一切视线。",
+  "ir_warm_min_c": 30,
+  "body_c": 34.5,
+  "rain_c": 27,
+  "coat_dry_s": 60,
+  "camera_dwell_s": 3,
+  "camera_ticket": {
+   "action": "inspect",
+   "priority": 2
+  },
+  "report_ticket": {
+   "action": "care_visit",
+   "priority": 2,
+   "robots": 2
+  },
+  "busy_see_ticket": {
+   "action": "care_visit",
+   "priority": 3
+  },
+  "registered": {
+   "dogs_engage": false,
+   "reports": false,
+   "visitor_zones": [
+    "visitor",
+    "med",
+    "apron",
+    "road"
+   ],
+   "offzone_ticket": {
+    "action": "return_visitor",
+    "priority": 3
+   },
+   "sync_s": 12,
+   "walk_back": {
+    "_doc": "车道 F：关怀员走过来，把她沿关怀员的路网领回访客中心（她跟着走，只能看，不能自己走）。reach_m：她离路网多远以内它才来；follow_m：她跟在后面的距离；fallback_s：走了这么久还没到，就照旧直接送回。",
+    "to_node": "v_in",
+    "reach_m": 6.0,
+    "follow_m": 1.4,
+    "her_speed": 1.6,
+    "arrive_m": 2.5,
+    "skip_s": 2.0,
+    "fallback_s": 90
+   }
+  },
+  "penlight": {
+   "_doc": "第 D 步：笔灯，L 开关（创造模式里 L 仍是工作灯）。开着的时候，黑的地方机器人按亮处的参数看她（距离、角度、视线照旧，蒸汽仍然挡住）；关掉就回到红外的规则。摄像头的规则不变。画质高时它投影（全章第 8 盏投影灯），画质低时不投影。",
+   "range_m": 7,
+   "angle_deg": 34,
+   "energy": 2.2,
+   "color": "fff1d6",
+   "seen_as_lit": true
+  }
+ },
+ "power": {
+  "lighting_sections": {
+   "breaker_light_yard": [
+    "med",
+    "lng",
+    "visitor",
+    "apron",
+    "road",
+    "tower_walk",
+    "pipe_bridge"
+   ],
+   "breaker_light_turbine": [
+    "turbine",
+    "switchgear",
+    "turbine_roof",
+    "stack_platform"
+   ],
+   "breaker_light_compute": [
+    "compute",
+    "dock",
+    "compute_roof",
+    "room"
+   ],
+   "breaker_light_hall": [
+    "hall",
+    "hall_loft",
+    "hall_roof"
+   ]
+  },
+  "never_lit": [
+   "intake",
+   "pump_house",
+   "gallery",
+   "tunnel",
+   "condenser_pit",
+   "plenum",
+   "hall_pit"
+  ],
+  "self_lit": {
+   "_doc": "车道 F：照明分区失电时，这一区里自己发光的小东西（屏、指示灯、表盘）一起灭。例外：机架进线上的东西（名字以这些开头的节点、这些区）、应急灯；not_self_lit 是看起来发光、其实不是设备的东西（霜）。screen_text：算作屏幕的字的颜色。",
+   "screen_text": [
+    "6dff9e",
+    "bfe0ff"
+   ],
+   "rack_feed_names": [
+    "rack_",
+    "dev_breaker_rack",
+    "dev_pump_cool"
+   ],
+   "rack_feed_zones": [],
+   "not_self_lit": [
+    "props_frost",
+    "pipes_frost"
+   ]
+  },
+  "hold_s": 1.5,
+  "fault": {
+   "action": "reset",
+   "priority": 2
+  },
+  "emergency_lamp_spacing_m": 12,
+  "doors": {
+   "_doc": "门的名字用第 A 步 graph 里的门；这里只定哪一类。fail_open = 失电开（消防通道），fail_lock = 失电锁。",
+   "fail_open": [
+    "turbine_main",
+    "switchgear_road",
+    "dock_robot_door",
+    "visitor_doors"
+   ],
+   "fail_lock": [
+    "turbine_north",
+    "compute_room",
+    "hall_main",
+    "lng_gate"
+   ]
+  }
+ },
+ "steam": {
+  "hold_s": 1.5,
+  "cloud_radius_m": 6,
+  "cloud_grow_s": 5,
+  "cloud_fade_s": 15,
+  "core_radius_m": 1.5,
+  "fault": {
+   "action": "reset",
+   "priority": 2
+  },
+  "confirm_distance_m": 8,
+  "blocked_remote_close_s": 60,
+  "wet_radius_m": 4,
+  "wet_fault": {
+   "action": "clean",
+   "priority": 3
+  }
+ },
+ "water": {
+  "gate_hold_s": 6,
+  "intake": {
+   "level_open_m": 0.9,
+   "level_closed_m": 0.15,
+   "drain_s": 40,
+   "refill_s": 40,
+   "low_feed_after_s": 90,
+   "throttle_after_s": 120,
+   "throttle_to": 0.4,
+   "fault": {
+    "action": "inspect",
+    "priority": 1,
+    "robots": 2,
+    "at": "med_feed_header"
+   },
+   "gate_ticket": "unassigned",
+   "_doc": "水位 = 渠底以上的水深。"
+  },
+  "outfall": {
+   "level_open_m": -0.65,
+   "level_closed_m": 0.9,
+   "rise_s": 60,
+   "fall_s": 60,
+   "throttle_after_s": 120,
+   "throttle_to": 0.4,
+   "fault": {
+    "action": "reset",
+    "priority": 1,
+    "taker": "care",
+    "work_s": 20
+   },
+   "_doc": "水位 = 廊里检修走道以上的水深；开闸时 −0.65（水在走道以下的明渠里），关闸后涨到走道以上 0.9 m（齐腰）。"
+  },
+  "wade_above_m": 0.5,
+  "wade_speed": 0.55,
+  "disturbed_reads": [
+   "water"
+  ],
+  "settle_s": 60
+ },
+ "cooling": {
+  "hold_s": 2,
+  "base_c": 34.5,
+  "step_c": 0.5,
+  "step_every_s": 30,
+  "max_rise_c": 4.0,
+  "recover_step_c": 0.5,
+  "recover_every_s": 30,
+  "fault": {
+   "action": "reset",
+   "priority": 1,
+   "confirm_at": "pump_panel"
+  },
+  "record": [
+   "copies_heat_peak_c",
+   "copies_heat_seconds",
+   "pumps_stopped_count"
+  ]
+ },
+ "trolley": {
+  "hold_s": 2,
+  "fault": {
+   "action": "clear",
+   "priority": 3
+  }
+ },
+ "signs": {
+  "read_range_m": 5,
+  "verify_after_detours": 2,
+  "_lane_a": "added in 6B2 lane A: how close to a robot's next leg a sign must stand to lie on it, how long a robot ignores a sign it just obeyed, two obediences within boxed_in_s on different signs means no other path, the guide's walking speed (as bots.gd already assumes), the hold to wipe her own sign",
+  "edge_m": 1.5,
+  "obey_cool_s": 6,
+  "boxed_in_s": 60,
+  "guide_speed_mps": 1.2,
+  "erase_hold_s": 1.0,
+  "verify_ticket": {
+   "action": "verify_sign",
+   "priority": 3
+  },
+  "effects": {
+   "detour": "机器人不走这条边，改走别的路；没有别的路就停下开单",
+   "closed": "机器人不进这扇门",
+   "visitor": "这一段算参观路线：登记过的访客在这里不会被送回，导览路线可以从这里延伸",
+   "gate_open": "只有老泵房那一块牌位能写；v7 的蟹读到以后去开取水闸"
+  },
+  "v7_crab_gate_s": 50
+ },
+ "listen": {
+  "clamp_range_m": 0.3,
+  "em_range_m": 2,
+  "rain_roof_range_mult": 0.5,
+  "spike_lead_s": 0.6,
+  "rail": {
+   "volts": 750,
+   "loaded_extra_a": 82,
+   "loaded_extra_kw": 61.4
+  }
+ },
+ "imitate": {
+  "beacon": {
+   "record_s": 12,
+   "stay_m": 2,
+   "replay_max_s": 180,
+   "uses_per_night": 1,
+   "end_ticket": {
+    "action": "care_visit",
+    "priority": 1,
+    "robots": 2
+   }
+  },
+  "cup": {
+   "start_c": 85,
+   "ambient_c": 27,
+   "tau_s": 205,
+   "hot_above_c": 45,
+   "detect_range_m": 12,
+   "heat_radius_m": 2,
+   "ticket": {
+    "action": "inspect",
+    "priority": 3
+   }
+  }
+ },
+ "pods": {
+  "headway_s": 40,
+  "speed_mps": 4,
+  "dwell_s": 8,
+  "curtain_range_m": 6,
+  "blocked_ticket": {
+   "action": "inspect",
+   "priority": 2
+  },
+  "tank_arrival_clock": "03:58"
+ },
+ "crabs": {
+  "new_count": 2,
+  "see_range_m": 4,
+  "report": {
+   "action": "care_visit",
+   "priority": 2,
+   "at": "intake_ladder_top"
+  },
+  "retreat_below_level_m": 0.3,
+  "_lane_c": "added in 6B2 lane C: how fast the new crabs walk their wall and go down to the sump",
+  "patrol_speed_mps": 0.3,
+  "retreat_speed_mps": 0.8
+ },
+ "escort": {
+  "_doc": "6B2 lane C: the guide's tour. near_m: while she is this close to the guide no robot engages, reports or returns her; wait_m: the guide waits for her when she is farther behind than this; line_m: farther than this from the green line (and from a visitor sign) is off the line; off_grace_s: how long off the line counts as leaving it. Walking speed: signs.guide_speed_mps.",
+  "near_m": 6,
+  "wait_m": 4,
+  "line_m": 3,
+  "off_grace_s": 1.5,
+  "ticket": {
+   "action": "escort",
+   "priority": 3
+  }
+ },
+ "predict": {
+  "_doc": "第 C 步：厂里的路线预测。算法在 scripts/plant_core.gd（从 plant_core.py 逐函数移植，有对拍向量），这里只放接线用的数字。",
+  "targets": [
+   "plant",
+   "turbine",
+   "compute",
+   "hall",
+   "exit"
+  ],
+  "recommit": "每次她进了一处（resolve）以后，给所有还没进的目标重新写一遍预测；落地上岸时写第一遍",
+  "prepared_window_s": 300,
+  "position_fresh_s": 60,
+  "max_waits": 2,
+  "wait_ticket": {
+   "action": "wait",
+   "priority": 3
+  },
+  "exit_door_bonus": 0.1,
+  "wait_module_c": 71,
+  "exit_wait_c": 37
+ },
+ "robots_speech": {
+  "_doc": "机器人按工单说话时，她在多远以内才听得见（搭建时补的；和礁上 bark 的距离同一个量级）。",
+  "earshot_m": 12
+ },
+ "strips": {
+  "_doc": "第 D 步：蓄光条。不用电，哪一段断电都照常亮。只贴在她能走的边上：台阶沿、梯子的头和脚、舱盖和地砖的框、走道和坑的边、管廊的地脚、钻行口。比任何一块屏都暗，颜色和三种眼灯（青、琥珀、粉）以及参观的绿线都分得开。skip_zones：故意留黑、不贴的区域（搭建时填，报告里说明）。near_m：她离蓄光条多近算「看见了」（第一次的那句话）。",
+  "color": "cfe8a0",
+  "energy": 0.55,
+  "dash_m": 0.3,
+  "gap_m": 0.45,
+  "width_m": 0.04,
+  "near_m": 3.0,
+  "skip_zones": []
+ }
+}

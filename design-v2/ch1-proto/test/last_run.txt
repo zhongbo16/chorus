@@ -1,0 +1,31 @@
+ 1. PASS  title card shows ch1.json title text  -- 第1章「清算中」
+ 2. PASS  18,000 corridor niches are instanced (6 InstancedMesh of 3,000, plus the 400-niche wall)  -- stats {'entities': 135, 'meshes': 72, 'instanced': 7, 'instances': 18400, 'points': 16608, 'colliders': 42, 'lights': 41, 'skipped': {}}
+ 3. PASS  intro plays (sys line from ch1.json intro)
+ 4. PASS  lift: E at the lobby lift gate puts the player on floor 14  -- prompt "E · 乘电梯 · 14 层", y=52.0
+ 5. PASS  walk lift hall → hub → corridor B (real W/Shift keys)  -- pos [44.91, 52, 0.0]
+ 6. PASS  reach the idle niche B-0417 at the east end  -- pos [58.95, 52, -0.63], clock 01:45
+ 7. PASS  idle read: hold E → magnitude guess appears first (mental_mode magnitude_guess)  -- options ['1 0.001–0.01 W', '2 0.01–0.1 W', '3 0.1–1 W', '4 1–10 W'], picked 3
+ 8. PASS  idle read result shows (data line from ch1.json)  -- 邻格 B-0417 · 48 V × 0.06 A
+ 9. PASS  thermal at B-0388 before 02:10 is 29 ± 0.5 °C  -- 29.0 °C at clock 01:47
+10. PASS  active niche cannot be read before 02:10  -- prompt "宁海数据格 · 02:10 苏醒 · 01:48"
+11. PASS  thermal at B-0388 after 02:10 is 33 ± 0.5 °C, neighbour B-0417 still 29  -- B-0388 33.0 °C (its nameplate 29.0 °C), B-0417 29.0 °C, clock 02:10
+12. PASS  thermal view screenshot has the warm niche under the crosshair (33 °C)  -- 33.0 °C from 2.8 m
+13. PASS  active read after 02:10: guess, then result and the yao_if line for "idle read first"  -- guess shown True, options ['1 0.1–1 W', '2 1–10 W', '3 10–100 W', '4 100–1000 W'], picked 2, result line True, yao_if line True: 十四倍。整层楼只有它醒着。
+14. PASS  a robot (导览员) seeing the player raises detection  -- max detection 0.25, detect bar opacity 1
+15. PASS  being escorted ends in the failure screen (fail.audit)  -- escort bar "被关怀中 · 车辆到达 14s · 跑出视线可以甩开", title "您的访问已被妥善记录。"
+16. PASS  R retries at the last reading point (active check_pos)  -- pos [58.9, 52, -0.7], check_pos [58.9, 52.1, -0.7]
+17. PASS  ticket read shows the ticket panel with the grey ping_label
+18. PASS  objectives completed in order idle → active → ticket  -- ['idle', 'active', 'ticket']
+19. PASS  ledger panel (ch1.json ledger) appears after all reads
+20. PASS  choice records its flag (option 1 → ch1_forced = true) and plays the branch  -- options ['1 当场强行读取第二行', '2 留到拿到 03 之后'], flags {'guess_idle': True, 'guess_active': True, 'ch1_second_line': 0, 'ch1_forced': True}
+21. PASS  ending: 陆衡 walks in and speaks (ch1.json ending)  -- 陆衡 at 3.4 m
+22. PASS  ending phone message (ch1.json) appears
+23. PASS  end card appears with ch1.json endcard text
+24. PASS  nanbu_ch0.json loads through the layout loader without exceptions  -- {"entities": 722, "meshes": 699, "instanced": 5, "instances": 187, "colliders": 166, "lights": 13, "reads": 3, "talks": 3, "looks": 5, "robots": 5, "spawn": true, "skipped": {"roof": 5}, "warnings": []}
+25. PASS  every step type in ch1.json is implemented  -- []
+26. PASS  no console errors
+27. PASS  no requests to anything but the local server
+frame time (headless SwiftShader, 960x540, corridor B looking east): median 120 ms, p95 126 ms over 35 frames
+console warnings: 4 | first: [.WebGL-0xfdc0033ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+
+27 passed, 0 failed

@@ -1,0 +1,319 @@
+PASS spawn_on_floor
+PASS clock_starts_0240
+PASS layout_matches_core
+PASS walk_seawall_to_hub1
+PASS clock_interpolates_while_walking
+PASS reef_console_opens
+PASS reef_console_percent_only_from_8
+PASS reef_console_counts_only_below_8
+PASS path_behind_commit_sinks
+PASS lit_side_counts_seen
+PASS near_walker_night1_first_stop_fork15
+PASS intercept_basis_has_her_counts_night1
+PASS ask_basis_flag_and_notebook
+PASS notebook_shows_robot_count
+PASS caught_returns_to_stretch_start_plus4
+PASS halves_restored_after_return
+PASS night1_ends_by_tide
+PASS retry_night2_same_session
+PASS notebook_gains_date
+PASS thermal_on_hub_is_seen_once
+PASS near_walker_intercepted_at_fork5_night2
+PASS intercept_basis_has_her_counts_night2
+PASS night2_return_plus4
+PASS third_seen_ends_night_seen_card
+PASS retry_night3
+PASS wave_picks_side
+PASS wave_blocks_other_side
+PASS wave_costs_one_minute
+PASS crab_sets_three_values
+PASS crab_v7_leads_with_lamp
+PASS v7_side_committed
+PASS boat_look_sets_found_boat
+PASS boat_deck_walkable
+PASS take_probe_sets_flag
+PASS boat_wall_look
+PASS scripted_walker_lands_inside_window
+PASS landing_sets_phase_shore
+PASS patroller_only_at_stations_never_v7_300_steps
+PASS warm_tongue_only_in_narrow
+PASS warm_tongue_is_plus8
+PASS gallery_sets_phase_plant
+PASS gallery_floor
+PASS guide_unregistered
+PASS dog_unregistered_escorts_to_taxi_fail
+PASS fail_retry_returns_to_last_read
+PASS balance_refuses_before_stack_gen
+PASS headcount_refuses_before_nameplate
+PASS stack_needs_temperature
+PASS stack_over_range_mid_312_wide
+PASS stack_thermal_lock_meets_need
+PASS read_stack_iface
+PASS read_gen_iface
+PASS read_balance_iface
+PASS nameplate_look_meets_need
+PASS read_headcount_iface
+PASS ledger_after_four_reads_no_water_row
+PASS phase_rehearsal_after_all_read
+PASS mental_wrong_does_not_complete
+PASS read_gen_mental
+PASS probe_gives_stack_temperature
+PASS read_stack_mental_via_probe
+PASS read_balance_mental
+PASS tower_count_gate
+PASS read_water_mental
+PASS read_headcount_mental
+PASS ledger_includes_water_row_when_done
+PASS read_water_iface
+PASS guide_registered
+PASS dog_registered_visitor_never_escalates
+PASS commit_exit_on_compute_door
+PASS schedule_screen_matches_exit
+PASS room_sets_found_room
+PASS rehearsal_hall_walkable
+PASS rehearsal_hall_5000_lights
+PASS o3_speaks_with_interface_off
+PASS shadow_lights_capped
+PASS quality_low_is_cheaper
+PASS room_door_opens_when_near
+  [1] PASS s1_landed
+  [1] PASS s1_phase_plant
+  [1] PASS s1_registration
+  [1] PASS s1_read_stack_iface
+  [1] PASS s1_read_gen_iface
+  [1] PASS s1_read_balance_iface
+  [1] PASS s1_read_headcount_iface
+  [1] PASS s1_mental_reads_flag
+  [1] PASS s1_ledger_rows
+  [1] PASS s1_commit_exit
+  [1] PASS s1_pre_answer_spoken_while_menu_open_0
+  [1] PASS s1_pre_answer_spoken_while_menu_open_1
+  [1] PASS s1_pre_answer_spoken_while_menu_open_2
+  [1] PASS s1_phase_console_after_cheng
+  [1] PASS s1_pre_counts
+  [1] PASS s1_cheng_open_line_from_record
+  [1] PASS s1_phase_exit
+  [1] PASS s1_copies_flag
+  [1] PASS s1_message_flag
+  [1] PASS s1_predict_readout
+  [1]   exit written: side L conf 0.88 robot true top short
+  [1] PASS s1_near_walker_written_near_lit_door
+  [1] PASS s1_door_thermal_line
+  [1] PASS s1_walked_through_door
+  [1] PASS s1_exit_outcome_matches_core
+  [1] PASS s1_interlude_equals_log
+  [1] PASS s1_end_card
+  [1] PASS s1_exit_flag
+  [1] PASS s1_result_file
+  [1] PASS STYLE 1
+PASS full_chapter_style_1
+  [2] PASS s2_map_hides_boat_before_found
+  [2] PASS s2_probe_taken
+  [2] PASS s2_map_shows_boat_after_found
+  [2] PASS s2_landed
+  [2] PASS s2_phase_plant
+  [2] PASS s2_registration
+  [2] PASS s2_read_water_mental
+  [2] PASS s2_careless_walk_caught_by_quadruped
+  [2] PASS s2_read_stack_mental
+  [2] PASS s2_read_gen_mental
+  [2] PASS s2_read_balance_mental
+  [2] PASS s2_careful_route_passes_quadruped
+  [2] PASS s2_read_headcount_mental
+  [2] PASS s2_mental_reads_flag
+  [2] PASS s2_ledger_rows
+  [2] PASS s2_commit_exit
+  [2] PASS s2_pre_answer_spoken_while_menu_open_0
+  [2] PASS s2_pre_answer_spoken_while_menu_open_1
+  [2] PASS s2_pre_answer_spoken_while_menu_open_2
+  [2] PASS s2_phase_console_after_cheng
+  [2] PASS s2_pre_counts
+  [2] PASS s2_said_not_asked
+  [2] PASS s2_cheng_open_line_from_record
+  [2] PASS s2_gate_wrong_stays
+  [2] PASS s2_phase_exit
+  [2] PASS s2_copies_flag
+  [2] PASS s2_message_flag
+  [2] PASS s2_predict_readout
+  [2]   exit written: side R conf 0.55 robot false top dark
+  [2] PASS s2_lamp_avoider_written_far_dark_door
+  [2] PASS s2_door_thermal_line
+  [2] PASS s2_walked_through_door
+  [2] PASS s2_exit_outcome_matches_core
+  [2] PASS s2_interlude_equals_log
+  [2] PASS s2_end_card
+  [2] PASS s2_exit_flag
+  [2] PASS s2_result_file
+  [2] PASS STYLE 2
+PASS full_chapter_style_2
+  [3] PASS s3_landed
+  [3] PASS s3_used_thermal_and_waves
+  [3] PASS s3_phase_plant
+  [3] PASS s3_registration
+  [3] PASS s3_read_stack_iface
+  [3] PASS s3_read_gen_iface
+  [3] PASS s3_read_balance_iface
+  [3] PASS s3_read_headcount_iface
+  [3] PASS s3_mental_reads_flag
+  [3] PASS s3_ledger_rows
+  [3] PASS s3_commit_exit
+  [3] PASS s3_pre_answer_spoken_while_menu_open_0
+  [3] PASS s3_pre_answer_spoken_while_menu_open_1
+  [3] PASS s3_pre_answer_spoken_while_menu_open_2
+  [3] PASS s3_phase_console_after_cheng
+  [3] PASS s3_pre_counts
+  [3] PASS s3_cheng_open_line_from_record
+  [3] PASS s3_phase_exit
+  [3] PASS s3_copies_flag
+  [3] PASS s3_message_flag
+  [3] PASS s3_predict_readout
+  [3]   exit written: side R conf 0.90 robot true top dark
+  [3] PASS s3_door_thermal_line
+  [3] PASS s3_walked_through_door
+  [3] PASS s3_exit_outcome_matches_core
+  [3] PASS s3_interlude_equals_log
+  [3] PASS s3_end_card
+  [3] PASS s3_exit_flag
+  [3] PASS s3_result_file
+  [3] PASS STYLE 3
+PASS full_chapter_style_3
+  [4] PASS s4_landed
+  [4] PASS s4_three_nights
+  [4] PASS s4_phase_plant
+  [4] PASS s4_registration
+  [4] PASS s4_read_water_mental
+  [4] PASS s4_careless_walk_caught_by_quadruped
+  [4] PASS s4_read_stack_iface
+  [4] PASS s4_read_gen_mental
+  [4] PASS s4_read_balance_iface
+  [4] PASS s4_careful_route_passes_quadruped
+  [4] PASS s4_read_headcount_iface
+  [4] PASS s4_mental_reads_flag
+  [4] PASS s4_ledger_rows
+  [4] PASS s4_commit_exit
+  [4] PASS s4_pre_answer_spoken_while_menu_open_0
+  [4] PASS s4_pre_answer_spoken_while_menu_open_1
+  [4] PASS s4_pre_answer_spoken_while_menu_open_2
+  [4] PASS s4_phase_console_after_cheng
+  [4] PASS s4_pre_counts
+  [4] PASS s4_said_not_asked
+  [4] PASS s4_cheng_open_line_from_record
+  [4] PASS s4_phase_exit
+  [4] PASS s4_copies_flag
+  [4] PASS s4_message_flag
+  [4] PASS s4_predict_readout
+  [4]   exit written: side L conf 0.83 robot true top short
+  [4] PASS s4_door_thermal_line
+  [4] PASS s4_walked_through_door
+  [4] PASS s4_exit_outcome_matches_core
+  [4] PASS s4_interlude_equals_log
+  [4] PASS s4_end_card
+  [4] PASS s4_exit_flag
+  [4] PASS s4_result_file
+  [4] PASS STYLE 4
+PASS full_chapter_style_4
+  [5] PASS s5_free_mode_from_title
+  [5] PASS s5_free_reef_both_ways_no_intercept_no_night_end
+  [5] PASS s5_free_patrollers_visible_at_stations
+  [5] PASS s5_free_look_text_but_no_flags
+  [5] PASS s5_free_flight
+  [5] PASS s5_free_jump_instant
+  [5] PASS s5_free_doors_open
+  [5] PASS s5_free_map_shows_all
+  [5] PASS s5_free_writes_nothing
+  [5] PASS STYLE 5
+PASS full_chapter_style_5
+PASS core_parity
+  sessions 44/44, calls compared 4353, statics checks 918, leaf values compared 567185
+PASS CH8 STAGE 4
+PASS CH8 STAGE 5
+  [6A free] PASS v2_free_creative_mode
+  [6A free] PASS v2_free_sea_cut_over_basements
+  [6A free] PASS v2_free_graph_nodes_named
+  [6A free] PASS v2_free_route_plant_door
+  [6A free] PASS v2_free_route_plant_over
+  [6A free] PASS v2_free_route_plant_under
+  [6A free] PASS v2_free_route_turbine_door
+  [6A free] PASS v2_free_route_turbine_over
+  [6A free] PASS v2_free_route_turbine_under
+  [6A free] PASS v2_free_route_compute_door
+  [6A free] PASS v2_free_route_compute_over
+  [6A free] PASS v2_free_route_compute_under
+  [6A free] PASS v2_free_route_hall_door
+  [6A free] PASS v2_free_route_hall_over
+  [6A free] PASS v2_free_route_hall_under
+  [6A free] PASS v2_free_three_ways_into_each_target
+  [6A free]   walked: plant_door 2.8s, plant_over 3.6s, plant_under 8.9s, turbine_door 3.1s, turbine_over 11.1s, turbine_under 7.8s, compute_door 2.3s, compute_over 7.6s, compute_under 8.3s, hall_door 0.8s, hall_over 10.9s, hall_under 10.2s
+  [6A free] PASS v2_free_floor_probe
+  [6A free]   floor probe: 24249 points over 29 floors
+  [6A free] PASS v2_free_devices_exist_with_look_prompts
+  [6A free] PASS v2_free_devices_pickable
+  [6A free]   devices: { "gate": 2, "printer_dead": 1, "printer": 13, "valve": 5, "terminal": 4, "breaker": 5, "tie": 1, "breaker_locked": 1, "sign_slot": 10, "pump": 3, "pump_panel": 1, "trolley": 3, "hangar": 1, "emergency_lamp": 1 }  lit areas 52
+  [6A free] PASS v2_free_model_buttons_light_and_speak
+  [6A free] PASS v2_free_model_north_blank
+  [6A free] PASS v2_free_zone_detail_visibility
+  [6A free]   instanced detail per zone: seawall 0, reef 0, shore 34, apron 66, intake 70, pump_house 48, gallery 0, tunnel 326, visitor 39, med 95, lng 77, road 162, tower_walk 184, pipe_bridge 39, turbine 77, condenser_pit 113, switchgear 200, turbine_roof 107, stack_platform 42, dock 49, compute 53, plenum 702, compute_roof 138, room 0, hall 0, hall_pit 1369, hall_loft 287, hall_roof 188
+  [6A free] PASS v2_free_map_layers
+  [6A free] PASS v2_free_fall_rescue_back_to_footing
+  [6A free] PASS v2_free_plenum_crouch_only
+  [6A free] PASS v2_free_wading_slow
+  [6A free] PASS V2 free
+PASS stage6a_free
+  [6A normal] PASS v2_normal_on_shore
+  [6A normal] PASS v2_normal_route_plant_door
+  [6A normal] PASS v2_normal_route_plant_over
+  [6A normal] PASS v2_normal_route_plant_under
+  [6A normal] PASS v2_normal_down_bark_once
+  [6A normal] PASS v2_normal_codex_plant_and_pump_house
+  [6A normal] PASS v2_normal_marks_all_six
+  [6A normal] PASS v2_normal_marks_all_plays_once
+  [6A normal] PASS v2_normal_safe_room_checkpoint
+  [6A normal] PASS v2_normal_compute_commit_once_any_way
+  [6A normal] PASS v2_normal_exit_phase_locks_hatch_and_loft
+  [6A normal] PASS V2 normal
+PASS stage6a_normal
+PASS CH8 STAGE 6A
+  [6B1 b1] PASS bus_priority_order
+  [6B1 b1] PASS bus_nearest_taker
+  [6B1 b1] PASS bus_preemption
+  [6B1 b1] PASS bus_windows_and_expiry
+  [6B1 b1] PASS bus_unconfirmed_reset
+  [6B1 b1] PASS bus_repeat_fault_escalation
+  [6B1 b1] PASS bus_busy_queue
+  [6B1 b1] PASS b1_place_label_follows_body
+  [6B1 b1] PASS b1_power_breaker_cycle
+  [6B1 b1]   [power] 67 s, state play, open tickets 0
+  [6B1 b1]   steam: may_see false seeing false
+  [6B1 b1] PASS b1_steam_cloud_blocks_and_remote_close
+  [6B1 b1] PASS b1_steam_clean
+  [6B1 b1]   [steam] 125 s, state play, open tickets 0
+  [6B1 b1] PASS b1_intake_gate
+  [6B1 b1]   [intake] 232 s, state play, open tickets 0
+  [6B1 b1] PASS b1_outfall_gate
+  [6B1 b1]   [outfall] 125 s, state play, open tickets 0
+  [6B1 b1] PASS b1_pump_gauges_and_restart
+  [6B1 b1] PASS b1_pump_result_fields
+  [6B1 b1]   [pump] 128 s, state play, open tickets 0
+  [6B1 b1]   busy: dog job 2238 state patrol travel 23.6 state enroute assignee ["dog_turbine"]
+  [6B1 b1] PASS b1_busy_robot_queues_her
+  [6B1 b1]   [busy] 104 s, state play, open tickets 0
+  [6B1 b1] PASS b1_infrared_rules
+  [6B1 b1]   [ir] 127 s, state play, open tickets 0
+  [6B1 b1] PASS b1_door_breaker
+  [6B1 b1]   [doors] 117 s, state play, open tickets 1
+  [6B1 b1] PASS b1_repeat_fault_escalates
+  [6B1 b1]   [repeat] 197 s, state play, open tickets 0
+  [6B1 b1] PASS b1_registered_visitor
+  [6B1 b1]   [registered] 6 s, state play, open tickets 0
+  [6B1 b1] PASS b1_trolley_stops_a_cart_and_is_cleared
+  [6B1 b1]   [trolley] 56 s, state play, open tickets 0
+  [6B1 b1] PASS b1_robots_on_their_graphs
+  [6B1 b1]   scenario times: { "1_power": 65.4, "2_steam_blocked_to_close": 60.0, "2_steam_total": 123.0, "3_intake_low_feed": 90.0, "3_intake_throttle": 120.0, "3_intake_lockable_after_reopen": 99.4, "4_outfall_reopened": 118.6, "5_pump_restart": 68.3 }
+  [6B1 b1]   nav segments: { "line:turbine_a": 4, "line:turbine_b": 4, "line:turbine_c": 6, "line:compute_a": 4, "line:compute_b": 4, "line:compute_c": 3, "care": 37, "cleaner": 41, "cart": 5 }
+  [6B1 b1] PASS V2 b1
+PASS stage6b1_b1
+  [6B1 b1free] PASS b1free_place_label_follows_body
+  [6B1 b1free] PASS b1free_queue_and_serve_without_engaging
+  [6B1 b1free] PASS V2 b1free
+PASS stage6b1_b1free
+PASS CH8 STAGE 6B1

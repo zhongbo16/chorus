@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>您平时走左边的</title>
+<meta name="claude:search" content="您平时走左边的（第二版）：《齐声》第8章「北岸」的桌面版小样。玩家在低潮的机器珊瑚礁上走十五个岔口，每个岔口两条路各有分钟数和维护灯，系统根据岔口的特征和她在类似岔口的做法提前两个岔口预测她，并在预测的一侧派巡检员等着；要不被猜中，就得在某些地方故意走慢的路。深色界面，冷灰与琥珀两种字，热读时地图变成铁虹色热成像。">
+<style>
+:root{
+  --bg:#070b13; --bg2:#0b111d; --panel:#0d1422; --line:#1b2536; --line2:#263248;
+  --text:#c7d0dc; --mute:#8592a5; --grey:#99a5b6; --dim:#465267; --faint:#2b3547;
+  --amber:#e6a24a; --amber2:#f0c07a; --amberbg:rgba(230,162,74,.10);
+  --pink:#e3a6bb; --pinkbg:rgba(227,166,187,.12); --paper:#e9e4da; --cyan:#7fd3d0;
+  --sans:"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --hand:"Kaiti SC","STKaiti","KaiTi","AR PL UKai CN","LXGW WenKai","Noto Serif CJK SC","Songti SC",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
+body{min-height:100vh;overflow-x:hidden}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+#app{position:relative;max-width:1480px;margin:0 auto;padding:12px 18px 24px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+header h1{font-size:21px;font-weight:500;letter-spacing:.12em;margin:0;color:#dfe5ee}
+header .sub{color:var(--mute);font-size:13px;letter-spacing:.06em}
+.hud{margin-left:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.date{font-family:var(--hand);font-style:italic;color:var(--amber2);font-size:17px;transform:rotate(-2deg);display:inline-block}
+.clock{font-variant-numeric:tabular-nums;font-size:22px;letter-spacing:.08em;color:#dfe5ee;font-weight:300}
+.tide{display:flex;flex-direction:column;gap:3px;min-width:170px}
+.tide .bar{position:relative;height:6px;background:#0f1a2a;border:1px solid var(--line2);border-radius:3px;overflow:hidden}
+.tide .bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#1d3550,#2f5b7d);transition:width .4s}
+.tide .bar b{position:absolute;top:0;bottom:0;width:1px;background:rgba(7,11,19,.9)}
+.tide .lab{font-size:11.5px;color:var(--grey);font-weight:300;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.ping{font-weight:300;color:var(--grey);letter-spacing:.05em}
+.hand{font-family:var(--hand);font-style:italic;color:var(--amber2)}
+#mrhud{font-weight:300;color:var(--grey);font-size:13px;letter-spacing:.04em;display:none;text-align:right;line-height:1.35}
+#mrhud big{font-size:20px;color:#dfe5ee;font-weight:300;font-variant-numeric:tabular-nums}
+body.revealed #mrhud{display:block}
+.grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:16px;align-items:start}
+.panel{background:rgba(11,17,29,.82);border:1px solid var(--line);border-radius:4px}
+.ptitle{font-size:12px;color:var(--mute);letter-spacing:.14em;padding:7px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.ptitle b{font-weight:400;color:var(--text);letter-spacing:.1em}
+#mapbox{position:relative;display:flex;justify-content:center;background:#060a11}
+#map{display:block;height:calc(100vh - 150px);max-height:780px;min-height:420px;width:auto;max-width:100%}
+#map text{font-family:var(--sans)}
+#map .reef{fill:none;stroke:#2c5a63;stroke-width:3;stroke-linecap:round}
+#map .reef.v7{stroke:#b9c0c8;stroke-width:6;stroke-dasharray:2 5}
+#map .reef.took{stroke:var(--amber);stroke-width:3.4}
+#map .reef.cur{stroke:#58a2a8}
+#map .spine{stroke:#2c5a63;stroke-width:3}
+#map .node{fill:#0b1a22;stroke:#3f8790;stroke-width:1.5}
+#map .lamp{fill:#7fd3d0;opacity:.55}
+#map .lbl{fill:var(--dim);font-size:11px}
+#map .lblv7{fill:#b9c0c8;font-size:10.5px;letter-spacing:.05em}
+#map .lbls{fill:var(--mute);font-size:12px;letter-spacing:.2em}
+#map .her{fill:var(--amber2)}
+#map .herring{fill:none;stroke:var(--amber);stroke-width:1.5;opacity:.7}
+#map .catch{fill:var(--pink)}
+#map .sea{fill:#08131f}
+#map .water{transition:all .5s}
+#map .num{fill:#3d5a66;font-size:10.5px}
+#map .shore{fill:#0e1520}
+#map .chim{fill:#d0483a}
+#map .robot{display:none}
+#map .therm{display:none}
+#map .cside{fill:#dfe5ee;font-size:12px}
+#map .mins{fill:#6f8796;font-size:10px}
+#map .mins.cur{fill:#e6ebf2;font-size:12.5px}
+#map .lit{fill:#8af0ea;filter:url(#lampglow)}
+#map .lithalo{fill:#7fe8e2;opacity:.14}
+#map.thermal .mins,#map.thermal .lit,#map.thermal .lithalo{display:none}
+.choice .feat{display:block;font-size:14px;letter-spacing:.06em;color:#cfd6df;margin-top:7px}
+.choice .feat .lamp{color:#8af0ea}
+.choice .feat .dark{color:#6f7d90}
+#seen{font-size:12.5px;color:var(--grey);font-weight:300;margin-top:4px}
+#seen i{display:inline-block;width:9px;height:9px;border-radius:50%;border:1px solid #7fe8e2;margin:0 2px;vertical-align:-1px}
+#seen i.on{background:#7fe8e2}
+/* 热读：铁虹色 */
+#map.thermal .sea,#map.thermal .shore{fill:#050007}
+#map.thermal .water{opacity:0}
+#map.thermal .reef,#map.thermal .spine{stroke:#2a0838}
+#map.thermal .reef.v7{stroke:#30093f}
+#map.thermal .reef.took{stroke:#3d0b52}
+#map.thermal .node{fill:#14031c;stroke:#2a0838}
+#map.thermal .strip,#map.thermal .lamp,#map.thermal .lbl,#map.thermal .lblv7,#map.thermal .lbls,#map.thermal .cside,#map.thermal .catch,#map.thermal .herring{display:none}
+#map.thermal .her{fill:#fff3c4}
+#map.thermal .chim{fill:#fff;filter:url(#glow)}
+#map.thermal .therm{display:inline}
+#map.thermal .robot{display:inline}
+#mapnote{position:absolute;left:10px;bottom:8px;font-size:12px;color:#d8b38a;display:none;font-variant-numeric:tabular-nums}
+#mapbox.thermal #mapnote{display:block}
+/* fork panel */
+#fork .body{padding:14px 18px 16px}
+#ftitle{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#ftitle h2{margin:0;font-size:22px;font-weight:400;letter-spacing:.1em;color:#e6ebf2}
+#ftitle span{color:var(--mute);font-size:13px;letter-spacing:.08em}
+#pingline{margin:6px 0 0;font-size:13px;min-height:1.6em}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 12px}
+.choice{background:rgba(88,162,168,.05);border:1px solid #2b4a57;border-radius:4px;padding:16px 10px 12px;text-align:center;color:#e6ebf2;font-size:24px;letter-spacing:.2em;line-height:1.2}
+.choice:hover{border-color:#58a2a8;background:rgba(88,162,168,.10)}
+.choice small{display:block;font-size:12px;letter-spacing:.05em;color:var(--mute);margin-top:6px;min-height:1.2em}
+.choice.v7 small{color:#cfd6df}
+.choice:disabled{opacity:.35;cursor:default}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tool{background:transparent;border:1px solid var(--line2);border-radius:3px;padding:7px 6px;font-size:13.5px;color:var(--text);line-height:1.3}
+.tool small{display:block;color:var(--dim);font-size:11.5px}
+.tool:hover{border-color:#3a4a64}
+.tool.on{border-color:var(--amber);color:var(--amber2);background:var(--amberbg)}
+.tool.heat.on{border-color:#e0704a;color:#f3b08a;background:rgba(224,112,74,.1)}
+.tool:disabled{opacity:.35;cursor:default}
+kbd{font-family:var(--sans);font-size:10.5px;color:var(--dim);border:1px solid var(--line2);border-radius:2px;padding:0 4px;margin-left:4px}
+#nb{margin-top:12px;padding:10px 14px;border:1px dashed rgba(230,162,74,.35);border-radius:3px;font-size:18px;line-height:1.55;display:none;transform:rotate(-.6deg)}
+#nb.show{display:block}
+#nb .sm{font-size:14.5px;color:#cfa771}
+#msgs{margin-top:12px;min-height:76px;font-size:14.5px}
+#msgs p{margin:4px 0}
+#msgs .robot{color:#e9e4da}
+#msgs .robot::before{content:"巡检员";font-size:11px;color:var(--cyan);border:1px solid rgba(127,211,208,.4);border-radius:2px;padding:0 4px;margin-right:8px;letter-spacing:.1em;font-style:normal}
+#msgs .hand{font-size:17px}
+#msgs .ping{font-size:13px}
+#log{list-style:none;margin:0;padding:6px 12px 10px;font-size:13px;max-height:260px;overflow:auto}
+#log li{display:grid;grid-template-columns:46px 70px 1fr;gap:6px;padding:3px 0;border-bottom:1px solid rgba(27,37,54,.6);align-items:baseline}
+#log li .tm{color:var(--dim);font-variant-numeric:tabular-nums;font-size:12px}
+#log li .f{color:var(--mute)}
+#log li .me{color:var(--amber2)}
+#log li .pr{color:var(--grey);font-weight:300;font-size:12px;margin-left:8px}
+#log li.caught .me{color:var(--pink)}
+#hint{color:var(--dim);font-size:12px;padding:8px 12px}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:20;display:none;align-items:flex-start;justify-content:center;background:rgba(4,7,12,.9);padding:24px 16px;overflow:auto}
+.ov.show{display:flex}
+.card{max-width:640px;width:100%;margin:auto;padding:32px 34px 26px;border:1px solid var(--line2);background:rgba(9,14,24,.97);border-radius:4px}
+.card .logo{font-size:12px;color:var(--mute);letter-spacing:.4em}
+.card h2{font-size:30px;font-weight:400;letter-spacing:.16em;margin:10px 0 2px;color:#e6ebf2}
+.card .ch{color:var(--mute);font-size:13px;letter-spacing:.12em;margin-bottom:18px}
+.card p{margin:7px 0;font-size:15.5px}
+.card .go{margin-top:22px;color:var(--mute);font-size:13px;letter-spacing:.2em}
+#intro .card{cursor:pointer}
+.actions{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.btn{background:transparent;border:1px solid var(--line2);border-radius:3px;padding:7px 16px;color:var(--text)}
+.btn.primary{border-color:var(--amber);background:rgba(230,162,74,.16);color:#f6d6a6;letter-spacing:.12em;padding:9px 20px}
+.btn:hover{border-color:#3a4a64}
+.robotq{color:#e9e4da;font-size:16px}
+.cared{color:var(--grey);font-weight:300;letter-spacing:.12em;margin-top:14px !important}
+.nextdate{font-size:20px;margin-top:16px !important;transform:rotate(-1.5deg);display:inline-block}
+#reveal .card{max-width:860px}
+#revtab{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0 6px;font-variant-numeric:tabular-nums}
+#revtab th{font-weight:300;color:var(--dim);text-align:left;padding:3px 6px;border-bottom:1px solid var(--line2);letter-spacing:.06em;font-size:12px}
+#revtab td{padding:3px 6px;border-bottom:1px solid rgba(27,37,54,.7);color:var(--grey);font-weight:300}
+#revtab td.me{color:var(--amber2);font-family:var(--hand);font-style:italic;font-size:15px;font-weight:400}
+#revtab tr.hit td.res{color:#dfe5ee}
+#revtab tr.miss td.res{color:var(--dim)}
+#revtab tr.caught td{background:rgba(227,166,187,.06)}
+#revtab td.rb{color:var(--pink)}
+.bignum{font-size:46px;font-weight:200;color:#e6ebf2;letter-spacing:.04em;font-variant-numeric:tabular-nums;line-height:1.1}
+#final .card{max-width:720px}
+#chart{width:100%;height:auto;display:block;margin:10px 0 4px}
+#chart text{font-family:var(--sans);font-size:11px;fill:var(--dim)}
+.stat{font-size:16px;margin:6px 0}
+.stat b{font-weight:400;color:#e6ebf2;font-variant-numeric:tabular-nums}
+.close{margin-top:18px !important;font-size:16.5px !important;color:#dfe5ee;border-top:1px dashed var(--line2);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(13,20,34,.95);border:1px solid var(--line2);padding:6px 14px;border-radius:3px;font-size:13px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:900px){
+  #app{padding:8px 10px 20px}
+  .grid{grid-template-columns:1fr;gap:10px}
+  #map{height:auto;width:100%;max-height:none;min-height:0}
+  #mrhud{text-align:left}
+  header{gap:8px}
+  header .sub{display:none}
+  .hud{margin-left:0;width:100%;justify-content:space-between;gap:10px}
+}
+@media (max-width:560px){
+  html,body{font-size:14px}
+  header h1{font-size:17px;letter-spacing:.06em}
+  .clock{font-size:19px}
+  .tide{min-width:110px}
+  #fork .body{padding:10px 12px 12px}
+  #ftitle h2{font-size:19px}
+  .choices{margin:10px 0 8px;gap:8px}
+  .choice{font-size:21px;padding:12px 6px 9px}
+  .tool{font-size:13px;padding:6px 4px}
+  kbd{display:none}
+  .card{padding:22px 16px 18px}
+  .card h2{font-size:23px}
+  #revtab{font-size:12px}
+  #revtab th,#revtab td{padding:3px 3px}
+  #revtab .opt{display:none}
+  .bignum{font-size:38px}
+}
+@media (prefers-reduced-motion:reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>您平时走左边的</h1>
+    <span class="sub">第8章「北岸」的桌面版 · 2045 · 南埠海峡</span>
+    <div class="hud">
+      <span class="date" id="date">3月17日</span>
+      <span class="clock" id="clock">02:46</span>
+      <div class="tide"><div class="bar" id="tidebar"><i id="tidefill"></i></div><span class="lab" id="tidelab">潮窗 02:46–03:24</span></div>
+      <div id="mrhud"></div>
+    </div>
+  </header>
+  <div class="grid">
+    <div id="mapcol">
+      <section class="panel">
+        <div class="ptitle"><b>海峡 · 机器珊瑚礁</b><span style="margin-left:auto" class="ping" id="mapping">分钟 · 青灯 · v7</span></div>
+        <div id="mapbox"><svg id="map" viewBox="0 0 360 860" role="img" aria-label="礁石地图"></svg><div id="mapnote"></div></div>
+      </section>
+    </div>
+    <div id="forkcol">
+      <section class="panel" id="fork">
+        <div class="body">
+          <div id="ftitle"><h2 id="fname">第 1 个岔口</h2><span id="fsub">第一段 · 1 / 5</span></div>
+          <div id="pingline" class="ping"></div><div id="seen"></div>
+          <div class="choices">
+            <button class="choice" id="goL">← 左<span class="feat"></span><small></small></button>
+            <button class="choice" id="goR">右 →<span class="feat"></span><small></small></button>
+          </div>
+          <div class="tools">
+            <button class="tool" id="tNb">笔记本<kbd>N</kbd><small>你在这类岔口的记录</small></button>
+            <button class="tool heat" id="tHeat">热读<kbd>T</kbd><small id="heatleft">会被看见一次</small></button>
+            <button class="tool" id="tWave">看浪<kbd>W</kbd><small>让浪替你选 · 1 分钟</small></button>
+          </div>
+          <div id="nb" class="hand"></div>
+          <div id="msgs"></div>
+        </div>
+      </section>
+      <section class="panel" style="margin-top:12px">
+        <div class="ptitle"><b>今夜</b><span style="margin-left:auto" class="ping" id="logping"></span></div>
+        <ul id="log"></ul>
+        <div id="hint">← → 选路 · N 笔记本 · T 热读 · W 看浪</div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="ov show" id="intro"><div class="card" id="introcard" role="button" tabindex="0">
+  <div class="logo">齐声 · CHORUS</div>
+  <h2>您平时走左边的</h2>
+  <div class="ch">第8章「北岸」的桌面版</div>
+  <p>2045 年，大潮低水位。陆遥踩着机器珊瑚过海峡。</p>
+  <p>每个岔口两条路：看分钟，看有没有灯。</p>
+  <p>巡检员不伤人。被拦下，就被送回这一段的起点。</p>
+  <p>走有灯的路会被看见。看见三次，这一夜就结束。</p>
+  <p>潮水 <span id="introwin">28</span> 分钟后合上。← → 选路。</p>
+  <div class="go">单击开始</div>
+</div></div>
+
+<div class="ov" id="nightend"><div class="card">
+  <div class="logo" id="nelogo">第 1 夜</div>
+  <div id="nebody"></div>
+  <div class="actions"><button class="btn primary" id="nego">另一个夜里</button></div>
+</div></div>
+
+<div class="ov" id="reveal"><div class="card">
+  <div class="logo">北岸 · 排练厅日志</div>
+  <div id="revbody"></div>
+  <div class="actions"><button class="btn primary" id="revgo">继续</button></div>
+</div></div>
+
+<div class="ov" id="final"><div class="card">
+  <div class="logo">北岸</div>
+  <div id="finbody"></div>
+  <div class="actions"><button class="btn primary" id="again">再来一次</button><button class="btn" id="reset">从头开始</button></div>
+  <p class="ping" style="text-align:center;font-size:12px;margin-top:10px">再来一次：记录保留，它记得你。从头开始：记录清空。</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== SIM CORE BEGIN =====
+   《齐声》第8章「北岸」桌面版 第二版 · 可预测度模拟核心。
+   纯函数式、确定性：不碰 DOM，不用随机数，不读时钟。
+   「看浪」的随机位由调用方传入：页面用浏览器的密码学随机数，测试用带种子的生成器。
+*/
+var CORE = (function(){
+'use strict';
+
+var P = {
+  FORKS: 15, STRETCH: 5,
+  WINDOW: 28,          // 一夜的潮窗，分钟（全走最短的一侧是 18 分钟）
+  WAVE_MIN: 1,         // 看浪多花的时间
+  V7_MIN: 2,           // v7 旧礁多花的时间（已经算进那一侧的分钟数）
+  CAUGHT_MIN: 4,       // 被送回本段起点花掉的时间
+  THRESHOLD: 0.65,     // 置信度到这个数，导演才派巡检员
+  ROBOTS: 4,           // 每夜可派的巡检员
+  PER_STRETCH: 2,      // 每一段最多派几台（不然有了历史，一夜的名额全花在头几个岔口）
+  STATIONS: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],   // 巡检员能站的岔口（试过只开每段后三个，见 README）
+  CAP: 0.90,           // 置信度封顶
+  SEEN: 2,             // 每夜可以被看见的次数（热读和走亮灯的一侧共用），再多一次就结束这一夜
+  DECAY: 0.93,         // 专家近期表现的衰减
+  ETA: 3.0,            // 权重对近期得分的敏感度
+  SHARP: 0.97,         // 序列专家往前推时的把握
+  AHEAD: 2,            // 预测提前几个岔口写下
+  CONSOLE_FORK: 8,     // 走到第 9 个岔口时经过礁中控制台
+  MIN_SHOWN: 8,        // 预测过的步子少于这个数，只给计数，不给百分比
+  START_MIN: 2*60+46   // 潮窗开始 02:46
+};
+
+/* 关卡：固定，手工设计。每个岔口两侧：分钟数（已含 v7 的 +2）、有没有青色维护灯、是不是 v7 旧礁 */
+function S_(m, lit, v7){ return { min: m, lit: !!lit, v7: !!v7 }; }
+var LEVEL = [
+  { L: S_(1),      R: S_(2) },          // 1
+  { L: S_(2),      R: S_(1) },          // 2
+  { L: S_(2),      R: S_(1,1) },        // 3  短的亮
+  { L: S_(1),      R: S_(2) },          // 4
+  { L: S_(2),      R: S_(2) },          // 5  一样长，都暗（段末）
+  { L: S_(2),      R: S_(1) },          // 6
+  { L: S_(1),      R: S_(3,0,1) },      // 7  右侧 v7
+  { L: S_(1,1),    R: S_(2) },          // 8  短的亮
+  { L: S_(4),      R: S_(1) },          // 9  贵
+  { L: S_(2),      R: S_(2) },          // 10 一样长，都暗（段末）
+  { L: S_(2),      R: S_(1) },          // 11
+  { L: S_(3,0,1),  R: S_(1) },          // 12 左侧 v7
+  { L: S_(1),      R: S_(4) },          // 13 贵
+  { L: S_(1),      R: S_(2,1) },        // 14 短的暗、长的亮
+  { L: S_(2),      R: S_(2) }           // 15 一样长，都暗（段末）
+];
+
+/* ---------- 岔口的特征 ----------
+   「显然的一侧」A：更短的；一样长就取暗的；再一样就没有 A。 */
+var OPP = { L: 'R', R: 'L' };
+function obvious(f){
+  var a = LEVEL[f].L, b = LEVEL[f].R;
+  if (a.min !== b.min) return a.min < b.min ? 'L' : 'R';
+  if (a.lit !== b.lit) return a.lit ? 'R' : 'L';
+  return null;
+}
+function shorter(f){ var a = LEVEL[f].L, b = LEVEL[f].R; return a.min === b.min ? null : (a.min < b.min ? 'L' : 'R'); }
+function darker(f){ var a = LEVEL[f].L, b = LEVEL[f].R; return a.lit === b.lit ? null : (a.lit ? 'R' : 'L'); }
+function v7side(f){ return LEVEL[f].L.v7 ? 'L' : LEVEL[f].R.v7 ? 'R' : null; }
+/* 特征模式：分钟差、灯在哪边、有没有 v7。相对 A 侧表达，所以左右镜像算同一类 */
+function pattern(f){
+  var A = obvious(f) || 'L', B = OPP[A], a = LEVEL[f][A], b = LEVEL[f][B];
+  return 'd' + Math.min(3, Math.abs(a.min - b.min)) + (a.lit ? 'a' : '') + (b.lit ? 'b' : '') + (a.v7 ? 'v' : b.v7 ? 'w' : '');
+}
+function rel(f, side){ var A = obvious(f); return A ? (side === A ? 'A' : 'B') : side; }
+function unrel(f, r){ var A = obvious(f); if (!A) return r; return r === 'A' ? A : OPP[A]; }
+function stakes(f){ var a = LEVEL[f].L.min, b = LEVEL[f].R.min; return Math.abs(a - b); }
+
+/* ---------- 专家 ---------- */
+var EXPERTS = [
+  { id:'short',  name:'走短的' },
+  { id:'ishort', name:'走长的' },
+  { id:'dark',   name:'走暗的' },
+  { id:'idark',  name:'走亮的' },
+  { id:'pat',    name:'同类岔口照旧' },
+  { id:'ipat',   name:'同类岔口反着来' },
+  { id:'v7',     name:'v7 的习惯' },
+  { id:'ng1', name:'一阶序列表', k:1 }, { id:'ng2', name:'二阶序列表', k:2 },
+  { id:'ng3', name:'三阶序列表', k:3 }, { id:'ng4', name:'四阶序列表', k:4 },
+  { id:'iv1', name:'一阶序列表·反', k:1, inv:true }, { id:'iv2', name:'二阶序列表·反', k:2, inv:true },
+  { id:'iv3', name:'三阶序列表·反', k:3, inv:true }, { id:'iv4', name:'四阶序列表·反', k:4, inv:true },
+  { id:'rep', name:'重复上一步' }, { id:'alt', name:'交替' }
+];
+var NE = EXPERTS.length;
+
+function seqStep(e, seq){
+  var S = P.SHARP, n = seq.length;
+  if (e.id === 'rep' || e.id === 'alt'){
+    if (!n) return 0.5;
+    var same = seq[n-1] === 'L' ? S : 1 - S;
+    return e.id === 'alt' ? 1 - same : same;
+  }
+  var k = e.k; if (n < k) return 0.5;
+  var key = seq.slice(n - k).join(''), L = 0, R = 0;
+  for (var i = k; i < n; i++){
+    if (seq.slice(i - k, i).join('') === key){ if (seq[i] === 'L') L++; else R++; }
+  }
+  if (L === R) return 0.5;
+  var maj = L > R ? S : 1 - S;
+  return e.inv ? 1 - maj : maj;
+}
+function roll(e, seq, u){
+  var pL = seqStep(e, seq);
+  if (u === 0) return pL;
+  return pL * roll(e, seq.concat('L'), u - 1) + (1 - pL) * roll(e, seq.concat('R'), u - 1);
+}
+/* 一个专家对「她在岔口 f 做第 t 个选择」给出的一侧（或 null）。prefix 只含她前 t-2 步之前的记录 */
+function expertSide(e, prefix, t, f){
+  var id = e.id, x;
+  if (id === 'short' || id === 'ishort'){ x = shorter(f); return x && id === 'ishort' ? OPP[x] : x; }
+  if (id === 'dark' || id === 'idark'){ x = darker(f); return x && id === 'idark' ? OPP[x] : x; }
+  if (id === 'pat' || id === 'ipat'){
+    var key = pattern(f), c = { A: 0, B: 0, L: 0, R: 0 };
+    for (var i = 0; i < prefix.length; i++) if (pattern(prefix[i].fork) === key) c[rel(prefix[i].fork, prefix[i].side)]++;
+    var A = obvious(f), r;
+    if (A){ if (c.A === c.B) return null; r = c.A > c.B ? 'A' : 'B'; }
+    else { if (c.L === c.R) return null; r = c.L > c.R ? 'L' : 'R'; }
+    if (id === 'ipat') r = { A:'B', B:'A', L:'R', R:'L' }[r];
+    return unrel(f, r);
+  }
+  if (id === 'v7'){
+    var vs = v7side(f); if (!vs) return null;
+    var took = 0, had = 0;
+    for (var j = 0; j < prefix.length; j++){ var g = v7side(prefix[j].fork); if (g){ had++; if (prefix[j].side === g) took++; } }
+    if (!had || took * 2 === had) return null;
+    return took * 2 > had ? vs : OPP[vs];
+  }
+  var seq = prefix.map(function(m){ return m.side; });
+  var pL = roll(e, seq, t - prefix.length);
+  return pL > 0.5 + 1e-9 ? 'L' : pL < 0.5 - 1e-9 ? 'R' : null;
+}
+
+/* ---------- 预测器（纯函数，带缓存） ----------
+   moves: 她的历史 [{side, fork}]。第 j 步各专家的判断 = expertSide(prefix=moves[0..j-3], j, moves[j].fork)。
+   专家的把握 = 最近给出判断时的命中率（衰减计数，先验一中一不中，不低于 0.5）。权重 = 衰减对数得分的 softmax。 */
+function newCache(){ return { sides: [], state: [{ hit: zeros(), tot: zeros(), score: zeros() }] }; }
+function zeros(){ var a = []; for (var i = 0; i < NE; i++) a.push(0); return a; }
+function qOf(st, j){ return Math.max(0.5, (st.hit[j] + 1) / (st.tot[j] + 2)); }
+function sidesFor(moves, j, cache){
+  if (cache.sides[j]) return cache.sides[j];
+  var pre = moves.slice(0, Math.max(0, j - P.AHEAD)), out = [];
+  for (var e = 0; e < NE; e++) out.push(expertSide(EXPERTS[e], pre, j, moves[j].fork));
+  cache.sides[j] = out;
+  return out;
+}
+function stateAfter(moves, k, cache){
+  while (cache.state.length <= k){
+    var j = cache.state.length - 1, st = cache.state[j], sd = sidesFor(moves, j, cache), side = moves[j].side;
+    var nx = { hit: st.hit.slice(), tot: st.tot.slice(), score: st.score.slice() };
+    for (var e = 0; e < NE; e++){
+      var q = qOf(st, e);
+      /* 弃权的专家这一步不计分（「睡着的专家」），只随时间衰减 */
+      nx.score[e] = P.DECAY * st.score[e] + (sd[e] ? Math.log(sd[e] === side ? q : 1 - q) - Math.log(0.5) : 0);
+      nx.hit[e] *= P.DECAY; nx.tot[e] *= P.DECAY;
+      if (sd[e]){ nx.tot[e] += 1; if (sd[e] === side) nx.hit[e] += 1; }
+    }
+    cache.state.push(nx);
+  }
+  return cache.state[k];
+}
+/* 第 t 步在岔口 f 的预测。只看 moves 的前 max(0,t-2) 项。 */
+function forecast(moves, t, f, cache){
+  cache = cache || newCache();
+  var k = Math.max(0, t - P.AHEAD), pre = moves.slice(0, k);
+  var st = stateAfter(moves, k, cache);
+  var m = -1e9, w = [], s = 0, e;
+  for (e = 0; e < NE; e++) m = Math.max(m, st.score[e]);
+  for (e = 0; e < NE; e++){ w.push(Math.exp(P.ETA * (st.score[e] - m))); s += w[e]; }
+  /* 只在这一步给出判断的专家之间混合；弃权的不把结果往 0.5 拉 */
+  var pL = 0, ws = 0, top = -1, topv = 0, sides = [];
+  for (e = 0; e < NE; e++){
+    var sd = expertSide(EXPERTS[e], pre, t, f), q = qOf(st, e);
+    sides.push(sd);
+    if (!sd) continue;
+    pL += w[e] * (sd === 'L' ? q : 1 - q); ws += w[e];
+    if (w[e] * (q - 0.5) > topv){ topv = w[e] * (q - 0.5); top = e; }
+  }
+  for (e = 0; e < NE; e++) w[e] /= s;
+  pL = ws > 0 ? pL / ws : 0.5;
+  pL = Math.round(pL * 1e9) / 1e9;
+  var side = pL > 0.5 ? 'L' : pL < 0.5 ? 'R' : null;
+  var conf = Math.round(Math.min(P.CAP, Math.max(pL, 1 - pL)) * 1e6) / 1e6;
+  return { step: t, fork: f, basedOn: k, pL: pL, side: side, conf: conf, top: side && top >= 0 ? EXPERTS[top].id : null, weights: w, sides: sides };
+}
+
+/* ---------- 笔记本：她在同类岔口的记录 ---------- */
+function describe(f){
+  var A = obvious(f) || 'L', B = OPP[A], a = LEVEL[f][A], b = LEVEL[f][B], d = Math.abs(a.min - b.min), s;
+  if (d) s = '一边短一边长' + (d > 1 ? '（差 ' + d + ' 分钟）' : '') + '、' + (!a.lit && !b.lit ? '都暗' : a.lit && b.lit ? '都亮' : a.lit ? '短的亮' : '长的亮');
+  else s = '一样长、' + (!a.lit && !b.lit ? '都暗' : a.lit && b.lit ? '都亮' : '一边亮');
+  if (a.v7 || b.v7) s += '、' + (a.v7 ? '短' : '长') + '的是 v7';
+  return s;
+}
+function notebook(moves, f){
+  var key = pattern(f), A = obvious(f), c = { A: 0, B: 0, L: 0, R: 0 }, n = 0;
+  for (var i = 0; i < moves.length; i++) if (pattern(moves[i].fork) === key){ c[rel(moves[i].fork, moves[i].side)]++; n++; }
+  var labels = A ? (shorter(f) ? ['短', '长'] : ['暗', '亮']) : ['左', '右'];
+  return { desc: describe(f), labels: labels, a: A ? c.A : c.L, b: A ? c.B : c.R, total: n, key: key };
+}
+
+/* ---------- 一局 ---------- */
+function newSession(){
+  return { moves: [], log: [], nights: [], commits: {}, cache: newCache(), night: null, revealed: false, revealAt: null };
+}
+function stretchOf(f){ return Math.floor(f / P.STRETCH); }
+function commit(S, t, f, at, how){
+  var N = S.night, old = S.commits[t];
+  if (old && old.robot && !old.used && old.night === N.idx){ N.robots++; N.perS[stretchOf(old.fork)]--; }   // 作废的派遣退回
+  var x = forecast(S.moves, t, f, S.cache);
+  var c = { step: t, fork: f, night: N.idx, at: at, how: how, side: x.side, conf: x.conf, basedOn: x.basedOn, top: x.top, robot: false, used: false };
+  if (x.side && x.conf >= P.THRESHOLD && N.robots > 0 && N.perS[stretchOf(f)] < P.PER_STRETCH && P.STATIONS.indexOf(f) >= 0 && !LEVEL[f][x.side].v7){ c.robot = true; N.robots--; N.perS[stretchOf(f)]++; }
+  S.commits[t] = c;
+  return c;
+}
+function arrive(S){
+  var N = S.night, s = S.moves.length;
+  if (N.fork + P.AHEAD < P.FORKS) commit(S, s + P.AHEAD, N.fork + P.AHEAD, N.t, 'arrive');
+  var c = S.commits[s];
+  if (!c || c.fork !== N.fork) throw new Error('missing commit for step ' + s);
+  N.here = c.robot ? c.side : null;
+}
+function recommitAhead(S, how, at){
+  var N = S.night, s = S.moves.length;
+  for (var j = 0; j < P.AHEAD; j++) if (N.fork + j < P.FORKS) commit(S, s + j, N.fork + j, at, how);
+}
+var DATES = ['3月17日','3月18日','3月19日','3月20日','4月15日','4月16日','4月17日','4月18日','5月15日','5月16日','5月17日','5月18日','6月13日','6月14日','6月15日','6月16日'];
+function startNight(S){
+  var N = { idx: S.nights.length, date: DATES[S.nights.length % DATES.length], t: 0, fork: 0, robots: P.ROBOTS, perS: [0, 0, 0], seen: 0, heat: 0,
+            status: 'walking', catches: 0, waves: 0, firstStep: S.moves.length, here: null, consoleSeen: false, revealNow: false };
+  S.nights.push(N); S.night = N;
+  recommitAhead(S, 'pre', 0);
+  arrive(S);
+  return N;
+}
+function endNight(S, why){
+  var N = S.night; N.status = why;
+  if (!S.revealed){ S.revealed = true; S.revealAt = { night: N.idx, why: 'night' }; N.revealNow = true; }
+}
+function heat(S){
+  var N = S.night;
+  if (N.status !== 'walking') return null;
+  N.seen++; N.heat++;
+  if (N.seen > P.SEEN){ endNight(S, 'seen'); return { ended: true }; }
+  return { ended: false, robot: N.here, fork: N.fork, temp: N.here ? 37 : null };
+}
+function move(S, side, how){
+  var N = S.night;
+  if (N.status !== 'walking') return null;
+  if (side !== 'L' && side !== 'R') throw new Error('bad side');
+  var s = S.moves.length, c = S.commits[s], f = N.fork, sd = LEVEL[f][side], wave = how === 'wave';
+  var m = { step: s, night: N.idx, fork: f, side: side, how: wave ? 'wave' : 'self', v7: sd.v7, lit: sd.lit, min: sd.min, t0: N.t,
+            pred: c.side, conf: c.conf, committedAt: c.at, commitHow: c.how, basedOn: c.basedOn, top: c.top, robot: N.here, caught: false };
+  if (N.here) c.used = true;
+  S.moves.push({ side: side, fork: f });
+  S.log.push(m);
+  N.revealNow = false;
+  if (wave){ N.waves++; N.t += P.WAVE_MIN; }
+  if (N.here && N.here === side){
+    m.caught = true; N.catches++;
+    var tc = N.t;
+    N.t += P.CAUGHT_MIN;
+    N.fork = stretchOf(f) * P.STRETCH;
+    m.t1 = N.t;
+    if (N.t >= P.WINDOW){ endNight(S, 'home'); return m; }
+    recommitAhead(S, 'back', tc);
+    arrive(S);
+    return m;
+  }
+  N.t += sd.min; N.fork = f + 1; m.t1 = N.t;
+  if (sd.lit){ N.seen++; m.seenNow = true; if (N.seen > P.SEEN){ endNight(S, 'seen'); return m; } }
+  if (N.fork === P.CONSOLE_FORK && !N.consoleSeen){
+    N.consoleSeen = true;
+    if (!S.revealed){ S.revealed = true; S.revealAt = { night: N.idx, why: 'console' }; N.revealNow = true; }
+  }
+  if (N.fork >= P.FORKS && N.t <= P.WINDOW){ endNight(S, 'shore'); return m; }
+  if (N.t >= P.WINDOW){ endNight(S, 'home'); return m; }
+  arrive(S);
+  return m;
+}
+
+/* ---------- 统计 ---------- */
+function isMatch(m){ return m.pred ? (m.pred === m.side) : null; }
+function matchRate(log){
+  var n = 0, k = 0;
+  for (var i = 0; i < log.length; i++){ var x = isMatch(log[i]); if (x === null) continue; n++; if (x) k++; }
+  return { n: n, k: k, rate: n ? k / n : null, show: n >= P.MIN_SHOWN };
+}
+function rolling(log, win){
+  var out = [];
+  for (var i = 0; i < log.length; i++){ var r = matchRate(log.slice(Math.max(0, i - win + 1), i + 1)); out.push(r.n >= Math.min(win, P.MIN_SHOWN) ? r.rate : null); }
+  return out;
+}
+/* 少于 8 步只报计数，不报百分比 */
+function rateText(r){
+  if (!r || !r.n) return '还没有可比的步子';
+  var s = r.n + ' 步里猜中 ' + r.k + ' 步';
+  return r.n >= P.MIN_SHOWN ? s + '（' + Math.round(100 * r.k / r.n) + '%）' : s;
+}
+function hm(min){ var x = P.START_MIN + min; return String(Math.floor(x / 60) % 24).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); }
+function bestTime(){ var t = 0; for (var f = 0; f < P.FORKS; f++) t += Math.min(LEVEL[f].L.min, LEVEL[f].R.min); return t; }
+
+return { P: P, LEVEL: LEVEL, EXPERTS: EXPERTS, DATES: DATES, obvious: obvious, shorter: shorter, darker: darker, v7side: v7side,
+         pattern: pattern, stakes: stakes, describe: describe, forecast: forecast, newCache: newCache, notebook: notebook,
+         newSession: newSession, startNight: startNight, heat: heat, move: move, matchRate: matchRate, rolling: rolling,
+         isMatch: isMatch, rateText: rateText, stretchOf: stretchOf, hm: hm, bestTime: bestTime };
+})();
+/* ===== SIM CORE END ===== */
+
+</script>
+<script>
+(function(){
+'use strict';
+var C = CORE, P = C.P, hm = C.hm, LV = C.LEVEL;
+var $ = function(s){ return document.querySelector(s); };
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+var ZH = { L: '左', R: '右' };
+var NUM = ['一','二','三'];
+var S = C.newSession();
+var UI = { nb: false, thermal: false, heatInfo: null, msgs: [], started: false, after: null, revealPending: false };
+
+/* 物理随机位：看浪 */
+function waveBit(){
+  var a = new Uint8Array(1);
+  (window.crypto || window.msCrypto).getRandomValues(a);
+  return (a[0] & 1) ? 'R' : 'L';
+}
+
+/* ---------------- 地图 ---------------- */
+var G = { x: 180, top: 70, bottom: 790, step: 44, gap: 26, bw: 62 };
+function fy(i){ return G.bottom - 10 - i * G.step - Math.floor(i / P.STRETCH) * G.gap; }
+function branchPath(i, side){
+  var y = fy(i), y2 = y - G.step, dx = side === 'L' ? -G.bw : G.bw;
+  return 'M' + G.x + ',' + y + ' C' + (G.x + dx) + ',' + (y - 6) + ' ' + (G.x + dx) + ',' + (y2 + 6) + ' ' + G.x + ',' + y2;
+}
+function drawMap(){
+  var N = S.night, o = [];
+  var waterW = N ? Math.min(1, N.t / P.WINDOW) : 0;
+  o.push('<defs><filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="4"/></filter><filter id="lampglow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="1.1"/></filter>' +
+    '<radialGradient id="hot" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#ffb43a"/><stop offset=".7" stop-color="#e0337a"/><stop offset="1" stop-color="#5a0f7a" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="wl" x1="0" x2="1"><stop offset="0" stop-color="#12304a"/><stop offset=".75" stop-color="#0e2236"/><stop offset="1" stop-color="#0e2236" stop-opacity="0"/></linearGradient><linearGradient id="wr" x1="1" x2="0"><stop offset="0" stop-color="#12304a"/><stop offset=".75" stop-color="#0e2236"/><stop offset="1" stop-color="#0e2236" stop-opacity="0"/></linearGradient>' +
+    '<radialGradient id="plume" cx="80%" cy="40%" r="80%"><stop offset="0" stop-color="#d0407a" stop-opacity=".7"/><stop offset=".6" stop-color="#5a1470" stop-opacity=".35"/><stop offset="1" stop-color="#2a0838" stop-opacity="0"/></radialGradient></defs>');
+  o.push('<rect class="sea" x="0" y="-60" width="360" height="920"/>');
+  /* 潮水从两侧往里涨 */
+  var wx = 18 + waterW * 70;
+  o.push('<rect class="water" x="0" y="56" width="' + wx.toFixed(1) + '" height="750" fill="url(#wl)"/><rect class="water" x="' + (360 - wx).toFixed(1) + '" y="56" width="' + wx.toFixed(1) + '" height="750" fill="url(#wr)"/>');
+  o.push('<rect class="shore" x="0" y="-60" width="360" height="116"/><rect class="shore" x="0" y="806" width="360" height="54"/>');
+  o.push('<text class="lbls" x="16" y="34">北岸 · 淡化厂</text><circle class="chim" cx="318" cy="28" r="3.2"/><text class="lbl" x="300" y="48">312 °C</text>');
+  o.push('<ellipse class="therm" cx="292" cy="62" rx="58" ry="16" transform="rotate(-18 292 62)" fill="url(#plume)"/><text class="therm" x="236" y="98" fill="#b0508a" font-size="11">排放口暖舌 +8 °C</text>');
+  o.push('<text class="lbls" x="16" y="842">南埠 · 南岸</text>');
+  /* 主干 */
+  o.push('<line class="spine" x1="' + G.x + '" y1="806" x2="' + G.x + '" y2="' + fy(0) + '"/>');
+  for (var s = 0; s < 3; s++){
+    var a = fy(s * 5) - 4 * G.step - G.step, b = fy(s * 5 + 5 > 14 ? 14 : s * 5 + 5);
+    if (s < 2) o.push('<line class="spine" x1="' + G.x + '" y1="' + (fy(s * 5 + 4) - G.step) + '" x2="' + G.x + '" y2="' + fy(s * 5 + 5) + '"/>');
+    var ym = (fy(s * 5) + fy(s * 5 + 4) - G.step) / 2;
+    o.push('<text class="lbls" x="20" y="' + (ym + 4) + '">第' + NUM[s] + '段</text>');
+    o.push('<line x1="62" y1="' + (fy(s * 5) + 4) + '" x2="62" y2="' + (fy(s * 5 + 4) - G.step - 4) + '" stroke="#1b2536" stroke-width="1"/>');
+  }
+  o.push('<line class="spine" x1="' + G.x + '" y1="' + (fy(14) - G.step) + '" x2="' + G.x + '" y2="56"/>');
+  /* 本夜走过的分支 */
+  var took = {}, caughtAt = {};
+  if (N){
+    S.log.forEach(function(m){
+      if (m.night !== N.idx) return;
+      if (m.caught) caughtAt[m.fork] = m.side;
+      else took[m.fork] = m.side;
+    });
+  }
+  for (var i = 0; i < P.FORKS; i++){
+    ['L','R'].forEach(function(sd){
+      var cls = 'reef' + (LV[i][sd].v7 ? ' v7' : '') + (took[i] === sd && i < (N ? N.fork : 0) ? ' took' : '') + (N && i === N.fork ? ' cur' : '');
+      o.push('<path class="' + cls + '" d="' + branchPath(i, sd) + '"/>');
+    });
+    var y = fy(i);
+    ['L','R'].forEach(function(sd){
+      var bx = G.x + (sd === 'L' ? -G.bw * 0.72 : G.bw * 0.72), my = y - G.step / 2, cur = N && i === N.fork;
+      var tx = sd === 'L' ? G.x - G.bw - 8 : G.x + G.bw + 8, anc = sd === 'L' ? 'end' : 'start';
+      if (LV[i][sd].lit) o.push('<circle class="lithalo" cx="' + bx + '" cy="' + my + '" r="9"/><circle class="lit" cx="' + bx + '" cy="' + my + '" r="3"/>');
+      if (!cur) o.push('<text class="mins" x="' + tx + '" y="' + (my + 4) + '" text-anchor="' + anc + '">' + LV[i][sd].min + (LV[i][sd].v7 ? ' · v7' : '') + '</text>');
+    });
+    o.push('<circle class="node" cx="' + G.x + '" cy="' + y + '" r="5"/>');
+    o.push('<circle class="lamp" cx="' + (G.x + 12) + '" cy="' + (y - 3) + '" r="1.4"/>');
+    o.push('<text class="lbl num" x="' + G.x + '" y="' + (y - G.step / 2 + 4) + '" text-anchor="middle">' + (i + 1) + '</text>');
+    if (caughtAt[i] && N && i !== N.fork){
+      var cx = G.x + (caughtAt[i] === 'L' ? -G.bw * 0.72 : G.bw * 0.72);
+      o.push('<circle class="catch" cx="' + cx + '" cy="' + (y - G.step / 2) + '" r="3.5"/>');
+    }
+  }
+  /* 礁中控制台 */
+  var yc = fy(P.CONSOLE_FORK) + 2;
+  o.push('<rect x="' + (G.x + 70) + '" y="' + (yc - 7) + '" width="10" height="10" fill="none" stroke="#5f6f86"/><text class="lbl" x="' + (G.x + 86) + '" y="' + (yc + 2) + '">礁中控制台</text>');
+  /* 她 */
+  if (N){
+    var hy = N.fork >= P.FORKS ? 40 : fy(N.fork);
+    o.push('<circle class="herring" cx="' + G.x + '" cy="' + hy + '" r="11"/><circle class="her" cx="' + G.x + '" cy="' + hy + '" r="5.5"/>');
+    if (N.fork < P.FORKS){
+      o.push('<text class="cside" x="' + (G.x - G.bw - 6) + '" y="' + (hy - G.step / 2 + 5) + '" text-anchor="end">左 ' + LV[N.fork].L.min + ' 分' + (LV[N.fork].L.v7 ? ' · v7' : '') + '</text>');
+      o.push('<text class="cside" x="' + (G.x + G.bw + 6) + '" y="' + (hy - G.step / 2 + 5) + '">右 ' + LV[N.fork].R.min + ' 分' + (LV[N.fork].R.v7 ? ' · v7' : '') + '</text>');
+      /* 热读：读数和等着的巡检员 */
+      var my = hy - G.step / 2;
+      ['L','R'].forEach(function(sd){
+        var bx = G.x + (sd === 'L' ? -G.bw * 0.74 : G.bw * 0.74);
+        var warm = UI.heatInfo && UI.heatInfo.robot === sd;
+        if (warm){
+          o.push('<g class="robot"><circle cx="' + bx + '" cy="' + my + '" r="26" fill="url(#hot)" opacity=".85"/><rect x="' + (bx - 7) + '" y="' + (my - 11) + '" width="14" height="20" rx="3" fill="#ffd27a"/><rect x="' + (bx - 4) + '" y="' + (my - 8) + '" width="8" height="6" rx="1" fill="#fff6dc"/>' +
+                 '<text x="' + (sd === 'L' ? bx - 30 : bx + 30) + '" y="' + (my + 4) + '" fill="#ffd9a0" font-size="13" text-anchor="' + (sd === 'L' ? 'end' : 'start') + '">37.2 °C</text></g>');
+        } else {
+          o.push('<text class="therm" x="' + (sd === 'L' ? bx - 14 : bx + 14) + '" y="' + (my + 4) + '" fill="#8a4aa8" font-size="11.5" text-anchor="' + (sd === 'L' ? 'end' : 'start') + '">29 °C</text>');
+        }
+      });
+      o.push('<text class="therm" x="' + (G.x + 14) + '" y="' + (hy + 18) + '" fill="#ffe7a8" font-size="11">34.5 °C</text>');
+    }
+  }
+  if (compact() && N){
+    var cs = C.stretchOf(Math.min(N.fork, P.FORKS - 1)), y0 = fy(cs * 5 + 4) - G.step - 44, y1 = fy(cs * 5) + 30;
+    if (cs === 2) y0 = -40;
+    if (cs === 0) y1 = 860;
+    var dots = '';
+    for (var d = 0; d < P.FORKS; d++){
+      var dx2 = 40 + d * 20 + Math.floor(d / 5) * 8, col = d < N.fork ? '#99a5b6' : d === N.fork ? '#f0c07a' : '#263248';
+      dots += '<circle cx="' + dx2 + '" cy="' + (y0 + 14) + '" r="' + (d === N.fork ? 4.5 : 3) + '" fill="' + col + '"/>';
+      if (C.stakes(d) >= 3) dots += '<text class="lbl" x="' + dx2 + '" y="' + (y0 + 30) + '" text-anchor="middle" font-size="9">贵</text>';
+    }
+    o.push('<g class="strip"><rect x="0" y="' + y0 + '" width="360" height="38" fill="#070b13" opacity=".85"/>' + dots + '</g>');
+    $('#map').setAttribute('viewBox', '0 ' + y0 + ' 360 ' + (y1 - y0));
+  } else $('#map').setAttribute('viewBox', '0 0 360 860');
+  $('#map').innerHTML = o.join('');
+  $('#map').classList.toggle('thermal', UI.thermal);
+  $('#mapbox').classList.toggle('thermal', UI.thermal);
+}
+
+/* ---------------- 面板 ---------------- */
+function compact(){ return window.innerWidth <= 900; }
+function pct(x){ return x == null ? '—' : Math.round(x * 100) + '%'; }
+function sideFeat(f, sd){ var x = LV[f][sd]; return x.min + ' 分 · ' + (x.lit ? '<span class="lamp">青灯</span>' : '<span class="dark">暗</span>'); }
+var TOPLINE = {
+  short: '您一般走近的那边。', ishort: '您最近爱走远一点的那边。', dark: '您一般不走有灯的地方。', idark: '您最近不怕灯。',
+  pat: '这种岔口，您之前也是这么走的。', ipat: '这种岔口，您最近总是反着走。', v7: '您喜欢旧礁。'
+};
+function robotLine(m){
+  var L = S.moves.filter(function(x){ return x.side === 'L'; }).length, R = S.moves.length - L;
+  if (m.top && TOPLINE[m.top]) return TOPLINE[m.top];
+  var habit = (m.side === 'L' && L >= R) || (m.side === 'R' && R >= L);
+  return habit ? '您平时走' + ZH[m.side] + '边的。' : '您这个时候一般走' + ZH[m.side] + '边。';
+}
+function expertName(id){ for (var i = 0; i < C.EXPERTS.length; i++) if (C.EXPERTS[i].id === id) return C.EXPERTS[i].name; return '—'; }
+function nbText(){
+  var f = S.night.fork, nb = C.notebook(S.moves, f);
+  var head = '上几次' + nb.desc + '的时候，';
+  if (!nb.total) return head + '我还没走过。<div class="sm">这是第一次碰到这种岔口。</div>';
+  return head + '我走过：' + nb.labels[0] + ' ' + nb.a + ' 次，' + nb.labels[1] + ' ' + nb.b + ' 次。' +
+    '<div class="sm">今晚已经被看见 ' + S.night.seen + ' 次。</div>';
+}
+function commitTime(c){
+  if (!c) return '—';
+  return c.how === 'pre' ? '出发前' : c.how === 'back' ? '送回时 ' + hm(c.at) : hm(c.at);
+}
+function mCommit(m){ return m.commitHow === 'pre' ? '出发前' : m.commitHow === 'back' ? '送回时 ' + hm(m.committedAt) : hm(m.committedAt); }
+function render(){
+  var N = S.night;
+  if (!N) return;
+  var rem = Math.max(0, P.WINDOW - N.t);
+  $('#date').textContent = N.date;
+  $('#clock').textContent = hm(N.t);
+  var ticks = ''; for (var k = 6; k < P.WINDOW; k += 6) ticks += '<b style="left:' + (k / P.WINDOW * 100) + '%"></b>';
+  $('#tidebar').innerHTML = '<i id="tidefill" style="width:' + (Math.min(1, N.t / P.WINDOW) * 100) + '%"></i>' + ticks;
+  $('#tidelab').textContent = '潮窗 ' + hm(0) + '–' + hm(P.WINDOW) + ' · 剩 ' + rem + ' 分钟';
+  document.body.classList.toggle('revealed', S.revealed);
+  if (S.revealed){
+    var r = C.matchRate(S.log), rn = C.matchRate(S.log.filter(function(m){ return m.night === N.idx; }));
+    $('#mrhud').innerHTML = (r.show ? '一致率 <big>' + pct(r.rate) + '</big><br>' : '') + '口径：你本人 ' + C.rateText(r) + ' · 今夜 ' + C.rateText(rn);
+  }
+  var f = Math.min(N.fork, P.FORKS - 1), st = C.stretchOf(f);
+  $('#fname').textContent = '第 ' + (f + 1) + ' 个岔口';
+  $('#fsub').textContent = '第' + NUM[st] + '段 · ' + (f % 5 + 1) + ' / 5';
+  ['L','R'].forEach(function(sd){
+    var b = $('#go' + sd), x = LV[f][sd];
+    b.classList.toggle('v7', x.v7);
+    b.querySelector('.feat').innerHTML = sideFeat(f, sd);
+    b.querySelector('small').textContent = x.v7 ? 'v7 旧礁 · 巡检员站不上去' : x.lit ? '走这边会被看见一次' : '';
+    b.disabled = N.status !== 'walking';
+  });
+  var pl = '';
+  var vs = C.v7side(f);
+  if (vs) pl = '本岔口' + ZH[vs] + '侧为 v7 礁体。v9 巡检协议不识别该侧。';
+  if (S.revealed && N.status === 'walking') pl = (pl ? pl + ' ' : '') + '本岔口预测已于 ' + commitTime(S.commits[S.moves.length]) + ' 写定。';
+  $('#pingline').textContent = pl;
+  var dots = ''; for (var i = 0; i < P.SEEN + 1; i++) dots += '<i class="' + (i < N.seen ? 'on' : '') + '"></i>';
+  $('#seen').innerHTML = '被看见 ' + dots + ' 第三次这一夜就结束';
+  $('#tNb').classList.toggle('on', UI.nb);
+  $('#nb').classList.toggle('show', UI.nb);
+  if (UI.nb) $('#nb').innerHTML = nbText();
+  $('#heatleft').textContent = N.seen >= P.SEEN ? '再用这一夜就结束' : '会被看见一次';
+  $('#tHeat').classList.toggle('on', UI.thermal);
+  $('#msgs').innerHTML = UI.msgs.map(function(m){ return '<p class="' + m.c + '">' + m.h + '</p>'; }).join('');
+  renderLog();
+  drawMap();
+}
+function renderLog(){
+  var N = S.night, rows = [];
+  S.log.forEach(function(m){
+    if (m.night !== N.idx) return;
+    var pr = '';
+    if (S.revealed) pr = '<span class="pr">预测 ' + (m.pred ? ZH[m.pred] + ' ' + m.conf.toFixed(2) : '无') + ' · 写定 ' + mCommit(m) + '</span>';
+    var what = (m.how === 'wave' ? '浪：' : '') + ZH[m.side] + ' ' + m.min + ' 分' + (m.lit && !m.caught ? ' · 灯下' : '') + (m.v7 && !m.caught ? ' · v7' : '') + (m.caught ? ' · 被拦下' : '');
+    rows.push('<li class="' + (m.caught ? 'caught' : '') + '"><span class="tm">' + hm(m.t0) + '</span><span class="f">第 ' + (m.fork + 1) + ' 岔口</span><span><span class="me hand">' + what + '</span>' + pr + '</span></li>');
+  });
+  $('#log').innerHTML = rows.reverse().join('') || '<li><span class="tm">' + hm(0) + '</span><span class="f">出发</span><span class="me hand">' + esc(N.date) + '，大潮。</span></li>';
+  var mr = C.matchRate(S.log.filter(function(m){ return m.night === N.idx; }));
+  $('#logping').textContent = S.revealed && mr.n ? '今夜 ' + C.rateText(mr) : '第 ' + (N.idx + 1) + ' 夜';
+}
+
+/* ---------------- 动作 ---------------- */
+function walking(){ return UI.started && !UI.lock && S.night && S.night.status === 'walking' && !anyOverlay(); }
+function anyOverlay(){ return !!document.querySelector('.ov.show'); }
+function go(side, how){
+  if (!walking()) return;
+  var N = S.night, fork = N.fork;
+  var m = C.move(S, side, how);
+  UI.thermal = false; UI.heatInfo = null; UI.msgs = [];
+  if (how === 'wave') UI.msgs.push({ c: 'hand', h: '浪替我选了' + ZH[side] + '（' + m.min + ' 分' + (m.lit ? '，有灯' : '') + '）。' });
+  if (m.caught){
+    UI.msgs.push({ c: 'robot', h: '「' + robotLine(m) + '」' });
+    UI.msgs.push({ c: 'robot', h: '「潮还没上来，我陪您走回这一段的起点。」' });
+    UI.msgs.push({ c: 'ping', h: S.revealed
+      ? '第 ' + (fork + 1) + ' 岔口预测：' + ZH[m.pred] + '，置信度 ' + m.conf.toFixed(2) + '，写定于 ' + mCommit(m) + '。口径：你本人的前 ' + m.basedOn + ' 步；主要依据：' + expertName(m.top) + '。'
+      : '巡检记录：第 ' + (fork + 1) + ' 岔口，' + ZH[side] + '侧，' + hm(m.t0) + '。送回第' + NUM[C.stretchOf(fork)] + '段起点，用时 ' + P.CAUGHT_MIN + ' 分钟。' });
+  } else {
+    if (m.seenNow) UI.msgs.push({ c: 'ping', h: '维护灯下通过。巡检网络记录 1 次。今夜已记录 ' + N.seen + ' 次。' });
+    if (m.v7) UI.msgs.push({ c: 'hand', h: 'v7 的旧礁，粗，慢。没有东西在等。' });
+  }
+  if (N.consoleSeen && N.fork === P.CONSOLE_FORK && !m.caught && N.revealNow) UI.revealPending = true;
+  render();
+  if (N.status !== 'walking'){ UI.lock = true; setTimeout(function(){ UI.lock = false; endOfNight(); }, 450); }
+  else if (UI.revealPending){ UI.revealPending = false; showReveal('console'); }
+}
+function doHeat(){
+  if (!walking()) return;
+  var h = C.heat(S);
+  if (h.ended){ UI.msgs = []; render(); UI.lock = true; setTimeout(function(){ UI.lock = false; endOfNight(); }, 300); return; }
+  UI.thermal = true; UI.heatInfo = h;
+  UI.msgs = [];
+  if (h.robot) UI.msgs.push({ c: 'hand', h: ZH[h.robot] + '边 37 °C。礁是 29 °C。有东西在等。' });
+  else UI.msgs.push({ c: 'hand', h: '两边都是 29 °C。没有东西在等。' });
+  UI.msgs.push({ c: 'ping', h: '热读。巡检网络记录 1 次。今夜已记录 ' + S.night.seen + ' 次。' });
+  $('#mapnote').textContent = '热读 · 24–60 °C · 第 ' + (S.night.fork + 1) + ' 岔口';
+  render();
+}
+function doWave(){ if (walking()) go(waveBit(), 'wave'); }
+function toggleNb(){ if (!walking()) return; UI.nb = !UI.nb; render(); }
+
+/* ---------------- 夜晚结束 ---------------- */
+function endOfNight(){
+  var N = S.night;
+  if (N.status === 'shore'){ showFinal(); return; }
+  var b = [];
+  var next = C.DATES[(N.idx + 1) % C.DATES.length];
+  if (N.status === 'seen'){
+    b.push('<p class="ping">今夜第 ' + N.seen + ' 次被记录（热读 ' + N.heat + ' 次，维护灯下 ' + (N.seen - N.heat) + ' 次）。巡检网络已确定你的位置。口径：巡检员热成像与维护灯摄像头。</p>');
+    b.push('<p class="robotq">「您冷了吧。我送您回去，路上慢一点。」</p>');
+  } else {
+    b.push('<p class="ping">潮位 +0.4 米，礁面关闭。口径：南埠潮汐站，1 分钟平均。</p>');
+    b.push('<p class="robotq">「潮上来了。我送您回去，您家里人会担心的。」</p>');
+  }
+  var mine = S.log.filter(function(m){ return m.night === N.idx; });
+  b.push('<p style="color:var(--mute);font-size:14px">走到第 ' + (N.fork + 1) + ' 个岔口。被拦下 ' + N.catches + ' 次。看浪 ' + N.waves + ' 次。</p>');
+  if (S.revealed && !N.revealNow){
+    b.push('<p class="ping">本夜：' + C.rateText(C.matchRate(mine)) + '。口径：你本人的步子，每一步的预测都提前两个岔口写定。</p>');
+  }
+  b.push('<p class="cared">你被照顾得很好。</p>');
+  b.push('<p class="hand nextdate">' + esc(next) + '。又是大潮。</p>');
+  $('#nelogo').textContent = '第 ' + (N.idx + 1) + ' 夜 · ' + N.date;
+  $('#nebody').innerHTML = b.join('');
+  $('#nego').textContent = N.revealNow ? '看排练厅日志' : '另一个夜里';
+  UI.after = N.revealNow ? 'reveal' : 'night';
+  $('#nightend').classList.add('show');
+  $('#nego').focus();
+}
+function nextNight(){
+  $('#nightend').classList.remove('show');
+  if (UI.after === 'reveal'){ showReveal('night'); return; }
+  startNight();
+}
+function startNight(){
+  C.startNight(S);
+  UI.thermal = false; UI.heatInfo = null;
+  UI.msgs = [{ c: 'hand', h: S.night.date + '。另一个夜里。' }];
+  if (S.night.idx === 0) UI.msgs = [{ c: 'hand', h: '3月17日，大潮。北岸的烟囱口有一点红。' }];
+  render();
+}
+
+/* ---------------- 排练厅日志 ---------------- */
+function showReveal(why){
+  var nIdx = S.revealAt ? S.revealAt.night : 0;
+  var mv = S.log.filter(function(m){ return m.night === nIdx; });
+  var r = C.matchRate(mv);
+  var b = [];
+  b.push('<p class="ping">' + (why === 'console' ? '礁中控制台。屏幕上是今晚的排练记录，' : '') + '陆遥 · 第 ' + (nIdx + 1) + ' 夜 · ' + esc(S.nights[nIdx].date) + '</p>');
+  b.push(r.show ? '<div class="bignum">' + pct(r.rate) + '</div><p class="ping">' + C.rateText(r) + '。</p>'
+                : '<div class="bignum" style="font-size:30px">' + C.rateText(r) + '</div><p class="ping">有预测的步子不到 ' + P.MIN_SHOWN + ' 步，先不给百分比。</p>');
+  b.push('<p class="ping">口径：你本人的步子。没有依据的 ' + (mv.length - r.n) + ' 步不计。每一步的预测都在两个岔口之前写定，置信度封顶 0.90。</p>');
+  b.push('<table id="revtab"><thead><tr><th>岔口</th><th class="opt">两侧</th><th>写定</th><th>预测</th><th class="opt">依据</th><th>巡检员</th><th>你走的</th><th>中</th></tr></thead><tbody>');
+  mv.forEach(function(m){
+    var hit = C.isMatch(m), x = LV[m.fork];
+    var two = '左' + x.L.min + (x.L.lit ? '灯' : '') + (x.L.v7 ? 'v7' : '') + ' / 右' + x.R.min + (x.R.lit ? '灯' : '') + (x.R.v7 ? 'v7' : '');
+    b.push('<tr class="' + (hit === true ? 'hit' : hit === false ? 'miss' : '') + (m.caught ? ' caught' : '') + '"><td>' + (m.fork + 1) + '</td><td class="opt">' + two + '</td><td>' + mCommit(m) + '</td><td>' + (m.pred ? ZH[m.pred] + ' ' + m.conf.toFixed(2) : '—') + '</td><td class="opt">' + (m.top ? expertName(m.top) : '') + '</td><td class="rb">' + (m.robot ? ZH[m.robot] + (m.caught ? ' · 拦下' : '') : '') + '</td><td class="me">' + (m.how === 'wave' ? '浪·' : '') + ZH[m.side] + '</td><td class="res">' + (hit === true ? '✓' : hit === false ? '×' : '—') + '</td></tr>');
+  });
+  b.push('</tbody></table>');
+  b.push('<p class="ping">预测只用岔口两侧的分钟和灯，加上你在之前的岔口怎么走。它不知道你在写定之后的两步。置信度到 ' + P.THRESHOLD.toFixed(2) + '，就派一台巡检员站在预测的那一侧。</p>');
+  b.push('<p class="hand" style="font-size:17px;margin-top:12px">它没有看我的脑子。它只是知道我赶时间。</p>');
+  $('#revbody').innerHTML = b.join('');
+  $('#revgo').textContent = why === 'console' ? '继续走' : '另一个夜里';
+  UI.revWhy = why;
+  $('#reveal').classList.add('show');
+  $('#reveal').scrollTop = 0;
+  $('#revgo').focus();
+}
+function closeReveal(){
+  $('#reveal').classList.remove('show');
+  if (UI.revWhy === 'night') startNight(); else render();
+}
+
+/* ---------------- 终局 ---------------- */
+function chartSVG(){
+  var roll = C.rolling(S.log, 10), n = roll.length, W = 640, H = 170, l = 34, r = 10, t = 10, bt = 26;
+  var X = function(i){ return l + (n <= 1 ? 0 : i / (n - 1)) * (W - l - r); }, Y = function(v){ return t + (1 - v) * (H - t - bt); };
+  var o = ['<svg id="chart" viewBox="0 0 ' + W + ' ' + H + '">'];
+  [0.5, 0.9].forEach(function(v){ o.push('<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="' + (v === 0.5 ? '#263248' : '#1b2536') + '" stroke-dasharray="' + (v === 0.5 ? '0' : '3 3') + '"/><text x="' + (l - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + (v * 100) + '%</text>'); });
+  o.push('<text x="' + (l - 6) + '" y="' + (Y(0) + 4) + '" text-anchor="end">0</text><text x="' + (l - 6) + '" y="' + (Y(1) + 4) + '" text-anchor="end">100%</text>');
+  var prev = -1;
+  S.log.forEach(function(m, i){
+    if (m.night !== prev){ prev = m.night; o.push('<line x1="' + X(i) + '" x2="' + X(i) + '" y1="' + t + '" y2="' + (H - bt) + '" stroke="#1b2536"/><text x="' + (X(i) + 3) + '" y="' + (H - 8) + '">第' + (m.night + 1) + '夜</text>'); }
+  });
+  var pts = [];
+  roll.forEach(function(v, i){ if (v != null) pts.push(X(i).toFixed(1) + ',' + Y(v).toFixed(1)); });
+  if (pts.length > 1) o.push('<polyline fill="none" stroke="#99a5b6" stroke-width="1.6" points="' + pts.join(' ') + '"/>');
+  S.log.forEach(function(m, i){ if (m.how === 'wave' && roll[i] != null) o.push('<circle cx="' + X(i) + '" cy="' + Y(roll[i]) + '" r="2.6" fill="#e6a24a"/>'); });
+  S.log.forEach(function(m, i){ if (m.caught) o.push('<line x1="' + X(i) + '" x2="' + X(i) + '" y1="' + (H - bt - 6) + '" y2="' + (H - bt) + '" stroke="#e3a6bb"/>'); });
+  o.push('</svg>');
+  return o.join('');
+}
+function showFinal(){
+  var N = S.night;
+  var all = C.matchRate(S.log);
+  var mine = S.log.filter(function(m){ return m.how === 'self'; }), wv = S.log.filter(function(m){ return m.how === 'wave'; });
+  var mk = mine.filter(function(m){ return C.isMatch(m) === true; }).length, wk = wv.filter(function(m){ return C.isMatch(m) === true; }).length;
+  var extra = 0; S.log.forEach(function(m){ if (!m.caught){ var o = LV[m.fork][m.side === 'L' ? 'R' : 'L']; extra += Math.max(0, m.min - Math.min(m.min, o.min)); } });
+  var b = [];
+  b.push('<h2 style="font-size:26px">北岸</h2>');
+  b.push('<p class="ping">' + esc(N.date) + ' ' + hm(N.t) + '。取水口。潮窗还剩 ' + (P.WINDOW - N.t) + ' 分钟。</p>');
+  b.push('<p class="stat">第 <b>' + S.nights.length + '</b> 个夜里到的。一共走了 <b>' + S.log.length + '</b> 步，' + C.rateText(all) + '。</p>');
+  b.push(chartSVG());
+  b.push('<p class="ping" style="font-size:12px">灰线：最近 10 步的一致率（有预测的步子满 ' + P.MIN_SHOWN + ' 步才画）。琥珀点：浪替你选的那一步。粉色短线：被拦下。</p>');
+  b.push('<p class="stat">你自己选的 <b>' + mine.length + '</b> 步里，它猜中 <b>' + mk + '</b> 步。</p>');
+  b.push('<p class="stat">浪替你选的 <b>' + wv.length + '</b> 步里，它猜中 <b>' + wk + '</b> 步。</p>');
+  b.push('<p class="stat">比每一步都走短的那边，你一共多走了 <b>' + extra + '</b> 分钟。</p>');
+  b.push('<p class="close">后来，第 44 代训不训练，交给了组屋抽签的那台摇号机。它算不出的那一步，不是你走的。</p>');
+  $('#finbody').innerHTML = b.join('');
+  $('#final').classList.add('show');
+  $('#final').scrollTop = 0;
+  $('#again').focus();
+}
+function again(){ $('#final').classList.remove('show'); startNight(); }
+function reset(){ $('#final').classList.remove('show'); S = C.newSession(); UI.nb = false; startNight(); }
+
+/* ---------------- 事件 ---------------- */
+function closeIntro(){ if (UI.started) return; UI.started = true; $('#intro').classList.remove('show'); startNight(); }
+$('#introcard').addEventListener('click', closeIntro);
+$('#goL').addEventListener('click', function(){ go('L', 'self'); });
+$('#goR').addEventListener('click', function(){ go('R', 'self'); });
+$('#tNb').addEventListener('click', toggleNb);
+$('#tHeat').addEventListener('click', doHeat);
+$('#tWave').addEventListener('click', doWave);
+$('#nego').addEventListener('click', nextNight);
+$('#revgo').addEventListener('click', closeReveal);
+$('#again').addEventListener('click', again);
+$('#reset').addEventListener('click', reset);
+document.addEventListener('keydown', function(e){
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!UI.started){ if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowLeft' || e.key === 'ArrowRight'){ e.preventDefault(); closeIntro(); } return; }
+  if (anyOverlay()){
+    if (e.key === 'Enter' || e.key === ' '){
+      var ov = document.querySelector('.ov.show .btn.primary'); if (ov){ e.preventDefault(); ov.click(); }
+    }
+    return;
+  }
+  var k = e.key.toLowerCase();
+  if (e.key === 'ArrowLeft'){ e.preventDefault(); go('L', 'self'); }
+  else if (e.key === 'ArrowRight'){ e.preventDefault(); go('R', 'self'); }
+  else if (k === 't'){ doHeat(); }
+  else if (k === 'w'){ doWave(); }
+  else if (k === 'n'){ toggleNb(); }
+});
+window.addEventListener('resize', function(){ if (S.night) drawMap(); });
+$('#introwin').textContent = P.WINDOW;
+drawMap();
+/* 截图和调试用：只读入口 */
+window.__reef = { S: function(){ return S; }, C: C };
+})();
+</script>
+</body>
+</html>

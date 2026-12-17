@@ -1,0 +1,6 @@
+; A tiny empty project used only to ask Godot where it would keep user data.
+config_version=5
+
+[application]
+
+config/name="chorus_loop_probe"

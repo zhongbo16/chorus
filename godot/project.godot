@@ -1,0 +1,14 @@
+config_version=5
+[application]
+config/name="CHORUS 齐声 - 第0章 热账"
+run/main_scene="res://quay.tscn"
+config/features=PackedStringArray("4.4", "Forward Plus")
+[display]
+window/size/viewport_width=1440
+window/size/viewport_height=810
+window/stretch/mode="canvas_items"
+[rendering]
+renderer/rendering_method="forward_plus"
+anti_aliasing/quality/use_taa=true
+textures/default_filters/anisotropic_filtering_level=3
+environment/defaults/default_clear_color=Color(0.01,0.018,0.028,1)

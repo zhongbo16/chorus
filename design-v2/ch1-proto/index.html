@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>齐声 CHORUS · 第1章 白盒</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ch1.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud">
+  <div id="thermal-fx"><div class="scan"></div><div class="tag">LWIR · 热读</div><div id="t-read"></div></div>
+  <div id="objectives"><div class="chap"></div><ul id="obj-list"></ul></div>
+  <div id="ledger" class="hidden online-only"></div>
+  <div id="ticket" class="hidden"></div>
+  <div id="detect"><span>注视</span><div class="bar"><i></i></div></div>
+  <div id="escort" class="hidden"></div>
+  <div id="ping"></div>
+  <div id="crosshair"></div>
+  <div id="prompt"></div>
+  <div id="plabel" class="hidden"></div>
+  <div id="progress" class="online-only"><svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18"/></svg></div>
+  <div id="markers" class="online-only"></div>
+  <div id="status">
+    <div id="iface"></div>
+    <div class="meter"><span>脑温</span><div class="bar" id="brain"><i></i></div><b id="brain-v">+0.00°C</b></div>
+    <div id="keys"></div>
+  </div>
+  <div id="subs"></div>
+  <div id="phone" class="hidden"></div>
+  <div id="modal" class="hidden"></div>
+</div>
+
+<div id="title" class="overlay">
+  <div class="card">
+    <div class="logo"></div>
+    <div class="sub"></div>
+    <div id="t-body"></div>
+    <button id="start"></button>
+    <div class="ctl" id="t-ctl"></div>
+  </div>
+</div>
+<div id="pause" class="overlay hidden"><div class="card small"><div class="logo s" id="pause-t"></div><button id="resume"></button></div></div>
+<div id="fail" class="overlay hidden"><div class="card"><div class="logo s" id="fail-title"></div><p id="fail-body"></p><p class="quote" id="fail-quote"></p><button id="retry"></button></div></div>
+<div id="endcard" class="overlay hidden"><div class="card"><div class="sub" id="e-sub"></div><div class="logo s" id="e-title"></div><p id="e-body"></p><p class="dim" id="e-dim"></p><button id="roam"></button></div></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

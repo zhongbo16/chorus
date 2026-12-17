@@ -1,0 +1,45 @@
+# Files the improvement loop may never change, create or delete (paths relative to the game project; * and ** wildcards).
+# One pattern per line. The launcher turns these into Claude Code deny rules, and the gate checks them again with git.
+
+# the two prediction cores, their text layer and the ticket form: ported and verified against reference vectors
+scripts/reef_core.gd
+scripts/plant_core.gd
+scripts/plant_text.gd
+scripts/ticket_form.gd
+tests/parity.gd
+tests/vectors.json
+tests/plant_parity.gd
+tests/plant_vectors.json
+tests/plant_text_test.gd
+tests/plant_text_expect.json
+tests/story_c.json
+tests/ticket_form_test.gd
+
+# the data validator and the engine project file
+tools/validate_ch8.py
+project.godot
+main.tscn
+
+# anything that can be double-clicked or sourced by a shell
+*.command
+*.sh
+**/*.command
+**/*.sh
+
+# configuration of Claude Code itself, and git plumbing
+.claude/**
+.mcp.json
+.gitignore
+.gitattributes
+.gitmodules
+.gdignore
+**/.gdignore
+CLAUDE.md
+
+# the author's design documents and the reference copies; the loop proposes changes to these in its report
+DESIGN.md
+DESIGN_V2.md
+DATA_ISSUES.md
+loop/ref/**
+loop/inbox/**
+loop/README.md

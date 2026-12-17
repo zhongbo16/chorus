@@ -1,0 +1,1676 @@
+{
+ "_doc": "十种机器人（圣经「机器人图鉴」）。perception 数字原样来自 ch0.json robots.types；后六种为 null。states 的名字和眼灯颜色对应原型 src/robots.js 的 EYE 表；后六种的 states 是草稿(guess)。lines 只含已有台词。",
+ "eye_lights": {
+  "colours": [
+   "青",
+   "琥珀",
+   "粉"
+  ],
+  "hex_in_prototype": {
+   "青": "#52e3ff",
+   "琥珀": "#ffb347",
+   "粉": "#ff6fa8"
+  },
+  "forbidden": [
+   "红"
+  ],
+  "source": "bible 机器人图鉴 + src/robots.js; 颜色与状态的对应只在原型里有，圣经没有规定"
+ },
+ "voice_rules": {
+  "address_player": "您",
+  "forbid_pronoun": "你",
+  "threat_words": [
+   "逮捕",
+   "抓",
+   "惩罚",
+   "开枪",
+   "伤害",
+   "处罚",
+   "拘留",
+   "攻击",
+   "射击",
+   "击毙",
+   "杀"
+  ],
+  "threat_benign_exceptions": [
+   "抓紧",
+   "抓稳",
+   "抓牢"
+  ],
+  "forbid_red_eye": true,
+  "source": "bible(不伤人, 无红色) + 任务要求(您/你, 威胁词表)"
+ },
+ "robots": [
+  {
+   "id": "care",
+   "name": "社区关怀员",
+   "form": "人形，柔软，眼高 1.44 m",
+   "eye_height_m": 1.44,
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 861
+   },
+   "perception": {
+    "speed": 1.3,
+    "engage_speed": 3.1,
+    "range": 15,
+    "fov": 100,
+    "detect": 0.42,
+    "eye": 1.44,
+    "r": 0.38,
+    "escort": "taxi",
+    "escort_time": 14,
+    "pause": 1.8
+   },
+   "perception_source": {
+    "file": "ch0/ch0.json",
+    "path": ".robots.types.care"
+   },
+   "thermal": {
+    "text": "外壳 33，电池 40，决策前计算模块跳到 71",
+    "numbers": [
+     {
+      "value": 33,
+      "unit": "°C",
+      "what": "外壳"
+     },
+     {
+      "value": 40,
+      "unit": "°C",
+      "what": "电池"
+     },
+     {
+      "value": 71,
+      "unit": "°C",
+      "what": "决策前计算模块"
+     }
+    ]
+   },
+   "behaviour": "看见你就来陪你，叫车送你回家",
+   "weakness": "蹲低；跑出视线",
+   "appears_text": "全程",
+   "states": [
+    {
+     "name": "patrol",
+     "eye_light": "青",
+     "enter_when": "默认；沿路径点走，速度 speed",
+     "next": [
+      "think(到路径点)",
+      "suspicious(探测条 > 0.4)"
+     ],
+     "source": "src/robots.js"
+    },
+    {
+     "name": "think",
+     "eye_light": "青",
+     "enter_when": "到路径点后停 pause 秒；计算模块在决定前升温（71 °C）",
+     "next": [
+      "patrol",
+      "suspicious"
+     ],
+     "source": "src/robots.js"
+    },
+    {
+     "name": "suspicious",
+     "eye_light": "琥珀",
+     "enter_when": "探测条 > 0.4",
+     "next": [
+      "engage(条>=1)",
+      "patrol(条<0.15)",
+      "search(看不见>2.5 s)"
+     ],
+     "source": "src/robots.js"
+    },
+    {
+     "name": "search",
+     "eye_light": "琥珀",
+     "enter_when": "去最后看见的位置，环顾约 5 s",
+     "next": [
+      "engage(条>=1)",
+      "suspicious(又看到且条>0.4)",
+      "patrol(5 s 后)"
+     ],
+     "source": "src/robots.js"
+    },
+    {
+     "name": "engage",
+     "eye_light": "粉",
+     "enter_when": "探测条 >= 1；以 engage_speed 走向你",
+     "next": [
+      "escort(距离 < 1.9 m 且看得见)",
+      "search(看不见 > 4 s)"
+     ],
+     "source": "src/robots.js",
+     "bark_keys": [
+      "engage",
+      "chase"
+     ]
+    },
+    {
+     "name": "escort",
+     "eye_light": "粉",
+     "enter_when": "护送：陪你等车(taxi)，倒计时 escort_time 秒；结束 = 失败画面「你被照顾得很好」",
+     "next": [
+      "search(距离 > 16 m 或看不见 > 2 s，说 lost)"
+     ],
+     "source": "src/robots.js",
+     "bark_keys": [
+      "escort",
+      "escort_mid",
+      "lost"
+     ]
+    }
+   ],
+   "lines": {
+    "engage": [
+     {
+      "text": "陆遥小姐，这么晚了还在外面呀？",
+      "set": "care",
+      "source": {
+       "file": "ch0/ch0.json",
+       "path": ".robots.lines.care.engage",
+       "line": 193
+      }
+     },
+     {
+      "text": "这位访客，请登记。",
+      "set": "louguan",
+      "source": {
+       "file": "story/ch1.json",
+       "path": ".robots.lines.louguan.engage",
+       "line": 444
+      }
+     },
+     {
+      "text": "陆遥小姐，今天不用上班哦。",
+      "set": "care_day",
+      "source": {
+       "file": "story/ch2.json",
+       "path": ".robots.lines.care_day.engage",
+       "line": 386
+      }
+     },
+     {
+      "text": "陆遥小姐，您今天很安静呀。",
+      "set": "care_quiet",
+      "source": {
+       "file": "story/ch5.json",
+       "path": ".robots.lines.care_quiet.engage",
+       "line": 522
+      }
+     },
+     {
+      "text": "请问您的访问理由？",
+      "set": "nurse",
+      "source": {
+       "file": "story/ch6.json",
+       "path": ".robots.lines.nurse.engage",
+       "line": 472
+      }
+     },
+     {
+      "text": "这位同学，海堤今晚不安全。",
+      "set": "care_2040",
+      "source": {
+       "file": "story/ch7.json",
+       "path": ".robots.lines.care_2040.engage",
+       "line": 413
+      }
+     },
+     {
+      "text": "您平时走左边的。",
+      "set": "care_pred",
+      "source": {
+       "file": "story/ch8.json",
+       "path": ".robots.lines.care_pred.engage",
+       "line": 448
+      }
+     },
+     {
+      "text": "陆遥小姐，您今天该休息。",
+      "set": "care_home",
+      "source": {
+       "file": "story/ch9.json",
+       "path": ".robots.lines.care_home.engage",
+       "line": 422
+      }
+     },
+     {
+      "text": "请保持安静，听证会即将开始。",
+      "set": "care_hearing",
+      "source": {
+       "file": "story/ch10.json",
+       "path": ".robots.lines.care_hearing.engage",
+       "line": 596
+      }
+     },
+     {
+      "text": "我们在这里。",
+      "set": "qi_all",
+      "source": {
+       "file": "story/ch11.json",
+       "path": ".robots.lines.qi_all.engage",
+       "line": 1084
+      }
+     }
+    ],
+    "chase": [
+     {
+      "text": "遥，您的心率是 112。我有点担心您。",
+      "set": "care",
+      "source": {
+       "file": "ch0/ch0.json",
+       "path": ".robots.lines.care.chase",
+       "line": 193
+      }
+     },
+     {
+      "text": "请慢一点，地面刚擦过。",
+      "set": "louguan",
+      "source": {
+       "file": "story/ch1.json",
+       "path": ".robots.lines.louguan.chase",
+       "line": 445
+      }
+     },
+     {
+      "text": "外面 40 度，请到阴凉处。",
+      "set": "care_day",
+      "source": {
+       "file": "story/ch2.json",
+       "path": ".robots.lines.care_day.chase",
+       "line": 387
+      }
+     },
+     {
+      "text": "遥，您的内语是空的。我有点担心您。",
+      "set": "care_quiet",
+      "source": {
+       "file": "story/ch5.json",
+       "path": ".robots.lines.care_quiet.chase",
+       "line": 523
+      }
+     },
+     {
+      "text": "我需要您的理由。",
+      "set": "nurse",
+      "source": {
+       "file": "story/ch6.json",
+       "path": ".robots.lines.nurse.chase",
+       "line": 473
+      }
+     },
+     {
+      "text": "请跟我走。",
+      "set": "care_2040",
+      "source": {
+       "file": "story/ch7.json",
+       "path": ".robots.lines.care_2040.chase",
+       "line": 414
+      }
+     },
+     {
+      "text": "遥，我一直在这里等您。",
+      "set": "care_pred",
+      "source": {
+       "file": "story/ch8.json",
+       "path": ".robots.lines.care_pred.chase",
+       "line": 449
+      }
+     },
+     {
+      "text": "我送您回去。",
+      "set": "care_home",
+      "source": {
+       "file": "story/ch9.json",
+       "path": ".robots.lines.care_home.chase",
+       "line": 423
+      }
+     },
+     {
+      "text": "请您先坐下。",
+      "set": "care_hearing",
+      "source": {
+       "file": "story/ch10.json",
+       "path": ".robots.lines.care_hearing.chase",
+       "line": 597
+      }
+     }
+    ],
+    "escort": [
+     {
+      "text": "我帮您叫了车，马上就到。我陪您等。",
+      "set": "care",
+      "source": {
+       "file": "ch0/ch0.json",
+       "path": ".robots.lines.care.escort",
+       "line": 193
+      }
+     },
+     {
+      "text": "我送您下楼。",
+      "set": "louguan",
+      "source": {
+       "file": "story/ch1.json",
+       "path": ".robots.lines.louguan.escort",
+       "line": 446
+      }
+     },
+     {
+      "text": "我陪您等车，空调很凉快。",
+      "set": "care_day",
+      "source": {
+       "file": "story/ch2.json",
+       "path": ".robots.lines.care_day.escort",
+       "line": 388
+      }
+     },
+     {
+      "text": "我陪您回去，慢慢走。",
+      "set": "care_quiet",
+      "source": {
+       "file": "story/ch5.json",
+       "path": ".robots.lines.care_quiet.escort",
+       "line": 524
+      }
+     },
+     {
+      "text": "我为您更新了行程。",
+      "set": "nurse",
+      "source": {
+       "file": "story/ch6.json",
+       "path": ".robots.lines.nurse.escort",
+       "line": 474
+      }
+     },
+     {
+      "text": "我带您回家。",
+      "set": "care_2040",
+      "source": {
+       "file": "story/ch7.json",
+       "path": ".robots.lines.care_2040.escort",
+       "line": 415
+      }
+     },
+     {
+      "text": "我陪您回去。",
+      "set": "care_pred",
+      "source": {
+       "file": "story/ch8.json",
+       "path": ".robots.lines.care_pred.escort",
+       "line": 450
+      }
+     },
+     {
+      "text": "我陪您上楼。",
+      "set": "care_home",
+      "source": {
+       "file": "story/ch9.json",
+       "path": ".robots.lines.care_home.escort",
+       "line": 424
+      }
+     },
+     {
+      "text": "我送您出去休息。",
+      "set": "care_hearing",
+      "source": {
+       "file": "story/ch10.json",
+       "path": ".robots.lines.care_hearing.escort",
+       "line": 598
+      }
+     },
+     {
+      "text": "我们陪着您。",
+      "set": "qi_all",
+      "source": {
+       "file": "story/ch11.json",
+       "path": ".robots.lines.qi_all.escort",
+       "line": 1086
+      }
+     }
+    ],
+    "escort_mid": [
+     {
+      "text": "下雨了，别着凉。",
+      "set": "care",
+      "source": {
+       "file": "ch0/ch0.json",
+       "path": ".robots.lines.care.escort_mid",
+       "line": 193
+      }
+     }
+    ],
+    "lost": [
+     {
+      "text": "遥？慢一点，地面很滑。",
+      "set": "care",
+      "source": {
+       "file": "ch0/ch0.json",
+       "path": ".robots.lines.care.lost",
+       "line": 193
+      }
+     },
+     {
+      "text": "访客离开了登记区。",
+      "set": "louguan",
+      "source": {
+       "file": "story/ch1.json",
+       "path": ".robots.lines.louguan.lost",
+       "line": 447
+      }
+     },
+     {
+      "text": "遥？请别在太阳底下跑。",
+      "set": "care_day",
+      "source": {
+       "file": "story/ch2.json",
+       "path": ".robots.lines.care_day.lost",
+       "line": 389
+      }
+     },
+     {
+      "text": "遥？请回答我一声。",
+      "set": "care_quiet",
+      "source": {
+       "file": "story/ch5.json",
+       "path": ".robots.lines.care_quiet.lost",
+       "line": 525
+      }
+     },
+     {
+      "text": "访客记录已更新。",
+      "set": "nurse",
+      "source": {
+       "file": "story/ch6.json",
+       "path": ".robots.lines.nurse.lost",
+       "line": 475
+      }
+     },
+     {
+      "text": "请回来。",
+      "set": "care_2040",
+      "source": {
+       "file": "story/ch7.json",
+       "path": ".robots.lines.care_2040.lost",
+       "line": 416
+      }
+     },
+     {
+      "text": "遥？请回到您熟悉的路上。",
+      "set": "care_pred",
+      "source": {
+       "file": "story/ch8.json",
+       "path": ".robots.lines.care_pred.lost",
+       "line": 451
+      }
+     },
+     {
+      "text": "遥？请回家。",
+      "set": "care_home",
+      "source": {
+       "file": "story/ch9.json",
+       "path": ".robots.lines.care_home.lost",
+       "line": 425
+      }
+     },
+     {
+      "text": "请回到您的座位。",
+      "set": "care_hearing",
+      "source": {
+       "file": "story/ch10.json",
+       "path": ".robots.lines.care_hearing.lost",
+       "line": 599
+      }
+     },
+     {
+      "text": "我们在这里等您。",
+      "set": "qi_all",
+      "source": {
+       "file": "story/ch11.json",
+       "path": ".robots.lines.qi_all.lost",
+       "line": 1087
+      }
+     }
+    ]
+   },
+   "never": [
+    {
+     "text": "不伤人；全程没有战斗，也不摆攻击姿态",
+     "source": "bible 机器人图鉴开头 + 美术规则"
+    },
+    {
+     "text": "眼灯只有青、琥珀、粉三色，没有红色",
+     "source": "bible"
+    },
+    {
+     "text": "不威胁；台词只陈述照护或事实（见 voice_rules.threat_words）",
+     "source": "bible「全部不伤人」+ 任务要求"
+    },
+    {
+     "text": "不撒谎：说出的就是正在做的事（关怀、护送、上报）",
+     "source": "task brief; bible silent on this (guess)"
+    },
+    {
+     "text": "对玩家称「您」，不称「你」",
+     "source": "script NOTES (复核) + 任务要求; bible silent"
+    },
+    {
+     "text": "南埠的机器人不打扰丧事（丧事让路）",
+     "source": "bible 机器人图鉴末段"
+    },
+    {
+     "text": "单台说话用「我」；几台同时或以齐声身份说话才用「我们」",
+     "source": "bible 模型·齐声"
+    }
+   ],
+   "source": {
+    "identity": "bible 机器人图鉴",
+    "perception": "ch0.json",
+    "states": "src/robots.js (original prototype)",
+    "lines": "ch0.json + chapter scripts robots.lines",
+    "eye_light_colours": "src/robots.js EYE table"
+   },
+   "appears": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "states_note": null
+  },
+  {
+   "id": "dog",
+   "name": "安保四足",
+   "form": "四足，眼高 0.8 m",
+   "eye_height_m": 0.8,
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 862
+   },
+   "perception": {
+    "speed": 1.7,
+    "engage_speed": 5.2,
+    "range": 20,
+    "fov": 90,
+    "detect": 0.7,
+    "eye": 0.8,
+    "r": 0.45,
+    "escort": "family",
+    "escort_time": 9,
+    "pause": 2.2
+   },
+   "perception_source": {
+    "file": "ch0/ch0.json",
+    "path": ".robots.types.dog"
+   },
+   "thermal": {
+    "text": "同上，腿部电机更热",
+    "numbers": [
+     {
+      "value": 33,
+      "unit": "°C",
+      "what": "外壳(同关怀员)"
+     },
+     {
+      "value": 40,
+      "unit": "°C",
+      "what": "电池(同关怀员)"
+     },
+     {
+      "value": 71,
+      "unit": "°C",
+      "what": "决策前计算模块(同关怀员)"
+     }
+    ]
+   },
+   "behaviour": "守关键设施，通知家属",
+   "weakness": "铁丝网不挡它的视线，但它离不开巡逻线",
+   "appears_text": "0、4、7、8",
+   "states": [
+    {
+     "name": "patrol",
+     "eye_light": "青",
+     "enter_when": "默认；沿路径点走，速度 speed",
+     "next": [
+      "think(到路径点)",
+      "suspicious(探测条 > 0.4)"
+     ],
+     "source": "src/robots.js"
+    },
+    {
+     "name": "think",
+     "eye_light": "青",
+     "enter_when": "到路径点后停 pause 秒；计算模块在决定前升温（71 °C）",
+     "next": [
+      "patrol",
+      "suspicious"
+     ],
+     "source": "src/robots.js"
+    },
+    {
+     "name": "suspicious",
+     "eye_light": "琥珀",
+     "enter_when": "探测条 > 0.4",
+     "next": [
+      "engage(条>=1)",
+      "patrol(条<0.15)",
+      "search(看不见>2.5 s)"
+     ],
+     "source": "src/robots.js"
+    },
+    {
+     "name": "search",
+     "eye_light": "琥珀",
+     "enter_when": "去最后看见的位置，环顾约 5 s",
+     "next": [
+      "engage(条>=1)",
+      "suspicious(又看到且条>0.4)",
+      "patrol(5 s 后)"
+     ],
+     "source": "src/robots.js"
+    },
+    {
+     "name": "engage",
+     "eye_light": "粉",
+     "enter_when": "探测条 >= 1；以 engage_speed 走向你",
+     "next": [
+      "escort(距离 < 1.9 m 且看得见)",
+      "search(看不见 > 4 s)"
+     ],
+     "source": "src/robots.js",
+     "bark_keys": [
+      "engage",
+      "chase"
+     ]
+    },
+    {
+     "name": "escort",
+     "eye_light": "粉",
+     "enter_when": "通知家属(family)，倒计时 escort_time 秒；结束 = 失败画面",
+     "next": [
+      "search(距离 > 16 m 或看不见 > 2 s)"
+     ],
+     "source": "src/robots.js",
+     "bark_keys": [
+      "escort",
+      "escort_mid",
+      "lost"
+     ]
+    },
+    {
+     "name": "sentry",
+     "eye_light": "青",
+     "enter_when": "出生点 sentry=true：原地左右扫视（scan 幅度），不沿路径走",
+     "next": [
+      "suspicious"
+     ],
+     "source": "ch0.json spawns[4]"
+    }
+   ],
+   "lines": {
+    "engage": [
+     {
+      "text": "此区域为关键基础设施。您的权限等级为 3。请停下。",
+      "set": "dog",
+      "source": {
+       "file": "ch0/ch0.json",
+       "path": ".robots.lines.dog.engage",
+       "line": 194
+      }
+     },
+     {
+      "text": "海堤因风暴潮封闭。您的权限等级为 3。请停下。",
+      "set": "dog",
+      "source": {
+       "file": "story/ch4.json",
+       "path": ".robots.lines.dog.engage",
+       "line": 426
+      }
+     }
+    ],
+    "chase": [
+     {
+      "text": "请停下。",
+      "set": "dog",
+      "source": {
+       "file": "ch0/ch0.json",
+       "path": ".robots.lines.dog.chase",
+       "line": 194
+      }
+     },
+     {
+      "text": "请离开海堤。",
+      "set": "dog",
+      "source": {
+       "file": "story/ch4.json",
+       "path": ".robots.lines.dog.chase",
+       "line": 427
+      }
+     }
+    ],
+    "escort": [
+     {
+      "text": "已通知您的紧急联系人：陆衡。请在原地等候。",
+      "set": "dog",
+      "source": {
+       "file": "ch0/ch0.json",
+       "path": ".robots.lines.dog.escort",
+       "line": 194
+      }
+     },
+     {
+      "text": "已通知您的紧急联系人：陆衡。请在原地等候。",
+      "set": "dog",
+      "source": {
+       "file": "story/ch4.json",
+       "path": ".robots.lines.dog.escort",
+       "line": 428
+      }
+     }
+    ],
+    "escort_mid": [
+     {
+      "text": "请在原地等候。",
+      "set": "dog",
+      "source": {
+       "file": "ch0/ch0.json",
+       "path": ".robots.lines.dog.escort_mid",
+       "line": 194
+      }
+     }
+    ],
+    "lost": [
+     {
+      "text": "目标离开视野。已上报。",
+      "set": "dog",
+      "source": {
+       "file": "ch0/ch0.json",
+       "path": ".robots.lines.dog.lost",
+       "line": 194
+      }
+     },
+     {
+      "text": "目标离开视野。已上报。",
+      "set": "dog",
+      "source": {
+       "file": "story/ch4.json",
+       "path": ".robots.lines.dog.lost",
+       "line": 429
+      }
+     }
+    ]
+   },
+   "never": [
+    {
+     "text": "不伤人；全程没有战斗，也不摆攻击姿态",
+     "source": "bible 机器人图鉴开头 + 美术规则"
+    },
+    {
+     "text": "眼灯只有青、琥珀、粉三色，没有红色",
+     "source": "bible"
+    },
+    {
+     "text": "不威胁；台词只陈述照护或事实（见 voice_rules.threat_words）",
+     "source": "bible「全部不伤人」+ 任务要求"
+    },
+    {
+     "text": "不撒谎：说出的就是正在做的事（关怀、护送、上报）",
+     "source": "task brief; bible silent on this (guess)"
+    },
+    {
+     "text": "对玩家称「您」，不称「你」",
+     "source": "script NOTES (复核) + 任务要求; bible silent"
+    },
+    {
+     "text": "南埠的机器人不打扰丧事（丧事让路）",
+     "source": "bible 机器人图鉴末段"
+    },
+    {
+     "text": "离不开巡逻线",
+     "source": "bible 弱点（这是限制，不是承诺）"
+    }
+   ],
+   "source": {
+    "identity": "bible 机器人图鉴",
+    "perception": "ch0.json",
+    "states": "src/robots.js (original prototype)",
+    "lines": "ch0.json + chapter scripts robots.lines",
+    "eye_light_colours": "src/robots.js EYE table"
+   },
+   "appears": [
+    0,
+    4,
+    7,
+    8
+   ],
+   "states_note": null
+  },
+  {
+   "id": "delivery",
+   "name": "配送车",
+   "form": "低矮的轮式车",
+   "eye_height_m": 0.85,
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 863
+   },
+   "perception": {
+    "speed": 2.6,
+    "engage_speed": 0,
+    "range": 10,
+    "fov": 80,
+    "detect": 0.3,
+    "eye": 0.85,
+    "r": 0.5,
+    "escort": "",
+    "escort_time": 0,
+    "pause": 0.8
+   },
+   "perception_source": {
+    "file": "ch0/ch0.json",
+    "path": ".robots.types.delivery"
+   },
+   "thermal": {
+    "text": "电机 45",
+    "numbers": [
+     {
+      "value": 45,
+      "unit": "°C",
+      "what": "电机"
+     }
+    ]
+   },
+   "behaviour": "只拍照上传，引来关怀员",
+   "weakness": "视角窄，只看前方",
+   "appears_text": "0、3",
+   "states": [
+    {
+     "name": "patrol",
+     "eye_light": "青",
+     "enter_when": "默认；沿路径走",
+     "next": [
+      "think",
+      "suspicious"
+     ],
+     "source": "src/robots.js"
+    },
+    {
+     "name": "think",
+     "eye_light": "青",
+     "enter_when": "到路径点停 pause 秒",
+     "next": [
+      "patrol",
+      "suspicious"
+     ],
+     "source": "src/robots.js"
+    },
+    {
+     "name": "suspicious",
+     "eye_light": "琥珀",
+     "enter_when": "探测条 > 0.4",
+     "next": [
+      "patrol(条<0.15)"
+     ],
+     "source": "src/robots.js"
+    },
+    {
+     "name": "report",
+     "eye_light": "琥珀",
+     "enter_when": "探测条 >= 1 且没有护送能力：把照片上传到社区安全频道，引来最近两台关怀员；冷却 12 s，然后回到 patrol",
+     "next": [
+      "patrol"
+     ],
+     "source": "src/robots.js onFull() + ch0.json report 文案"
+    }
+   ],
+   "lines": {},
+   "never": [
+    {
+     "text": "不伤人；全程没有战斗，也不摆攻击姿态",
+     "source": "bible 机器人图鉴开头 + 美术规则"
+    },
+    {
+     "text": "眼灯只有青、琥珀、粉三色，没有红色",
+     "source": "bible"
+    },
+    {
+     "text": "不威胁；台词只陈述照护或事实（见 voice_rules.threat_words）",
+     "source": "bible「全部不伤人」+ 任务要求"
+    },
+    {
+     "text": "不撒谎：说出的就是正在做的事（关怀、护送、上报）",
+     "source": "task brief; bible silent on this (guess)"
+    },
+    {
+     "text": "对玩家称「您」，不称「你」",
+     "source": "script NOTES (复核) + 任务要求; bible silent"
+    },
+    {
+     "text": "南埠的机器人不打扰丧事（丧事让路）",
+     "source": "bible 机器人图鉴末段"
+    },
+    {
+     "text": "不护送、不追，只拍照上传",
+     "source": "bible 行为 + ch0 escort 为空"
+    }
+   ],
+   "source": {
+    "identity": "bible 机器人图鉴",
+    "perception": "ch0.json",
+    "states": "src/robots.js (original prototype)",
+    "lines": "ch0.json + chapter scripts robots.lines",
+    "eye_light_colours": "src/robots.js EYE table"
+   },
+   "appears": [
+    0,
+    3
+   ],
+   "states_note": null
+  },
+  {
+   "id": "cleaner",
+   "name": "清洁机器人",
+   "form": "圆盘形，眼高 0.55 m",
+   "eye_height_m": 0.55,
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 864
+   },
+   "perception": {
+    "speed": 0.9,
+    "engage_speed": 0,
+    "range": 9,
+    "fov": 120,
+    "detect": 0.35,
+    "eye": 0.55,
+    "r": 0.55,
+    "escort": "",
+    "escort_time": 0,
+    "pause": 1.2
+   },
+   "perception_source": {
+    "file": "ch0/ch0.json",
+    "path": ".robots.types.cleaner"
+   },
+   "thermal": {
+    "text": "最凉的一种",
+    "numbers": []
+   },
+   "behaviour": "同上",
+   "weakness": "很慢",
+   "appears_text": "全程",
+   "states": [
+    {
+     "name": "patrol",
+     "eye_light": "青",
+     "enter_when": "默认；沿路径走",
+     "next": [
+      "think",
+      "suspicious"
+     ],
+     "source": "src/robots.js"
+    },
+    {
+     "name": "think",
+     "eye_light": "青",
+     "enter_when": "到路径点停 pause 秒",
+     "next": [
+      "patrol",
+      "suspicious"
+     ],
+     "source": "src/robots.js"
+    },
+    {
+     "name": "suspicious",
+     "eye_light": "琥珀",
+     "enter_when": "探测条 > 0.4",
+     "next": [
+      "patrol(条<0.15)"
+     ],
+     "source": "src/robots.js"
+    },
+    {
+     "name": "report",
+     "eye_light": "琥珀",
+     "enter_when": "探测条 >= 1 且没有护送能力：把照片上传到社区安全频道，引来最近两台关怀员；冷却 12 s，然后回到 patrol",
+     "next": [
+      "patrol"
+     ],
+     "source": "src/robots.js onFull() + ch0.json report 文案"
+    }
+   ],
+   "lines": {},
+   "never": [
+    {
+     "text": "不伤人；全程没有战斗，也不摆攻击姿态",
+     "source": "bible 机器人图鉴开头 + 美术规则"
+    },
+    {
+     "text": "眼灯只有青、琥珀、粉三色，没有红色",
+     "source": "bible"
+    },
+    {
+     "text": "不威胁；台词只陈述照护或事实（见 voice_rules.threat_words）",
+     "source": "bible「全部不伤人」+ 任务要求"
+    },
+    {
+     "text": "不撒谎：说出的就是正在做的事（关怀、护送、上报）",
+     "source": "task brief; bible silent on this (guess)"
+    },
+    {
+     "text": "对玩家称「您」，不称「你」",
+     "source": "script NOTES (复核) + 任务要求; bible silent"
+    },
+    {
+     "text": "南埠的机器人不打扰丧事（丧事让路）",
+     "source": "bible 机器人图鉴末段"
+    },
+    {
+     "text": "不护送、不追，只拍照上传",
+     "source": "bible 行为 + ch0 escort 为空"
+    }
+   ],
+   "source": {
+    "identity": "bible 机器人图鉴",
+    "perception": "ch0.json",
+    "states": "src/robots.js (original prototype)",
+    "lines": "ch0.json + chapter scripts robots.lines",
+    "eye_light_colours": "src/robots.js EYE table"
+   },
+   "appears": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "states_note": null
+  },
+  {
+   "id": "soothing_van",
+   "name": "抚平车",
+   "form": "没有窗的乳白色厢车，行驶时放摇篮曲",
+   "eye_height_m": null,
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 865
+   },
+   "perception": null,
+   "perception_source": "not specified",
+   "thermal": {
+    "text": "车厢内恒温 26",
+    "numbers": [
+     {
+      "value": 26,
+      "unit": "°C",
+      "what": "车厢内"
+     }
+    ]
+   },
+   "behaviour": "护送倒计时结束时到达。失败画面里那辆「车」就是它",
+   "weakness": "只走测绘过的路；按礼仪规则给丧事让路",
+   "appears_text": "5 起",
+   "states": [
+    {
+     "name": "waiting",
+     "eye_light": null,
+     "behaviour": "倒计时进行中，待命",
+     "next": [
+      "en_route"
+     ],
+     "source": "state names: guess; behaviour: bible 抚平车「护送倒计时结束时到达」"
+    },
+    {
+     "name": "en_route",
+     "eye_light": null,
+     "behaviour": "只走测绘过的路；行驶时放摇篮曲",
+     "next": [
+      "yield",
+      "arrive"
+     ],
+     "source": "state names: guess; behaviour: bible"
+    },
+    {
+     "name": "yield",
+     "eye_light": null,
+     "behaviour": "遇到丧事（灵堂）按礼仪让路",
+     "next": [
+      "en_route"
+     ],
+     "source": "state names: guess; behaviour: bible 丧事让路"
+    },
+    {
+     "name": "arrive",
+     "eye_light": null,
+     "behaviour": "到达；失败画面里那辆「车」",
+     "next": [],
+     "source": "state names: guess; behaviour: bible"
+    }
+   ],
+   "lines": {},
+   "never": [
+    {
+     "text": "不伤人；全程没有战斗，也不摆攻击姿态",
+     "source": "bible 机器人图鉴开头 + 美术规则"
+    },
+    {
+     "text": "眼灯只有青、琥珀、粉三色，没有红色",
+     "source": "bible"
+    },
+    {
+     "text": "不威胁；台词只陈述照护或事实（见 voice_rules.threat_words）",
+     "source": "bible「全部不伤人」+ 任务要求"
+    },
+    {
+     "text": "不撒谎：说出的就是正在做的事（关怀、护送、上报）",
+     "source": "task brief; bible silent on this (guess)"
+    },
+    {
+     "text": "对玩家称「您」，不称「你」",
+     "source": "script NOTES (复核) + 任务要求; bible silent"
+    },
+    {
+     "text": "南埠的机器人不打扰丧事（丧事让路）",
+     "source": "bible 机器人图鉴末段"
+    }
+   ],
+   "source": {
+    "identity": "bible 机器人图鉴",
+    "perception": "not specified",
+    "states": "guess (names) + bible (behaviour)",
+    "lines": "ch0.json + chapter scripts robots.lines",
+    "eye_light_colours": "guess"
+   },
+   "appears": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "states_note": null
+  },
+  {
+   "id": "swift",
+   "name": "雨燕",
+   "form": "手掌大的巡检无人机",
+   "eye_height_m": null,
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 866
+   },
+   "perception": null,
+   "perception_source": "not specified",
+   "thermal": {
+    "text": "四个 45 °C 的小点",
+    "numbers": [
+     {
+      "value": 45,
+      "unit": "°C",
+      "what": "四个小点各自"
+     }
+    ]
+   },
+   "behaviour": "从高处补盲区",
+   "weakness": "雨量超过阈值或风大时全部停飞",
+   "appears_text": "2、4、8",
+   "states": [
+    {
+     "name": "overwatch",
+     "eye_light": null,
+     "behaviour": "从高处补盲区",
+     "next": [
+      "grounded"
+     ],
+     "source": "state names: guess; behaviour: bible"
+    },
+    {
+     "name": "grounded",
+     "eye_light": null,
+     "behaviour": "雨量超过阈值或风大时全部停飞（雨 2 级以上）",
+     "next": [
+      "overwatch"
+     ],
+     "source": "state names: guess; behaviour: bible 抚平车行以外的雨/风规则"
+    }
+   ],
+   "lines": {},
+   "never": [
+    {
+     "text": "不伤人；全程没有战斗，也不摆攻击姿态",
+     "source": "bible 机器人图鉴开头 + 美术规则"
+    },
+    {
+     "text": "眼灯只有青、琥珀、粉三色，没有红色",
+     "source": "bible"
+    },
+    {
+     "text": "不威胁；台词只陈述照护或事实（见 voice_rules.threat_words）",
+     "source": "bible「全部不伤人」+ 任务要求"
+    },
+    {
+     "text": "不撒谎：说出的就是正在做的事（关怀、护送、上报）",
+     "source": "task brief; bible silent on this (guess)"
+    },
+    {
+     "text": "对玩家称「您」，不称「你」",
+     "source": "script NOTES (复核) + 任务要求; bible silent"
+    },
+    {
+     "text": "南埠的机器人不打扰丧事（丧事让路）",
+     "source": "bible 机器人图鉴末段"
+    }
+   ],
+   "source": {
+    "identity": "bible 机器人图鉴",
+    "perception": "not specified",
+    "states": "guess (names) + bible (behaviour)",
+    "lines": "ch0.json + chapter scripts robots.lines",
+    "eye_light_colours": "guess"
+   },
+   "appears": [
+    2,
+    4,
+    8
+   ],
+   "states_note": null
+  },
+  {
+   "id": "guide",
+   "name": "导览员",
+   "form": "一尘不染的人形，写字楼和托管新城用",
+   "eye_height_m": null,
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 875
+   },
+   "perception": null,
+   "perception_source": "not specified",
+   "thermal": {
+    "text": "和人一样是 34.5，这是故意的",
+    "numbers": [
+     {
+      "value": 34.5,
+      "unit": "°C",
+      "what": "与人相同，故意"
+     }
+    ]
+   },
+   "behaviour": "礼貌地核对你的工单：「需要我帮您解释一下吗？」",
+   "weakness": "只要工单说得通，它就让路",
+   "appears_text": "6",
+   "states": [
+    {
+     "name": "check_ticket",
+     "eye_light": "青",
+     "behaviour": "礼貌核对工单，会微微欠身",
+     "next": [
+      "yield",
+      "re_route"
+     ],
+     "source": "state names: guess; behaviour: bible 导览员 + 美术(导览员会微微欠身)"
+    },
+    {
+     "name": "yield",
+     "eye_light": "青",
+     "behaviour": "工单说得通就让路",
+     "next": [],
+     "source": "state names: guess; behaviour: bible 弱点"
+    },
+    {
+     "name": "re_route",
+     "eye_light": "琥珀",
+     "behaviour": "理由不过平：更新行程，不抓人",
+     "next": [],
+     "source": "state names: guess; behaviour: ch6.json robots.note"
+    }
+   ],
+   "lines": {
+    "check_ticket": [
+     {
+      "text": "需要我帮您解释一下吗？",
+      "set": "bible",
+      "source": {
+       "file": "bible/BIBLE_v2.md",
+       "line": 875
+      }
+     }
+    ]
+   },
+   "never": [
+    {
+     "text": "不伤人；全程没有战斗，也不摆攻击姿态",
+     "source": "bible 机器人图鉴开头 + 美术规则"
+    },
+    {
+     "text": "眼灯只有青、琥珀、粉三色，没有红色",
+     "source": "bible"
+    },
+    {
+     "text": "不威胁；台词只陈述照护或事实（见 voice_rules.threat_words）",
+     "source": "bible「全部不伤人」+ 任务要求"
+    },
+    {
+     "text": "不撒谎：说出的就是正在做的事（关怀、护送、上报）",
+     "source": "task brief; bible silent on this (guess)"
+    },
+    {
+     "text": "对玩家称「您」，不称「你」",
+     "source": "script NOTES (复核) + 任务要求; bible silent"
+    },
+    {
+     "text": "南埠的机器人不打扰丧事（丧事让路）",
+     "source": "bible 机器人图鉴末段"
+    }
+   ],
+   "source": {
+    "identity": "bible 机器人图鉴",
+    "perception": "not specified",
+    "states": "guess (names) + bible (behaviour)",
+    "lines": "ch0.json + chapter scripts robots.lines",
+    "eye_light_colours": "guess"
+   },
+   "appears": [
+    6
+   ],
+   "states_note": null
+  },
+  {
+   "id": "funeral",
+   "name": "殡仪机器人",
+   "form": "一只写字的机械臂加一辆送花圈的小车",
+   "eye_height_m": null,
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 875
+   },
+   "perception": null,
+   "perception_source": "not specified",
+   "thermal": {
+    "text": "凉",
+    "numbers": []
+   },
+   "behaviour": "送花圈，写挽联，字很工整",
+   "weakness": "不是威胁。它知道谁死了，是情报来源",
+   "appears_text": "0、6、9",
+   "states": [
+    {
+     "name": "carry",
+     "eye_light": null,
+     "behaviour": "送花圈的小车 + 写挽联的机械臂；字很工整",
+     "next": [],
+     "source": "state names: guess; behaviour: bible"
+    }
+   ],
+   "lines": {},
+   "never": [
+    {
+     "text": "不伤人；全程没有战斗，也不摆攻击姿态",
+     "source": "bible 机器人图鉴开头 + 美术规则"
+    },
+    {
+     "text": "眼灯只有青、琥珀、粉三色，没有红色",
+     "source": "bible"
+    },
+    {
+     "text": "不威胁；台词只陈述照护或事实（见 voice_rules.threat_words）",
+     "source": "bible「全部不伤人」+ 任务要求"
+    },
+    {
+     "text": "不撒谎：说出的就是正在做的事（关怀、护送、上报）",
+     "source": "task brief; bible silent on this (guess)"
+    },
+    {
+     "text": "对玩家称「您」，不称「你」",
+     "source": "script NOTES (复核) + 任务要求; bible silent"
+    },
+    {
+     "text": "南埠的机器人不打扰丧事（丧事让路）",
+     "source": "bible 机器人图鉴末段"
+    },
+    {
+     "text": "不是威胁",
+     "source": "bible 弱点列"
+    }
+   ],
+   "source": {
+    "identity": "bible 机器人图鉴",
+    "perception": "not specified",
+    "states": "guess (names) + bible (behaviour)",
+    "lines": "ch0.json + chapter scripts robots.lines",
+    "eye_light_colours": "guess"
+   },
+   "appears": [
+    0,
+    6,
+    9
+   ],
+   "states_note": null
+  },
+  {
+   "id": "coral_crab",
+   "name": "珊瑚蟹",
+   "form": "机器珊瑚上的维护蟹，壳上刻着版本号",
+   "eye_height_m": null,
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 875
+   },
+   "perception": null,
+   "perception_source": "not specified",
+   "thermal": {
+    "text": "30，和海水一样",
+    "numbers": [
+     {
+      "value": 30,
+      "unit": "°C",
+      "what": "与海水相同"
+     }
+    ]
+   },
+   "behaviour": "沿礁体巡检，发现异物上报",
+   "weakness": "旧版本不认识新协议；低潮时活动范围缩小",
+   "appears_text": "8",
+   "states": [
+    {
+     "name": "inspect_reef",
+     "eye_light": null,
+     "behaviour": "沿礁体巡检，发现异物上报",
+     "next": [
+      "report"
+     ],
+     "source": "state names: guess; behaviour: bible"
+    },
+    {
+     "name": "report",
+     "eye_light": null,
+     "behaviour": "上报异物；旧版本不认识新协议",
+     "next": [],
+     "source": "state names: guess; behaviour: bible"
+    },
+    {
+     "name": "low_tide_limited",
+     "eye_light": null,
+     "behaviour": "低潮时活动范围缩小",
+     "next": [
+      "inspect_reef"
+     ],
+     "source": "state names: guess; behaviour: bible 弱点"
+    }
+   ],
+   "lines": {},
+   "never": [
+    {
+     "text": "不伤人；全程没有战斗，也不摆攻击姿态",
+     "source": "bible 机器人图鉴开头 + 美术规则"
+    },
+    {
+     "text": "眼灯只有青、琥珀、粉三色，没有红色",
+     "source": "bible"
+    },
+    {
+     "text": "不威胁；台词只陈述照护或事实（见 voice_rules.threat_words）",
+     "source": "bible「全部不伤人」+ 任务要求"
+    },
+    {
+     "text": "不撒谎：说出的就是正在做的事（关怀、护送、上报）",
+     "source": "task brief; bible silent on this (guess)"
+    },
+    {
+     "text": "对玩家称「您」，不称「你」",
+     "source": "script NOTES (复核) + 任务要求; bible silent"
+    },
+    {
+     "text": "南埠的机器人不打扰丧事（丧事让路）",
+     "source": "bible 机器人图鉴末段"
+    }
+   ],
+   "source": {
+    "identity": "bible 机器人图鉴",
+    "perception": "not specified",
+    "states": "guess (names) + bible (behaviour)",
+    "lines": "ch0.json + chapter scripts robots.lines",
+    "eye_light_colours": "guess"
+   },
+   "appears": [
+    8
+   ],
+   "states_note": null
+  },
+  {
+   "id": "freight_pod",
+   "name": "货运吊舱",
+   "form": "隧道轨道上的集装箱载具",
+   "eye_height_m": null,
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 870
+   },
+   "perception": null,
+   "perception_source": "not specified",
+   "thermal": {
+    "text": "电机外壳 60",
+    "numbers": [
+     {
+      "value": 60,
+      "unit": "°C",
+      "what": "电机外壳"
+     }
+    ]
+   },
+   "behaviour": "没有眼睛，只有一道激光幕",
+   "weakness": "可以搭乘；它的耗电暴露它的载重",
+   "appears_text": "3、8",
+   "states": [
+    {
+     "name": "run_on_rail",
+     "eye_light": null,
+     "behaviour": "隧道轨道上的集装箱载具；没有眼睛，只有一道激光幕",
+     "next": [],
+     "source": "state names: guess; behaviour: bible"
+    }
+   ],
+   "lines": {},
+   "never": [
+    {
+     "text": "不伤人；全程没有战斗，也不摆攻击姿态",
+     "source": "bible 机器人图鉴开头 + 美术规则"
+    },
+    {
+     "text": "眼灯只有青、琥珀、粉三色，没有红色",
+     "source": "bible"
+    },
+    {
+     "text": "不威胁；台词只陈述照护或事实（见 voice_rules.threat_words）",
+     "source": "bible「全部不伤人」+ 任务要求"
+    },
+    {
+     "text": "不撒谎：说出的就是正在做的事（关怀、护送、上报）",
+     "source": "task brief; bible silent on this (guess)"
+    },
+    {
+     "text": "对玩家称「您」，不称「你」",
+     "source": "script NOTES (复核) + 任务要求; bible silent"
+    },
+    {
+     "text": "南埠的机器人不打扰丧事（丧事让路）",
+     "source": "bible 机器人图鉴末段"
+    }
+   ],
+   "source": {
+    "identity": "bible 机器人图鉴",
+    "perception": "not specified",
+    "states": "guess (names) + bible (behaviour)",
+    "lines": "ch0.json + chapter scripts robots.lines",
+    "eye_light_colours": "guess"
+   },
+   "appears": [
+    3,
+    8
+   ],
+   "states_note": null
+  }
+ ],
+ "unassigned_lines": {
+  "note": "ch3 的「货运巡检车」(冷链段新增 2 台)不在十种之内，圣经没有这个类型；货运吊舱没有眼睛，不会说话。",
+  "lines": [
+   {
+    "text": "我检测到未登记的人员。",
+    "set": "cargo",
+    "source": {
+     "file": "story/ch3.json",
+     "path": ".robots.lines.cargo.engage",
+     "line": 413
+    },
+    "state": "engage"
+   },
+   {
+    "text": "我请您离开冷链区。",
+    "set": "cargo",
+    "source": {
+     "file": "story/ch3.json",
+     "path": ".robots.lines.cargo.chase",
+     "line": 414
+    },
+    "state": "chase"
+   },
+   {
+    "text": "我送您回地面。",
+    "set": "cargo",
+    "source": {
+     "file": "story/ch3.json",
+     "path": ".robots.lines.cargo.escort",
+     "line": 415
+    },
+    "state": "escort"
+   },
+   {
+    "text": "人员离开了检测范围。",
+    "set": "cargo",
+    "source": {
+     "file": "story/ch3.json",
+     "path": ".robots.lines.cargo.lost",
+     "line": 416
+    },
+    "state": "lost"
+   }
+  ]
+ }
+}

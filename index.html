@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>齐声 CHORUS · 原型 · 第0章 热账</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud">
+  <div id="thermal-fx"><div class="scan"></div><div class="tag">LWIR · 热读</div><div id="t-read"></div></div>
+  <div id="objectives"><div class="chap">第0章 · 热账</div><ul id="obj-list"></ul></div>
+  <div id="ledger" class="hidden online-only"></div>
+  <div id="detect"><span>注视</span><div class="bar"><i></i></div></div>
+  <div id="escort" class="hidden"></div>
+  <div id="ping"></div>
+  <div id="crosshair"></div>
+  <div id="prompt"></div>
+  <div id="progress" class="online-only"><svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18"/></svg></div>
+  <div id="markers" class="online-only"></div>
+  <div id="status">
+    <div id="iface"></div>
+    <div class="meter"><span>脑温</span><div class="bar" id="brain"><i></i></div><b id="brain-v">+0.00°C</b></div>
+    <div id="keys">Q 摘下/戴上接口 · T 热读 · E 互动 · Shift 跑 · C 蹲 · 空格 跳/攀</div>
+  </div>
+  <div id="subs"></div>
+  <div id="phone" class="hidden"></div>
+</div>
+
+<div id="title" class="overlay">
+  <div class="card">
+    <div class="logo">齐声 <span>CHORUS</span></div>
+    <div class="sub">可玩原型 · 第0章「热账」</div>
+    <p>南埠，2045 年，凌晨两点。下雨。</p>
+    <p>你是<b>陆遥</b>，24 岁，解读所最年轻的解读员。</p>
+    <p>卫星海温数据显示，北岸集群排出的热量是申报的三倍。<br>卫星数据可以被“校准”，物理不行。你要亲手量一遍。</p>
+    <button id="start">点击开始</button>
+    <div class="ctl">WASD 移动 · 鼠标 看（或方向键）· Shift 跑 · C 蹲 · 空格 跳/攀爬<br>E 互动（按住读数）· T 热读 · Q 摘下/戴上接口 · Esc 暂停</div>
+  </div>
+</div>
+<div id="pause" class="overlay hidden"><div class="card small"><div class="logo s">已暂停</div><button id="resume">点击继续</button></div></div>
+<div id="fail" class="overlay hidden"><div class="card"><div class="logo s" id="fail-title"></div><p id="fail-body"></p><p class="quote" id="fail-quote"></p><button id="retry">R · 从最近的读数点重来</button></div></div>
+<div id="endcard" class="overlay hidden"><div class="card"><div class="sub">第0章 · 热账 · 完</div><div class="logo s">账是平的。只有物理对不上。</div><p>北岸有人在不上电网、不进账地发电，大约 77 兆瓦。<br>它在算什么？</p><p class="dim">原型到此为止。下一章：去找宁海数据。</p><button id="roam">Enter · 继续在南埠游荡</button></div></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# File types the loop may add or change. Anything else is rejected by the gate.
+.gd
+.uid
+.json
+.md
+.txt
+.png
+.gdshader
+.gdshaderinc
+.tres
+.py
+.svg
+.jpg

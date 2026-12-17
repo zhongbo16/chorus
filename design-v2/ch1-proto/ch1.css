@@ -1,0 +1,17 @@
+/* ch1 additions on top of the ch0 style.css (which is unchanged) */
+#subs .listen { color:#d8c7ff; border-left:2px solid #a58cff; font-size:15px; }
+#subs .ping { color:#aeb6c4; font-size:14px; letter-spacing:.05em; }
+#ticket { position:absolute; right:22px; top:200px; width:360px; padding:12px 14px; background:var(--panel); border-right:2px solid var(--teal); font-size:13px; line-height:1.7; animation:rowin .5s ease-out both; }
+#ticket .row { color:var(--ink); }
+#ticket .covered { color:var(--dim); background:rgba(255,255,255,.06); padding:2px 6px; margin-top:4px; }
+#ticket .hint { color:var(--dim); font-size:12px; margin-top:4px; }
+#ticket .plabel, #plabel { display:inline-block; margin-top:6px; padding:1px 8px; background:rgba(160,166,178,.18); color:#aeb6c4; font-size:12px; }
+#plabel { position:absolute; left:50%; top:calc(50% + 64px); transform:translateX(-50%); }
+#modal { position:absolute; left:50%; bottom:170px; transform:translateX(-50%); min-width:420px; padding:14px 18px; background:rgba(8,10,18,.86); border:1px solid rgba(94,230,208,.5); text-align:center; pointer-events:auto; }
+#modal .h { font-size:12px; letter-spacing:.2em; color:var(--teal); margin-bottom:6px; }
+#modal .raw { font:16px "SF Mono",Menlo,monospace; color:#bfefff; margin-bottom:10px; }
+#modal button { display:block; width:100%; margin:6px 0; padding:7px 12px; font:inherit; font-size:15px; color:var(--ink); background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.15); cursor:pointer; text-align:left; }
+#modal button b { color:var(--teal); margin-right:10px; }
+#modal button.ok { border-color:var(--teal); color:var(--teal); }
+#modal button.bad { border-color:var(--amber); color:var(--amber); }
+#t-body p { color:#c9d0dc; line-height:1.8; margin:10px 0; }

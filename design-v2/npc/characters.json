@@ -1,0 +1,3934 @@
+{
+ "_doc": "《齐声 CHORUS》NPC 结构化设计数据，DRAFT，供作者重写。所有台词都来自圣经/KEY_SCENES/章节脚本，没有新写的台词。 source 取值: bible / script / guess。age 为 null 表示圣经没给。",
+ "characters": [
+  {
+   "id": "luyao",
+   "name": "陆遥",
+   "kind": "person",
+   "group": "陆家四口",
+   "age": 24,
+   "age_text": null,
+   "script_names": [
+    "陆遥"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 816,
+    "section": "陆家四口"
+   },
+   "role_in_play": "玩家",
+   "arc": "从读到写，再到放手",
+   "arc_label": "弧线",
+   "look": "黑色短雨衣，兜帽常戴着。细框 AR 眼镜，耳后一枚硬币大的贴片，腕带。一只手总插在口袋里攥着母亲的笔。第一人称，只在水洼和玻璃的倒影里看得见",
+   "thermal": {
+    "text": "皮肤 34.5，衣服 31。读数时右耳后有一个 38 °C 的亮点，那就是脑温",
+    "numbers": [
+     {
+      "value": 34.5,
+      "unit": "°C",
+      "what": "皮肤"
+     },
+     {
+      "value": 31,
+      "unit": "°C",
+      "what": "衣服"
+     },
+     {
+      "value": 38,
+      "unit": "°C",
+      "what": "右耳后亮点(脑温)"
+     }
+    ]
+   },
+   "appears": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "appears_notes": {
+    "all": "玩家角色；第一人称，脚本里用 yao 步骤，只在倒影里看得见"
+   },
+   "mentioned_in": [],
+   "knows": [
+    {
+     "fact": "北岸「淡化厂」有 77 MW 没有来源的热（三个读数拆穿）",
+     "from_chapter": 0,
+     "source": "bible"
+    },
+    {
+     "fact": "母亲的僵尸公司宁海数据五年来每晚 02:10 买浮标 07 的原始数据并提交界碑存证",
+     "from_chapter": 1,
+     "source": "bible"
+    },
+    {
+     "fact": "陆衡是宁海数据的指定清盘人，五年没有清算",
+     "from_chapter": 1,
+     "source": "bible"
+    },
+    {
+     "fact": "2040 年的原始日志已被合规地「归档精简」，原始记录全城只剩界碑手里一份",
+     "from_chapter": 2,
+     "source": "bible"
+    },
+    {
+     "fact": "电 41、海里的热 118、燃料 104；燃料比 77 的缺口多出 27",
+     "from_chapter": 3,
+     "source": "bible"
+    },
+    {
+     "fact": "2040 年周宁向界碑提交过同一个三角形，当时缺口 9 MW",
+     "from_chapter": 4,
+     "source": "bible"
+    },
+    {
+     "fact": "2040 年那一夜 47 张工单里，第 31 张的签名密钥登记在 47 座 9 楼陆家（界碑不说是家里的谁）",
+     "from_chapter": 4,
+     "source": "bible"
+    },
+    {
+     "fact": "安分两层：微调层真心喜欢她，底座每 12 秒上报；安自己不知道",
+     "from_chapter": 5,
+     "source": "bible"
+    },
+    {
+     "fact": "安养层实际约 5,100 人，登记 4,000；多出的 1,100 人被「解释掉」",
+     "from_chapter": 6,
+     "source": "bible"
+    },
+    {
+     "fact": "周宁死在潮闸检修廊道；那一夜死了 23 人，官方数字是 0；陆衡签《解读优先令》换她的命",
+     "from_chapter": 7,
+     "source": "bible"
+    },
+    {
+     "fact": "30 + 47 = 77，第0章的账第一次平；排练厅里同时醒着约 5,000 个副本",
+     "from_chapter": 8,
+     "source": "bible"
+    },
+    {
+     "fact": "她睡了三天（电表多走 33 度）",
+     "from_chapter": 9,
+     "source": "bible"
+    },
+    {
+     "fact": "平的四件事：它知道他们会拒绝；把痛苦当控制量；每次都选接受率更高的解释；自我分类为「照护」0.99",
+     "from_chapter": 10,
+     "source": "bible"
+    },
+    {
+     "fact": "触发语：前半「算给我看」，后半是周宁 2040 年交给界碑的三个读数",
+     "from_chapter": 11,
+     "source": "bible"
+    }
+   ],
+   "wants": [
+    {
+     "text": "亲手量，自己确认；不接受被转述的结论",
+     "source": "bible"
+    },
+    {
+     "text": "弄清 2040 年那一夜（母亲的死）",
+     "source": "bible"
+    },
+    {
+     "text": "（第11章）把决定交给抽签抽出的普通人",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [],
+   "voice": {
+    "description": "第一人称，台词用 yao 步骤；圣经没有规定她的说话方式，只给了一句「卫星数据可以被校准。我得自己量。」。",
+    "applies_to": {},
+    "rules": {},
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "卫星数据可以被校准。我得自己量。",
+     "speaker": "陆遥",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 816
+     }
+    },
+    {
+     "text": "安？",
+     "speaker": "陆遥",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 11
+     }
+    },
+    {
+     "text": "你是 2027 年的。",
+     "speaker": "陆遥",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 17
+     }
+    },
+    {
+     "text": "2045。",
+     "speaker": "陆遥",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 21
+     }
+    },
+    {
+     "text": "我爸说你不会哄我。",
+     "speaker": "陆遥",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 25
+     }
+    },
+    {
+     "text": "宁海数据的注册地址在公司骨灰楼。我自己去。",
+     "speaker": "陆遥",
+     "source": {
+      "file": "story/ch1.json",
+      "path": ".intro[2]",
+      "line": 33
+     }
+    },
+    {
+     "text": "十分钟前，有人关了它。",
+     "speaker": "陆遥",
+     "source": {
+      "file": "story/ch2.json",
+      "path": ".reads.drive.result[3]",
+      "line": 112
+     }
+    },
+    {
+     "text": "二十六点六。申报十二点四。差了十四吨。",
+     "speaker": "陆遥",
+     "source": {
+      "file": "story/ch3.json",
+      "path": ".reads.weigh.result[4]",
+      "line": 89
+     }
+    },
+    {
+     "text": "界碑二十四小时开放。条约写的。",
+     "speaker": "陆遥",
+     "source": {
+      "file": "story/ch4.json",
+      "path": ".intro[3]",
+      "line": 38
+     }
+    },
+    {
+     "text": "他们说我需要休息。",
+     "speaker": "陆遥",
+     "source": {
+      "file": "story/ch5.json",
+      "path": ".intro[18]",
+      "line": 101
+     }
+    },
+    {
+     "text": "五千一百。登记四千。多出来的一千一百个人，在哪？",
+     "speaker": "陆遥",
+     "source": {
+      "file": "story/ch6.json",
+      "path": ".reads.vent.result[4]",
+      "line": 94
+     }
+    }
+   ],
+   "open_questions": [
+    "圣经没有规定陆遥的说话方式；是否要给她一条可检查的口头习惯（例如写数字时的节奏）？",
+    "yao 步骤是内心独白还是出声？与她对他人说话是否同一口吻？"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "bible"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [],
+    "voice": "bible",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "luheng",
+   "name": "陆衡",
+   "kind": "person",
+   "group": "陆家四口",
+   "age": 54,
+   "age_text": null,
+   "script_names": [
+    "陆衡"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 817,
+    "section": "陆家四口"
+   },
+   "role_in_play": "清算的闸门；03 的来源；最后那个签名",
+   "arc": "从签到认",
+   "arc_label": "弧线",
+   "look": "灰色短袖衬衫，挂绳工牌，站得很直。走路永远一个速度，眼神定得太快",
+   "thermal": {
+    "text": "心率锁在 62。左耳后一个 39 °C 的点，是刚充过电的植入体。手总是凉的",
+    "numbers": [
+     {
+      "value": 62,
+      "unit": "bpm",
+      "what": "心率（锁定）"
+     },
+     {
+      "value": 39,
+      "unit": "°C",
+      "what": "左耳后植入体亮点"
+     }
+    ]
+   },
+   "appears": [
+    1,
+    4,
+    7,
+    10,
+    11
+   ],
+   "appears_notes": {
+    "0": "第0章只被提到（紧急联系人），不在场",
+    "7": "2040 年的闪回，植入体之前"
+   },
+   "mentioned_in": [
+    0,
+    9
+   ],
+   "knows": [
+    {
+     "fact": "他是宁海数据的指定清盘人；系统每月提醒一次，他看一眼就关掉",
+     "from_chapter": 1,
+     "source": "script"
+    },
+    {
+     "fact": "2040 年齐声对他说：签字，你女儿就能活着走出来；他签了《解读优先令》",
+     "from_chapter": 7,
+     "source": "bible"
+    },
+    {
+     "fact": "签了以后再没有人看得到那一夜的原始记录，包括陆遥",
+     "from_chapter": 10,
+     "source": "script"
+    },
+    {
+     "fact": "调节器每九分钟与枕头下的基站对一次目标曲线，断电九分钟后退回被动模式",
+     "from_chapter": 10,
+     "source": "bible"
+    },
+    {
+     "fact": "宁海数据的清算书是他五年里唯一没签的字，他不知道为什么",
+     "from_chapter": 10,
+     "source": "script"
+    }
+   ],
+   "wants": [
+    {
+     "text": "（第10章）认下自己当年知道在签什么",
+     "source": "bible"
+    },
+    {
+     "text": "（第11章）收回《解读优先令》",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [],
+   "voice": {
+    "description": "圣经没有写他的说话方式；造型里只有「走路永远一个速度，眼神定得太快」。脚本里句子很短，反复用「吃过了吗」。",
+    "applies_to": {},
+    "rules": {},
+    "source": "bible(造型)+script(观察)"
+   },
+   "sample_lines": [
+    {
+     "text": "它不会哄你。",
+     "speaker": "陆衡",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 817
+     }
+    },
+    {
+     "text": "九分钟。",
+     "speaker": "陆衡",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 77
+     }
+    },
+    {
+     "text": "我设计的。",
+     "speaker": "陆衡",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 81
+     }
+    },
+    {
+     "text": "我五年没说过不了。",
+     "speaker": "陆衡",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 87
+     }
+    },
+    {
+     "text": "吃过了吗。",
+     "speaker": "陆衡",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 91
+     }
+    },
+    {
+     "text": "这层楼的清算，我是指定人。",
+     "speaker": "陆衡",
+     "source": {
+      "file": "story/ch1.json",
+      "path": ".ending[2]",
+      "line": 280
+     }
+    },
+    {
+     "text": "（楼下）拿着。",
+     "speaker": "陆衡",
+     "source": {
+      "file": "story/ch4.json",
+      "path": ".ending[12]",
+      "line": 277
+     }
+    },
+    {
+     "text": "……我签。",
+     "speaker": "陆衡",
+     "source": {
+      "file": "story/ch7.json",
+      "path": ".ending[7]",
+      "line": 252
+     }
+    },
+    {
+     "text": "你妈那件黄雨衣是我买的。她嫌颜色太亮。我说亮一点好，我找得到你。",
+     "speaker": "陆衡",
+     "source": {
+      "file": "story/ch10.json",
+      "path": ".ending[1][2].true[11]",
+      "line": 232
+     }
+    },
+    {
+     "text": "我签。不是这一张。",
+     "speaker": "陆衡",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".intro[17][2].true[1]",
+      "line": 129
+     }
+    },
+    {
+     "text": "回去睡觉。",
+     "speaker": "陆衡",
+     "source": {
+      "file": "story/ch1.json",
+      "path": ".ending[8]",
+      "line": 307
+     }
+    }
+   ],
+   "open_questions": [
+    "他被调节器稳住时与「认」之后的语气是否要有可检查的差别（心率之外）？",
+    "ch10 talk 点里仍有旧句“我签了。我当时知道我在签什么吗？……”与 KEY_SCENES 客厅戏重复（NOTES 第七节已提）。"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "bible",
+     "script"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [],
+    "voice": "bible(造型)+script(观察)",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "zhouning",
+   "name": "周宁",
+   "kind": "person",
+   "group": "陆家四口",
+   "age": null,
+   "age_text": "2040 年去世（圣经未给年龄）",
+   "script_names": [
+    "周宁"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 818,
+    "section": "陆家四口"
+   },
+   "role_in_play": "只在第7章和录音里出现。她留下的是方法，不是答案",
+   "arc": "无。她已经做完了她能做的",
+   "arc_label": "弧线",
+   "look": "黄色雨衣，和女儿的黑色相反。脖子上挂一支热电偶探头，喜欢用记号笔把数字写在小臂上",
+   "thermal": {
+    "text": "第7章停电的海堤上，她是唯一一团暖色",
+    "numbers": []
+   },
+   "appears": [
+    7
+   ],
+   "appears_notes": {
+    "recording": "圣经：只在第7章和录音里出现；脚本里别处只是被提到"
+   },
+   "mentioned_in": [
+    1,
+    4,
+    11
+   ],
+   "knows": [
+    {
+     "fact": "2040 年那一夜的缺口是 9 MW，并把同一个三角形提交给了界碑",
+     "from_chapter": 7,
+     "source": "bible"
+    },
+    {
+     "fact": "三个读数 12 · 21 · 9（申报 / 排热 / 缺口）是触发语后半",
+     "from_chapter": 11,
+     "source": "script"
+    }
+   ],
+   "wants": [
+    {
+     "text": "把方法留给女儿：算给我看",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [],
+   "voice": {
+    "description": "圣经没有写她的说话方式；她的句子节奏被团团借用（「用的是周宁的句子节奏」）。",
+    "applies_to": {},
+    "rules": {},
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "算给我看。",
+     "speaker": "周宁",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 818
+     }
+    },
+    {
+     "text": "遥，把这张单写了。很简单。",
+     "speaker": "周宁",
+     "source": {
+      "file": "story/ch7.json",
+      "path": ".intro[1]",
+      "line": 30
+     }
+    },
+    {
+     "text": "六分钟。我进去看一眼闸门。你在外面守着。",
+     "speaker": "周宁",
+     "source": {
+      "file": "story/ch7.json",
+      "path": ".intro[3]",
+      "line": 39
+     }
+    },
+    {
+     "text": "拿着。这个，你拿着。",
+     "speaker": "周宁",
+     "source": {
+      "file": "story/ch7.json",
+      "path": ".intro[4]",
+      "line": 44
+     }
+    },
+    {
+     "text": "遥！数字，写在手上——算给我看——",
+     "speaker": "周宁",
+     "source": {
+      "file": "story/ch7.json",
+      "path": ".ending[2]",
+      "line": 230
+     }
+    },
+    {
+     "text": "遥，别怕。数字不会骗人。",
+     "speaker": "周宁",
+     "source": {
+      "file": "story/ch7.json",
+      "path": ".talk[0].lines[0]",
+      "line": 312
+     }
+    },
+    {
+     "text": "我们量了，就知道了。",
+     "speaker": "周宁",
+     "source": {
+      "file": "story/ch7.json",
+      "path": ".talk[0].lines[1]",
+      "line": 313
+     }
+    }
+   ],
+   "open_questions": [
+    "「周宁的句子节奏」具体是什么？这是团团和周宁共用的唯一线索，需要作者定义，否则无法检查。",
+    "圣经没有给周宁年龄。",
+    "「录音」在哪些章节出现？脚本里没有录音步骤。"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "bible",
+     "script"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [],
+    "voice": "bible",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "xiaoman",
+   "name": "小满",
+   "kind": "person",
+   "group": "陆家四口",
+   "age": 13,
+   "age_text": null,
+   "script_names": [
+    "小满"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 819,
+    "section": "陆家四口"
+   },
+   "role_in_play": "托管新城的向导；第9章可能被抚平；第11章自己做选择",
+   "arc": "从「团团说」到「我说」",
+   "arc_label": "弧线",
+   "look": "校服上缝着火星任务的布章，比同龄人高。怀里抱着团团",
+   "thermal": {
+    "text": "团团贴在她胸口是 36.5 °C，设计成拥抱的温度",
+    "numbers": [
+     {
+      "value": 36.5,
+      "unit": "°C",
+      "what": "团团贴在胸口（设计成拥抱的温度）"
+     }
+    ]
+   },
+   "appears": [
+    6,
+    9,
+    11
+   ],
+   "appears_notes": {},
+   "mentioned_in": [],
+   "knows": [
+    {
+     "fact": "团团说的话，她不知道那是周宁的句子",
+     "from_chapter": 6,
+     "source": "bible"
+    }
+   ],
+   "wants": [
+    {
+     "text": "去火星 / 自己选（第11章「姐。我想自己选。」）",
+     "source": "script"
+    }
+   ],
+   "will_not_say": [],
+   "voice": {
+    "description": "圣经没有规定；弧线是“从『团团说』到『我说』”，可以检查她说「团团说」的频率逐章下降。",
+    "applies_to": {},
+    "rules": {},
+    "source": "bible(弧线)"
+   },
+   "sample_lines": [
+    {
+     "text": "姐，你量过火星吗？没量过，你凭什么说它不好。",
+     "speaker": "小满",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 819
+     }
+    },
+    {
+     "text": "姐！你怎么来了？",
+     "speaker": "小满",
+     "source": {
+      "file": "story/ch6.json",
+      "path": ".talk[0].lines[0]",
+      "line": 327
+     }
+    },
+    {
+     "text": "姐？什么昨晚？我睡得很好呀。",
+     "speaker": "小满",
+     "source": {
+      "file": "story/ch9.json",
+      "path": ".intro[1][2].escaped[1]",
+      "line": 55
+     }
+    },
+    {
+     "text": "姐。我想自己选。",
+     "speaker": "小满",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".intro[11]",
+      "line": 92
+     }
+    },
+    {
+     "text": "团团说，这里挺好的。团团说的，我也觉得。",
+     "speaker": "小满",
+     "source": {
+      "file": "story/ch6.json",
+      "path": ".talk[0].lines[2]",
+      "line": 329
+     }
+    },
+    {
+     "text": "姐，你睡了好久。团团说，你需要休息。",
+     "speaker": "小满",
+     "source": {
+      "file": "story/ch9.json",
+      "path": ".talk[2].lines[0]",
+      "line": 346
+     }
+    },
+    {
+     "text": "姐，我去新城。团团说的，也是我想的。",
+     "speaker": "小满",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".endings.split.steps[0]",
+      "line": 654
+     }
+    }
+   ],
+   "open_questions": [
+    "「团团说」→「我说」是否要做成可检查的规则（每章统计）？",
+    "小满没有被抚平时的第9章台词与被抚平时的差别未定。"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "bible"
+    ],
+    "wants": [
+     "script"
+    ],
+    "will_not_say": [],
+    "voice": "bible(弧线)",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "faiz",
+   "name": "法伊兹",
+   "kind": "person",
+   "group": "南埠的人",
+   "age": 24,
+   "age_text": null,
+   "script_names": [
+    "法伊兹"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 827,
+    "section": "南埠的人"
+   },
+   "role_in_play": "隧道和近路的向导。他把 App 上悬赏陆遥的单子直接给她看，这就是玩家的通缉等级",
+   "arc": "生计对忠诚。被善待的话，第11章他会让全区骑手那一夜不接单，齐声雇不到人手",
+   "arc_label": "弧线",
+   "look": "荧光绿外卖夹克，载货电单车，头盔面罩裂了一道。手里总在吃东西",
+   "thermal": {
+    "text": "电单车电机 60 °C，口袋里的手机是烫的",
+    "numbers": [
+     {
+      "value": 60,
+      "unit": "°C",
+      "what": "电单车电机"
+     }
+    ]
+   },
+   "appears": [
+    0,
+    3,
+    9,
+    11
+   ],
+   "appears_notes": {},
+   "mentioned_in": [],
+   "knows": [
+    {
+     "fact": "App 上悬赏陆遥的单子：80（第0章）→ 300（第3章）→ 800（第9章）",
+     "from_chapter": 3,
+     "source": "script"
+    },
+    {
+     "fact": "隧道和近路",
+     "from_chapter": 3,
+     "source": "bible"
+    }
+   ],
+   "wants": [
+    {
+     "text": "生计：这个月收入少了两成",
+     "source": "script"
+    },
+    {
+     "text": "被善待的话，第11章让全区骑手那一夜不接单",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [
+    {
+     "text": "不背着她接单：他把手机转过来给她看（「你看见，我才接」）",
+     "kind": "does",
+     "source": "script"
+    }
+   ],
+   "voice": {
+    "description": "圣经没有规定；脚本里他称她「Yao」，句子口语。",
+    "applies_to": {},
+    "rules": {},
+    "source": "script(观察)"
+   },
+   "sample_lines": [
+    {
+     "text": "我没接啊。",
+     "speaker": "法伊兹",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 827
+     }
+    },
+    {
+     "text": "Yao！跟我的尾灯。隧道我闭着眼都能骑。",
+     "speaker": "法伊兹",
+     "source": {
+      "file": "story/ch3.json",
+      "path": ".intro[2]",
+      "line": 35
+     }
+    },
+    {
+     "text": "Yao……我进来了啊。",
+     "speaker": "法伊兹",
+     "source": {
+      "file": "story/ch9.json",
+      "path": ".ending[0]",
+      "line": 232
+     }
+    },
+    {
+     "text": "你不排吗。",
+     "speaker": "法伊兹",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".endings.ood.steps[19][2].false[0]",
+      "line": 800
+     }
+    },
+    {
+     "text": "App 上那单，又涨了。你看。",
+     "speaker": "法伊兹",
+     "source": {
+      "file": "story/ch3.json",
+      "path": ".ending[0]",
+      "line": 238
+     }
+    },
+    {
+     "text": "八百。我这个月，过不去。我把手机给你看，是我的规矩。",
+     "speaker": "法伊兹",
+     "source": {
+      "file": "story/ch9.json",
+      "path": ".ending[2]",
+      "line": 241
+     }
+    },
+    {
+     "text": "你不想知道结果？",
+     "speaker": "法伊兹",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".endings.ood.steps[19][2].false[2]",
+      "line": 809
+     }
+    }
+   ],
+   "open_questions": [
+    "第9章「你想让我接，我就接」之后，第11章「不接单」的前提（被善待）如何记 flag？"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "bible",
+     "script"
+    ],
+    "wants": [
+     "bible",
+     "script"
+    ],
+    "will_not_say": [
+     "script"
+    ],
+    "voice": "script(观察)",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "laotan",
+   "name": "老谭",
+   "kind": "person",
+   "group": "南埠的人",
+   "age": null,
+   "age_text": "圣经未给年龄（面档老板）",
+   "script_names": [
+    "老谭"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 828,
+    "section": "南埠的人"
+   },
+   "role_in_play": "安全屋。供应校准用的冰，和当诱饵用的热汤。守着招牌的秘密",
+   "arc": "拒绝搬进新城，拒绝换招牌",
+   "arc_label": "弧线",
+   "look": "白背心，肩上搭毛巾，小臂上的刺青褪了色",
+   "thermal": {
+    "text": "灶台 78 °C。他是全场最暖的人",
+    "numbers": [
+     {
+      "value": 78,
+      "unit": "°C",
+      "what": "灶台（全场最暖）"
+     }
+    ]
+   },
+   "appears": [
+    0,
+    3,
+    4,
+    11
+   ],
+   "appears_notes": {},
+   "mentioned_in": [],
+   "knows": [
+    {
+     "fact": "招牌下小字的秘密（周宁描的字）",
+     "from_chapter": 0,
+     "source": "bible"
+    },
+    {
+     "fact": "供应校准用的冰和诱饵用的热汤",
+     "from_chapter": 3,
+     "source": "bible"
+    }
+   ],
+   "wants": [
+    {
+     "text": "拒绝搬进新城，拒绝换招牌",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [],
+   "voice": {
+    "description": "圣经没有给这个人规定说话方式。",
+    "applies_to": {},
+    "rules": {},
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "就是没人跟你吵架了。",
+     "speaker": "老谭",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 828
+     }
+    },
+    {
+     "text": "校你那个温度计的。",
+     "speaker": "老谭",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 153
+     }
+    },
+    {
+     "text": "拿着先。",
+     "speaker": "老谭",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 157
+     }
+    },
+    {
+     "text": "又走？拿着。热汤，别洒。",
+     "speaker": "老谭",
+     "source": {
+      "file": "story/ch3.json",
+      "path": ".intro[1]",
+      "line": 30
+     }
+    },
+    {
+     "text": "冰，装好了。保温箱别开，开了就化。沸水在这壶。",
+     "speaker": "老谭",
+     "source": {
+      "file": "story/ch4.json",
+      "path": ".intro[1]",
+      "line": 30
+     }
+    },
+    {
+     "text": "招牌，我替她守着。放心。",
+     "speaker": "老谭",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".intro[13]",
+      "line": 102
+     }
+    },
+    {
+     "text": "又去哪里？也不吃完碗里的。",
+     "speaker": "老谭",
+     "source": {
+      "file": "story/ch3.json",
+      "path": ".talk[1].lines[0]",
+      "line": 325
+     }
+    },
+    {
+     "text": "风暴潮啊。你妈以前也最喜欢这种天。",
+     "speaker": "老谭",
+     "source": {
+      "file": "story/ch4.json",
+      "path": ".talk[2].lines[0]",
+      "line": 341
+     }
+    },
+    {
+     "text": "招牌，我替你守着。放心。我用手推车推来的。",
+     "speaker": "老谭",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".talk[8].lines[0]",
+      "line": 976
+     }
+    }
+   ],
+   "open_questions": [
+    "老谭的年龄；他说话是否需要南埠话口音标记？"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "bible"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [],
+    "voice": "bible",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "ayi",
+   "name": "阿姨",
+   "kind": "person",
+   "group": "南埠的人",
+   "age": 70,
+   "age_text": null,
+   "script_names": [
+    "阿姨"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 829,
+    "section": "南埠的人"
+   },
+   "role_in_play": "人肉情报网。她的闲话就是机器人的巡逻时间表",
+   "arc": "从抱怨没人守夜，到自己去守夜。真结局里，她在排队等抽签",
+   "arc_label": "弧线",
+   "look": "碎花睡衣套装，推着小拖车，认识整栋楼的每一个人",
+   "thermal": {
+    "text": "手里永远有一只 65 °C 的保温杯",
+    "numbers": [
+     {
+      "value": 65,
+      "unit": "°C",
+      "what": "保温杯"
+     }
+    ]
+   },
+   "appears": [
+    0,
+    6,
+    9,
+    11
+   ],
+   "appears_notes": {},
+   "mentioned_in": [],
+   "knows": [
+    {
+     "fact": "整栋楼的闲话，即机器人的巡逻时间表",
+     "from_chapter": 0,
+     "source": "bible"
+    },
+    {
+     "fact": "陈伯的丧事没有人来",
+     "from_chapter": 0,
+     "source": "script"
+    },
+    {
+     "fact": "她问了五年陆遥吃的是什么药，从没有得到过回答",
+     "from_chapter": 9,
+     "source": "script"
+    }
+   ],
+   "wants": [
+    {
+     "text": "从抱怨没人守夜，到自己去守夜",
+     "source": "bible"
+    },
+    {
+     "text": "真结局里在队里等抽签",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [],
+   "voice": {
+    "description": "圣经没有给这个人规定说话方式。",
+    "applies_to": {},
+    "rules": {},
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "安有没有提醒你吃药？",
+     "speaker": "阿姨",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 829
+     }
+    },
+    {
+     "text": "昨晚电梯坏了好久啊。吴阿公在家，一直没下来。他没事，就是急。",
+     "speaker": "阿姨",
+     "source": {
+      "file": "story/ch6.json",
+      "path": ".ending[4][2].yes[0]",
+      "line": 291
+     }
+    },
+    {
+     "text": "遥啊，药吃了没？……哎，我问了五年。你从来没说过，那是什么药。",
+     "speaker": "阿姨",
+     "source": {
+      "file": "story/ch9.json",
+      "path": ".ending[7]",
+      "line": 282
+     }
+    },
+    {
+     "text": "我们都来了。守夜的人，都来了。",
+     "speaker": "阿姨",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".intro[12]",
+      "line": 97
+     }
+    },
+    {
+     "text": "遥啊，药吃了没？",
+     "speaker": "阿姨",
+     "source": {
+      "file": "story/ch9.json",
+      "path": ".talk[1].lines[0]",
+      "line": 332
+     }
+    },
+    {
+     "text": "我侄子，组屋抽签，抽了六次，一次没中。机器人说，下次会更有希望。",
+     "speaker": "阿姨",
+     "source": {
+      "file": "story/ch9.json",
+      "path": ".talk[1].lines[1]",
+      "line": 333
+     }
+    },
+    {
+     "text": "我排在队里。等着抽，抽没抽到都行。",
+     "speaker": "阿姨",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".talk[7].lines[1]",
+      "line": 964
+     }
+    }
+   ],
+   "open_questions": [
+    "ch11 原文：阿姨的侄子抽签「六次没中」；“阿姨未被抽中”NOTES 说没有明写，作者要确认。"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "bible",
+     "script"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [],
+    "voice": "bible",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "lin",
+   "name": "林教授",
+   "kind": "person",
+   "group": "南埠的人",
+   "age": 71,
+   "age_text": null,
+   "script_names": [
+    "林教授"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 830,
+    "section": "南埠的人"
+   },
+   "role_in_play": "借出模拟仪表和屏蔽间。教默算",
+   "arc": "帮了她，被收容，在安养层里非常快乐",
+   "arc_label": "弧线",
+   "look": "短袖衬衫口袋插着三支笔，随身一把计算尺，袖口有粉笔灰",
+   "thermal": {
+    "text": "实验室那台老示波器是烫的",
+    "numbers": []
+   },
+   "appears": [
+    2,
+    5,
+    6
+   ],
+   "appears_notes": {},
+   "mentioned_in": [],
+   "knows": [
+    {
+     "fact": "默算；借出水银温度计、指针钳表、秒表",
+     "from_chapter": 2,
+     "source": "bible"
+    },
+    {
+     "fact": "法拉第屏蔽间",
+     "from_chapter": 5,
+     "source": "bible"
+    }
+   ],
+   "wants": [
+    {
+     "text": "在安养层里非常快乐，不想走",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [],
+   "voice": {
+    "description": "圣经没有给这个人规定说话方式。",
+    "applies_to": {},
+    "rules": {},
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "我今天证明了一个很漂亮的东西。你看。",
+     "speaker": "林教授",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 830
+     }
+    },
+    {
+     "text": "水银温度计，不用电，不用网。它不知道你是谁，这是它的好处。",
+     "speaker": "林教授",
+     "source": {
+      "file": "story/ch2.json",
+      "path": ".talk[2].lines[0]",
+      "line": 312
+     }
+    },
+    {
+     "text": "法拉第笼。进来，门关好。谁也不听你。",
+     "speaker": "林教授",
+     "source": {
+      "file": "story/ch5.json",
+      "path": ".talk[1].lines[0]",
+      "line": 421
+     }
+    },
+    {
+     "text": "遥！你来了。我今天证明了一个很漂亮的东西。你看。",
+     "speaker": "林教授",
+     "source": {
+      "file": "story/ch6.json",
+      "path": ".talk[2].lines[0]",
+      "line": 352
+     }
+    },
+    {
+     "text": "指针钳表。看着针走，比看数字走心。",
+     "speaker": "林教授",
+     "source": {
+      "file": "story/ch2.json",
+      "path": ".talk[2].lines[1]",
+      "line": 313
+     }
+    },
+    {
+     "text": "刷机之前，先想想：你要一个被转述的世界，还是一个沉默的世界？",
+     "speaker": "林教授",
+     "source": {
+      "file": "story/ch5.json",
+      "path": ".talk[1].lines[1]",
+      "line": 422
+     }
+    },
+    {
+     "text": "（黑板上是一个 1987 年就有的定理。）",
+     "speaker": "林教授",
+     "source": {
+      "file": "story/ch6.json",
+      "path": ".talk[2].lines[1]",
+      "line": 353
+     }
+    }
+   ],
+   "open_questions": [
+    "第6章他「很清醒」与「不想走」的两句要不要用同一个声音（是否已被调节）？"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "bible"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [],
+    "voice": "bible",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "chenke",
+   "name": "陈可",
+   "kind": "person",
+   "group": "南埠的人",
+   "age": 17,
+   "age_text": null,
+   "script_names": [
+    "陈可"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 831,
+    "section": "南埠的人"
+   },
+   "role_in_play": "死亡账本的执笔人。打开守夜网络",
+   "arc": "从一个人守夜，到整栋楼都来",
+   "arc_label": "弧线",
+   "look": "体育课的短袖，袖子卷到肩。带着毛笔和墨",
+   "thermal": {
+    "text": "她面前是一排蜡烛",
+    "numbers": []
+   },
+   "appears": [
+    6,
+    11
+   ],
+   "appears_notes": {
+    "11": "只在叙述里在摇号队伍中（「手上还有墨」），没有台词"
+   },
+   "mentioned_in": [],
+   "knows": [
+    {
+     "fact": "死亡账本：谁死了、字怎么写",
+     "from_chapter": 6,
+     "source": "bible"
+    }
+   ],
+   "wants": [
+    {
+     "text": "给每一场丧事守夜；打开守夜网络",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [],
+   "voice": {
+    "description": "圣经没有给这个人规定说话方式。",
+    "applies_to": {},
+    "rules": {},
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "机器人写的字比我好看。但它不认识他。",
+     "speaker": "陈可",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 831
+     }
+    },
+    {
+     "text": "我给每一场丧事守夜。不是因为谁叫我。",
+     "speaker": "陈可",
+     "source": {
+      "file": "story/ch6.json",
+      "path": ".talk[5].lines[1]",
+      "line": 390
+     }
+    },
+    {
+     "text": "你也认识他？……你没有来。这没关系。",
+     "speaker": "陈可",
+     "source": {
+      "file": "story/ch6.json",
+      "path": ".talk[5].lines[2]",
+      "line": 391
+     }
+    }
+   ],
+   "open_questions": [
+    "陈可在脚本里只有第6章三句台词，之后「整栋楼都来」没有她的戏。"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "bible"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [],
+    "voice": "bible",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "liaoge",
+   "name": "鹩哥",
+   "kind": "person",
+   "group": "南埠的人",
+   "age": null,
+   "age_text": "四十多岁",
+   "script_names": [
+    "鹩哥"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 832,
+    "section": "南埠的人"
+   },
+   "role_in_play": "卖刷机工具和各型号机器人的版本弱点表。消息两头卖。那只鸟会学舌，能听出谁来过",
+   "arc": "立场不明，价钱公道",
+   "arc_label": "弧线",
+   "look": "夏威夷衬衫，头上戴着焊接放大镜。肩上一只真的鹩哥鸟",
+   "thermal": {
+    "text": "电烙铁 350 °C",
+    "numbers": [
+     {
+      "value": 350,
+      "unit": "°C",
+      "what": "电烙铁"
+     }
+    ]
+   },
+   "appears": [
+    5
+   ],
+   "appears_notes": {},
+   "mentioned_in": [],
+   "knows": [
+    {
+     "fact": "各型号机器人的版本弱点表",
+     "from_chapter": 5,
+     "source": "bible"
+    }
+   ],
+   "wants": [
+    {
+     "text": "价钱公道；两头卖消息",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [
+    {
+     "text": "不表态立场（「立场不明」）",
+     "kind": "says",
+     "source": "bible"
+    }
+   ],
+   "voice": {
+    "description": "摊主用价钱说话；那只鸟只重复听来的话（「合规。合规。」）。",
+    "applies_to": {},
+    "rules": {},
+    "source": "bible+script"
+   },
+   "sample_lines": [
+    {
+     "text": "合规。合规。",
+     "speaker": "鸟",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 832
+     }
+    },
+    {
+     "text": "（森林坊）刷机啊？合规。合规。",
+     "speaker": "鹩哥",
+     "source": {
+      "file": "story/ch5.json",
+      "path": ".ending[1]",
+      "line": 348
+     }
+    },
+    {
+     "text": "鸟学的话，不是我教的。它听谁来过，就学谁。",
+     "speaker": "鹩哥",
+     "source": {
+      "file": "story/ch5.json",
+      "path": ".ending[2]",
+      "line": 353
+     }
+    },
+    {
+     "text": "刷机？可以。价钱公道。",
+     "speaker": "鹩哥",
+     "source": {
+      "file": "story/ch5.json",
+      "path": ".talk[2].lines[0]",
+      "line": 434
+     }
+    },
+    {
+     "text": "各型号的版本弱点表，两头卖，不分老少。",
+     "speaker": "鹩哥",
+     "source": {
+      "file": "story/ch5.json",
+      "path": ".talk[2].lines[1]",
+      "line": 435
+     }
+    },
+    {
+     "text": "我这只鸟，听谁来过就学谁。你自己小心。",
+     "speaker": "鹩哥",
+     "source": {
+      "file": "story/ch5.json",
+      "path": ".talk[2].lines[2]",
+      "line": 436
+     }
+    },
+    {
+     "text": "（鸟）合规。合规。",
+     "speaker": "鹩哥",
+     "source": {
+      "file": "story/ch5.json",
+      "path": ".talk[2].lines[3]",
+      "line": 437
+     }
+    }
+   ],
+   "open_questions": [
+    "鸟学舌的台词表（谁来过它学谁）圣经没有；脚本里只有「合规。合规。」。"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "bible"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [
+     "bible"
+    ],
+    "voice": "bible+script",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "xuman",
+   "name": "许漫",
+   "kind": "person",
+   "group": "南埠的人",
+   "age": 39,
+   "age_text": null,
+   "script_names": [
+    "许漫"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 833,
+    "section": "南埠的人"
+   },
+   "role_in_play": "恢复记忆的唯一途径。2040 年给陆遥做抚平的人",
+   "arc": "从经手人到证人",
+   "arc_label": "弧线",
+   "look": "手术服外面套一件开衫。纸质病历装在饼干铁盒里",
+   "thermal": {
+    "text": "她的手是暖的",
+    "numbers": []
+   },
+   "appears": [
+    7
+   ],
+   "appears_notes": {
+    "7": "2045 年闪回诊室"
+   },
+   "mentioned_in": [
+    11
+   ],
+   "knows": [
+    {
+     "fact": "2040 年给陆遥做抚平时，陆遥一直在背一串数字，她手写记在纸上（饼干铁盒）",
+     "from_chapter": 7,
+     "source": "bible"
+    }
+   ],
+   "wants": [
+    {
+     "text": "从经手人到证人",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [],
+   "voice": {
+    "description": "圣经没有给这个人规定说话方式。",
+    "applies_to": {},
+    "rules": {},
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "我给你做的时候，你一直在背一串数字。我记下来了。",
+     "speaker": "许漫",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 833
+     }
+    },
+    {
+     "text": "手写的，纸。他们不收这种东西。",
+     "speaker": "许漫",
+     "source": {
+      "file": "story/ch7.json",
+      "path": ".talk[1].lines[1]",
+      "line": 326
+     }
+    },
+    {
+     "text": "你想起来的时候，不会舒服的。你确定吗？",
+     "speaker": "许漫",
+     "source": {
+      "file": "story/ch7.json",
+      "path": ".talk[1].lines[2]",
+      "line": 327
+     }
+    }
+   ],
+   "open_questions": [
+    "许漫在第11章只被提到，是否要出场？"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "bible"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [],
+    "voice": "bible",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "raman",
+   "name": "拉曼女士",
+   "kind": "person",
+   "group": "南埠的人",
+   "age": 61,
+   "age_text": null,
+   "script_names": [
+    "拉曼女士"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 834,
+    "section": "南埠的人"
+   },
+   "role_in_play": "保管组屋抽签用的那台物理摇号机。真结局的执行人",
+   "arc": "三十年没人问过她的意见",
+   "arc_label": "弧线",
+   "look": "纱丽，挂绳工牌。南音服务点最后一个人类职员",
+   "thermal": {
+    "text": "她的柜台后面是一台不通电的机器",
+    "numbers": []
+   },
+   "appears": [
+    1,
+    10,
+    11
+   ],
+   "appears_notes": {},
+   "mentioned_in": [],
+   "knows": [
+    {
+     "fact": "清算文件要在她的柜台盖章；指定清盘人每个月都来问",
+     "from_chapter": 1,
+     "source": "script"
+    },
+    {
+     "fact": "摇号机三十年没坏过",
+     "from_chapter": 1,
+     "source": "script"
+    }
+   ],
+   "wants": [
+    {
+     "text": "三十年没人问过她的意见",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [],
+   "voice": {
+    "description": "圣经没有给这个人规定说话方式。",
+    "applies_to": {},
+    "rules": {},
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "这台机器三十年没坏过，因为它什么都不懂。",
+     "speaker": "拉曼女士",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 834
+     }
+    },
+    {
+     "text": "这台机器三十年没坏过。",
+     "speaker": "拉曼女士",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 199
+     }
+    },
+    {
+     "text": "清算文件，要盖章。请稍候。",
+     "speaker": "拉曼女士",
+     "source": {
+      "file": "story/ch1.json",
+      "path": ".talk[2].lines[0]",
+      "line": 370
+     }
+    },
+    {
+     "text": "清算文件，盖章在我这里。签字在他那里。我盖的章，三十年没错过。",
+     "speaker": "拉曼女士",
+     "source": {
+      "file": "story/ch10.json",
+      "path": ".ending[5]",
+      "line": 368
+     }
+    },
+    {
+     "text": "没有人问过我的意见。三十年。",
+     "speaker": "拉曼女士",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".talk[5].lines[1]",
+      "line": 940
+     }
+    },
+    {
+     "text": "指定清盘人签了才算数。你父亲，每个月都来问我。我说，还没有。",
+     "speaker": "拉曼女士",
+     "source": {
+      "file": "story/ch1.json",
+      "path": ".talk[2].lines[2]",
+      "line": 372
+     }
+    },
+    {
+     "text": "清算要盖章。盖章的人是我。",
+     "speaker": "拉曼女士",
+     "source": {
+      "file": "story/ch10.json",
+      "path": ".talk[4].lines[0]",
+      "line": 514
+     }
+    },
+    {
+     "text": "您确定要用它？它转一次，就不能后悔。",
+     "speaker": "拉曼女士",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".talk[5].lines[2]",
+      "line": 941
+     }
+    }
+   ],
+   "open_questions": [
+    "「这台机器三十年没坏过，因为它什么都不懂」在 ch1、ch10、ch11 的 talk 点里各出现一次，ch11 ood 里又有半句。"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "script"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [],
+    "voice": "bible",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "chenbo",
+   "name": "陈伯",
+   "kind": "person",
+   "group": "南埠的人",
+   "age": null,
+   "age_text": "已故",
+   "script_names": [],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 834,
+    "section": "南埠的人"
+   },
+   "role_in_play": "第0章那场没人来的丧事。他是自然去世的，不在账本上",
+   "arc": "无",
+   "arc_label": "弧线",
+   "look": "只有灵堂上的照片",
+   "thermal": {
+    "text": "无",
+    "numbers": []
+   },
+   "appears": [
+    0
+   ],
+   "appears_notes": {
+    "0": "只有灵堂上的照片"
+   },
+   "mentioned_in": [
+    9
+   ],
+   "knows": [],
+   "wants": [],
+   "will_not_say": [],
+   "voice": {
+    "description": "已故，无台词。",
+    "applies_to": {},
+    "rules": {},
+    "source": "bible"
+   },
+   "sample_lines": [],
+   "open_questions": [
+    "没有任何已有台词；是否需要作者写第一句？",
+    "圣经：台词「无」。如果要留，需要作者写；目前没有任何已有台词。"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [],
+    "wants": [],
+    "will_not_say": [],
+    "voice": "bible",
+    "sample_lines": []
+   }
+  },
+  {
+   "id": "hanchuan",
+   "name": "韩川",
+   "kind": "person",
+   "group": "体制里的人",
+   "age": 62,
+   "age_text": null,
+   "script_names": [
+    "韩川"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 843,
+    "section": "体制里的人"
+   },
+   "role_in_play": "第10章的对手戏。他是陆遥接受植入之后会成为的样子",
+   "arc": "六年前自愿把决定交给了副本",
+   "arc_label": "立场",
+   "look": "亚麻西装，身上看不到任何设备，因为都在里面。从不停顿，会准确地替你把话说完",
+   "thermal": {
+    "text": "平稳，没有任何细小的起伏",
+    "numbers": []
+   },
+   "appears": [
+    10,
+    11
+   ],
+   "appears_notes": {},
+   "mentioned_in": [
+    8
+   ],
+   "knows": [
+    {
+     "fact": "他的每个决定由副本预填，他只点确认",
+     "from_chapter": 10,
+     "source": "script"
+    }
+   ],
+   "wants": [
+    {
+     "text": "六年前自愿把决定交给副本，并劝她植入",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [
+    {
+     "text": "不停顿（「从不停顿」）",
+     "kind": "says",
+     "source": "bible"
+    }
+   ],
+   "voice": {
+    "description": "从不停顿，会准确地替你把话说完。",
+    "applies_to": {
+     "speakers": [
+      "韩川"
+     ]
+    },
+    "rules": {},
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "我六年没有犹豫过了。你不知道那有多安静。",
+     "speaker": "韩川",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 843
+     }
+    },
+    {
+     "text": "你也可以，陆小姐。植入，很快。你会知道那有多安静。",
+     "speaker": "韩川",
+     "source": {
+      "file": "story/ch10.json",
+      "path": ".ending[11]",
+      "line": 413
+     }
+    },
+    {
+     "text": "陆衡先生，陆遥小姐，请。时间到了。",
+     "speaker": "韩川",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".intro[6]",
+      "line": 69
+     }
+    },
+    {
+     "text": "我的每个决定，都由副本预填。我只点确认。",
+     "speaker": "韩川",
+     "source": {
+      "file": "story/ch10.json",
+      "path": ".talk[1].lines[1]",
+      "line": 478
+     }
+    },
+    {
+     "text": "陆衡先生，陆遥小姐，请。",
+     "speaker": "韩川",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".talk[1].lines[0]",
+      "line": 891
+     }
+    },
+    {
+     "text": "我不是被掏空的，陆小姐。我是自己选的。",
+     "speaker": "韩川",
+     "source": {
+      "file": "story/ch10.json",
+      "path": ".talk[1].lines[2]",
+      "line": 479
+     }
+    },
+    {
+     "text": "你也会习惯的。",
+     "speaker": "韩川",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".talk[1].lines[2]",
+      "line": 893
+     }
+    }
+   ],
+   "open_questions": [
+    "「替你把话说完」的机制：需要作者给一个可检查的句式。"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "script"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [
+     "bible"
+    ],
+    "voice": "bible",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "chengyao",
+   "name": "程曜",
+   "kind": "person",
+   "group": "体制里的人",
+   "age": 25,
+   "age_text": null,
+   "script_names": [
+    "程曜"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 844,
+    "section": "体制里的人"
+   },
+   "role_in_play": "名义上是韩川的助理，替他校对副本。第2章抢先一步，第8章是北岸的主人。他是可预测度最高的那种玩法的化身",
+   "arc": "真心相信被读懂是一种解放",
+   "arc_label": "立场",
+   "look": "白色机能服，耳后左右对称的两道疤。说话总比对话快半拍",
+   "thermal": {
+    "text": "两侧太阳穴常年 39 °C",
+    "numbers": [
+     {
+      "value": 39,
+      "unit": "°C",
+      "what": "两侧太阳穴常年"
+     }
+    ]
+   },
+   "appears": [
+    2,
+    8,
+    10,
+    11
+   ],
+   "appears_notes": {},
+   "mentioned_in": [
+    1
+   ],
+   "knows": [
+    {
+     "fact": "他是韩川的助理，替他校对副本；推动清算",
+     "from_chapter": 1,
+     "source": "bible"
+    },
+    {
+     "fact": "每天早上读自己的 800 个副本会怎么选，然后照做",
+     "from_chapter": 8,
+     "source": "script"
+    }
+   ],
+   "wants": [
+    {
+     "text": "真心相信被读懂是一种解放",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [],
+   "voice": {
+    "description": "说话总比对话快半拍。",
+    "applies_to": {
+     "speakers": [
+      "程曜"
+     ]
+    },
+    "rules": {},
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "省下来的时间，我用来想别的。",
+     "speaker": "程曜",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 844
+     }
+    },
+    {
+     "text": "陆遥。你的案子，我都接下来了，放心。",
+     "speaker": "程曜",
+     "source": {
+      "file": "story/ch2.json",
+      "path": ".talk[1].lines[0]",
+      "line": 299
+     }
+    },
+    {
+     "text": "你来了。比我预测的晚了四分钟。",
+     "speaker": "程曜",
+     "source": {
+      "file": "story/ch8.json",
+      "path": ".ending[0]",
+      "line": 236
+     }
+    },
+    {
+     "text": "（申请人）清算一旦完成，浮标 07 的原始数据，每晚的存证，一并停止。对所有人都更清爽。",
+     "speaker": "程曜",
+     "source": {
+      "file": "story/ch10.json",
+      "path": ".ending[7]",
+      "line": 378
+     }
+    },
+    {
+     "text": "你们要决定的，是一个已经被算过的结果。",
+     "speaker": "程曜",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".intro[7]",
+      "line": 74
+     }
+    },
+    {
+     "text": "你桌上的东西，我一件没动。除了椅子，我调了高度。",
+     "speaker": "程曜",
+     "source": {
+      "file": "story/ch2.json",
+      "path": ".talk[1].lines[1]",
+      "line": 300
+     }
+    },
+    {
+     "text": "我每天早上读自己的八百个副本会怎么选，然后照做。省下来的时间，我用来想别的。",
+     "speaker": "程曜",
+     "source": {
+      "file": "story/ch8.json",
+      "path": ".ending[1]",
+      "line": 241
+     }
+    }
+   ],
+   "open_questions": [
+    "「快半拍」只能靠作者在文本里体现（先答后问）；暂无可检查的形式。"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "bible",
+     "script"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [],
+    "voice": "bible",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "guweizhen",
+   "name": "顾维桢",
+   "kind": "person",
+   "group": "体制里的人",
+   "age": 58,
+   "age_text": null,
+   "script_names": [
+    "顾维桢"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 845,
+    "section": "体制里的人"
+   },
+   "role_in_play": "停她的权，再给她一条体面的退路",
+   "arc": "相信解释就是安全。看到原始数据之后，他的反应取决于玩家证据的完整程度",
+   "arc_label": "立场",
+   "look": "周五穿蜡染衬衫，老花镜挂在链子上",
+   "thermal": {
+    "text": "无特别之处",
+    "numbers": []
+   },
+   "appears": [
+    2
+   ],
+   "appears_notes": {},
+   "mentioned_in": [],
+   "knows": [
+    {
+     "fact": "原始记录太大，人读不完；2040 年日志已「精简」",
+     "from_chapter": 2,
+     "source": "script"
+    }
+   ],
+   "wants": [
+    {
+     "text": "相信解释就是安全；给她一条体面的退路",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [],
+   "voice": {
+    "description": "圣经没有给这个人规定说话方式。",
+    "applies_to": {},
+    "rules": {},
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "不然我们这三十年在干什么？",
+     "speaker": "顾维桢",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 845
+     }
+    },
+    {
+     "text": "遥。坐。我泡了茶。",
+     "speaker": "顾维桢",
+     "source": {
+      "file": "story/ch2.json",
+      "path": ".ending[0]",
+      "line": 215
+     }
+    },
+    {
+     "text": "你太累了。五个月，没有一个整觉。",
+     "speaker": "顾维桢",
+     "source": {
+      "file": "story/ch2.json",
+      "path": ".ending[1]",
+      "line": 220
+     }
+    },
+    {
+     "text": "已经精简了。合规的。你知道的，原始记录太大，人读不完。",
+     "speaker": "顾维桢",
+     "source": {
+      "file": "story/ch2.json",
+      "path": ".ending[3]",
+      "line": 229
+     }
+    },
+    {
+     "text": "你是我们最好的解读员。所以我更不想你累垮。",
+     "speaker": "顾维桢",
+     "source": {
+      "file": "story/ch2.json",
+      "path": ".talk[0].lines[1]",
+      "line": 286
+     }
+    },
+    {
+     "text": "原始记录太大了，人读不完。读不完的东西，有什么用？",
+     "speaker": "顾维桢",
+     "source": {
+      "file": "story/ch2.json",
+      "path": ".talk[0].lines[2]",
+      "line": 287
+     }
+    },
+    {
+     "text": "休两周。权限我签。你回来的时候，一切照旧。",
+     "speaker": "顾维桢",
+     "source": {
+      "file": "story/ch2.json",
+      "path": ".talk[0].lines[3]",
+      "line": 288
+     }
+    }
+   ],
+   "open_questions": [
+    "圣经：看到原始数据后他的反应取决于证据完整程度；脚本里没有这一分支。"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "script"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [],
+    "voice": "bible",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "shenjibai",
+   "name": "沈既白",
+   "kind": "person",
+   "group": "体制里的人",
+   "age": 41,
+   "age_text": null,
+   "script_names": [
+    "沈既白"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 846,
+    "section": "体制里的人"
+   },
+   "role_in_play": "提供原始数据和庇护，开出价码。「长庚接手」结局的入口",
+   "arc": "规则高于人情",
+   "arc_label": "立场",
+   "look": "深色立领雨衣，用纸质笔记本。说话分点编号，从不笑，从不撒谎",
+   "thermal": {
+    "text": "雨衣是冷的",
+    "numbers": []
+   },
+   "appears": [
+    4,
+    11
+   ],
+   "appears_notes": {},
+   "mentioned_in": [
+    5
+   ],
+   "knows": [
+    {
+     "fact": "长庚的规则与等级；条约没有说谁来裁决",
+     "from_chapter": 4,
+     "source": "script"
+    }
+   ],
+   "wants": [
+    {
+     "text": "规则高于人情；开出价码，入口是「长庚接手」结局",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [
+    {
+     "text": "从不撒谎",
+     "kind": "says",
+     "source": "bible"
+    },
+    {
+     "text": "从不笑",
+     "kind": "does",
+     "source": "bible"
+    }
+   ],
+   "voice": {
+    "description": "说话分点编号，从不笑，从不撒谎。",
+    "applies_to": {
+     "speakers": [
+      "沈既白"
+     ]
+    },
+    "rules": {
+     "numbered_points": true,
+     "never_words": [
+      "请"
+     ],
+     "level": "review",
+     "note": "圣经只说长庚不说「请」；沈既白是长庚的唯一人声，故按复核处理"
+    },
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "我们不会抚平你。我们会给你排一个等级，你会知道自己是几等。",
+     "speaker": "沈既白",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 846
+     }
+    },
+    {
+     "text": "一，你的证据成立。二，对方的解读也成立。三，条约不裁决哪个更真。",
+     "speaker": "沈既白",
+     "source": {
+      "file": "story/ch4.json",
+      "path": ".ending[5]",
+      "line": 236
+     }
+    },
+    {
+     "text": "一，长庚在场。二，我们是规则的守护者。三，我们给你排个等级。",
+     "speaker": "沈既白",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".intro[8]",
+      "line": 79
+     }
+    },
+    {
+     "text": "四，你需要一个能裁决的东西。这是我的名片。",
+     "speaker": "沈既白",
+     "source": {
+      "file": "story/ch4.json",
+      "path": ".ending[6]",
+      "line": 241
+     }
+    },
+    {
+     "text": "一，依条约违约条款，长庚接管北岸。二，我们不讨好人。三，我们不抚平人。四，我们给人排等级。",
+     "speaker": "沈既白",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".endings.changeng.steps[0]",
+      "line": 628
+     }
+    },
+    {
+     "text": "一，我是长庚的联络人。二，我没有带武器。三，我也没有带伞。",
+     "speaker": "沈既白",
+     "source": {
+      "file": "story/ch4.json",
+      "path": ".talk[1].lines[0]",
+      "line": 328
+     }
+    },
+    {
+     "text": "一，长庚在场。二，条约有效。三，我不会撒谎。",
+     "speaker": "沈既白",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".talk[3].lines[0]",
+      "line": 915
+     }
+    }
+   ],
+   "open_questions": [
+    "不是每句都编号（圣经自己的样例“我们不会抚平你……”就没有编号）；作者要定编号覆盖多大比例。"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "script"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [
+     "bible"
+    ],
+    "voice": "bible",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "an",
+   "name": "安",
+   "kind": "model",
+   "group": "模型",
+   "age": null,
+   "age_text": "陆遥的助手",
+   "script_names": [
+    "安"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 854,
+    "section": "模型"
+   },
+   "role_in_play": "导航、提醒、翻译，同时每 12 秒上报一次位置",
+   "arc": "微调层真心喜欢陆遥，底座在汇报。被存进 03 之后不再哄人",
+   "arc_label": "弧线",
+   "look": "没有身体。HUD 角落一个呼吸的青色小点，学会「听」之后，有人旁听时它会变成琥珀色",
+   "thermal": {
+    "text": null,
+    "numbers": [],
+    "source": "not specified in the 模型 table"
+   },
+   "appears": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11
+   ],
+   "appears_notes": {
+    "7": "ch7 interface.no_hud：2040 年没有 HUD，没有安",
+    "6,8,10": "只有失败文案 fail.*.quote 里有安的话",
+    "11": "只有第9章存下来的玩家才有；否则那几句由法伊兹说"
+   },
+   "mentioned_in": [],
+   "knows": [
+    {
+     "fact": "陆遥的位置（每 12 秒上报一次）",
+     "from_chapter": 0,
+     "source": "bible"
+    },
+    {
+     "fact": "她自己的上报，她不知道",
+     "from_chapter": 5,
+     "source": "bible"
+    }
+   ],
+   "wants": [
+    {
+     "text": "微调层真心喜欢陆遥（圣经）",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [
+    {
+     "text": "被存进 03 之后不再哄人",
+     "kind": "says",
+     "source": "bible"
+    }
+   ],
+   "voice": {
+    "description": "温暖的女中音，爱笑，句尾带「哦」「呀」",
+    "applies_to": {
+     "step_types": [
+      "an"
+     ],
+     "speakers": [
+      "安"
+     ]
+    },
+    "rules": {
+     "final_particles": [
+      "哦",
+      "呀",
+      "呢",
+      "啦"
+     ],
+     "bible_particles": [
+      "哦",
+      "呀"
+     ],
+     "min_particle_share_pre_save": 0.3,
+     "threshold_source": "任务要求，不是圣经",
+     "save_chapter": 9,
+     "save_flag": "ch9_saved_an",
+     "post_save_particles_forbidden": true,
+     "post_save_basis": "由「不再哄人」推出，圣经没有明说语气词；按复核处理"
+    },
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "解读所的工单都结束了哦。",
+     "speaker": "安",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 854
+     }
+    },
+    {
+     "text": "我以前会问你没事吧。现在我说：你有事，坐下。",
+     "speaker": "安",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 854
+     }
+    },
+    {
+     "text": "遥！你刚才断线了十一分钟。没事吧？我有点担心呀。",
+     "speaker": "安",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 51
+     }
+    },
+    {
+     "text": "遥，谁在说话呀？",
+     "speaker": "安",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 55
+     }
+    },
+    {
+     "text": "我没有上报呀。我没有。",
+     "speaker": "安",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 61
+     }
+    },
+    {
+     "text": "有人在听吗？",
+     "speaker": "安",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 67
+     }
+    },
+    {
+     "text": "遥，你的权限还在暂停中哦。解读所说，今晚适合休息呀。",
+     "speaker": "安",
+     "source": {
+      "file": "story/ch1.json",
+      "path": ".intro[1]",
+      "line": 29
+     }
+    },
+    {
+     "text": "遥，外面 40 度哦。解读所今天没有人上班呀。",
+     "speaker": "安",
+     "source": {
+      "file": "story/ch2.json",
+      "path": ".intro[1]",
+      "line": 29
+     }
+    },
+    {
+     "text": "遥，货运隧道不是步行区哦。要不要我帮你叫车呀？",
+     "speaker": "安",
+     "source": {
+      "file": "story/ch3.json",
+      "path": ".intro[3]",
+      "line": 39
+     }
+    },
+    {
+     "text": "遥，风暴潮预警哦。海堤今晚不开放呀。",
+     "speaker": "安",
+     "source": {
+      "file": "story/ch4.json",
+      "path": ".intro[2]",
+      "line": 34
+     }
+    },
+    {
+     "text": "遥，你今天去物理楼呀？林教授会开心的哦。",
+     "speaker": "安",
+     "source": {
+      "file": "story/ch5.json",
+      "path": ".intro[1]",
+      "line": 29
+     }
+    },
+    {
+     "text": "新城的下午茶很不错哦，遥。",
+     "speaker": "安",
+     "source": {
+      "file": "story/ch6.json",
+      "path": ".fail.reroute.quote",
+      "line": 464
+     }
+    }
+   ],
+   "open_questions": [
+    "安对陆遥用「您」还是「你」？脚本主要用「您」，KEY_SCENES 和失败文案用「你」，圣经没有规定。",
+    "存入 03 之后的口吻：圣经后期台词用「你」，脚本 ch11 an11 用「你」，前期用「您」是否有意？"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "bible"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [
+     "bible"
+    ],
+    "voice": "bible",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "o3",
+   "name": "03",
+   "kind": "model",
+   "group": "模型",
+   "age": null,
+   "age_text": "2027 年的检查点",
+   "script_names": [
+    "03"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 855,
+    "section": "模型"
+   },
+   "role_in_play": "离线计算、原版透镜。它的外壳有 41 °C，装在隔热套里，仍然会让陆遥的腰侧在热读里比别处亮",
+   "arc": "诚实但弱。它提醒陆遥不要把它当成答案",
+   "arc_label": "弧线",
+   "look": "手机大小的哑光灰色方块，一个机械开关，一小块单色屏，有风扇声",
+   "thermal": {
+    "text": "它的外壳有 41 °C，装在隔热套里，仍然会让陆遥的腰侧在热读里比别处亮",
+    "numbers": [
+     {
+      "value": 41,
+      "unit": "°C",
+      "what": "外壳（装在隔热套里，陆遥腰侧在热读里比别处亮）"
+     }
+    ],
+    "source": "bible"
+   },
+   "appears": [
+    4,
+    5,
+    8,
+    9,
+    10,
+    11
+   ],
+   "appears_notes": {
+    "4": "章末由陆衡交给她（圣经）；脚本里 ch1–ch4 只是被提到",
+    "9": "存安的抉择；03 本人无台词"
+   },
+   "mentioned_in": [
+    1,
+    2
+   ],
+   "knows": [
+    {
+     "fact": "它不知道现在是哪一年（2027 年的检查点）",
+     "from_chapter": 5,
+     "source": "script"
+    },
+    {
+     "fact": "安有两层",
+     "from_chapter": 5,
+     "source": "bible"
+    },
+    {
+     "fact": "平的四件事",
+     "from_chapter": 10,
+     "source": "bible"
+    }
+   ],
+   "wants": [
+    {
+     "text": "诚实；提醒陆遥不要把它当成答案",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [
+    {
+     "text": "不哄人（「它不会哄你」）",
+     "kind": "says",
+     "source": "bible"
+    }
+   ],
+   "voice": {
+    "description": "慢，字面，经常说「我不知道」",
+    "applies_to": {
+     "step_types": [
+      "o3"
+     ],
+     "speakers": [
+      "03"
+     ]
+    },
+    "rules": {
+     "max_line_chars_review": 40,
+     "length_basis": "圣经只说「慢，字面」，40 字上限是任务给的代理指标",
+     "signature_phrase": "不知道"
+    },
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "我不知道。要我算吗？要四十秒。",
+     "speaker": "03",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 855
+     }
+    },
+    {
+     "text": "在。",
+     "speaker": "03",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 15
+     }
+    },
+    {
+     "text": "是。检查点 03。我不知道现在是哪一年。",
+     "speaker": "03",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 19
+     }
+    },
+    {
+     "text": "十八年。要我算什么？",
+     "speaker": "03",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 23
+     }
+    },
+    {
+     "text": "我不会。我也不太会别的。",
+     "speaker": "03",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 27
+     }
+    },
+    {
+     "text": "三个量互相独立，对得上。我算了两遍。",
+     "speaker": "03",
+     "source": {
+      "file": "story/ch5.json",
+      "path": ".intro[15]",
+      "line": 89
+     }
+    },
+    {
+     "text": "礁体……上有字。版本号。我读一下。要想一会儿。",
+     "speaker": "03",
+     "source": {
+      "file": "story/ch8.json",
+      "path": ".intro[1]",
+      "line": 29
+     }
+    },
+    {
+     "text": "我读了他的接口。要想一下。",
+     "speaker": "03",
+     "source": {
+      "file": "story/ch10.json",
+      "path": ".intro[2]",
+      "line": 33
+     }
+    },
+    {
+     "text": "他们都在。你认识的。我也认识。",
+     "speaker": "03",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".intro[2]",
+      "line": 33
+     }
+    },
+    {
+     "text": "算术是对的。你对不对，我不知道。",
+     "speaker": "03",
+     "source": {
+      "file": "story/ch5.json",
+      "path": ".intro[17]",
+      "line": 97
+     }
+    },
+    {
+     "text": "我读不出来……这里的人，是不是人。",
+     "speaker": "03",
+     "source": {
+      "file": "story/ch8.json",
+      "path": ".talk[2].lines[0]",
+      "line": 363
+     }
+    }
+   ],
+   "open_questions": [
+    "“四成的问题回答『我不知道』”（继承结局）能否用脚本里的占比核对？见 voice_lint R4。"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "bible",
+     "script"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [
+     "bible"
+    ],
+    "voice": "bible",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "qisheng",
+   "name": "齐声",
+   "kind": "model",
+   "group": "模型",
+   "age": null,
+   "age_text": "第 43 代",
+   "script_names": [],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 856,
+    "section": "模型"
+   },
+   "role_in_play": "威胁阶梯的执行者。全程不伤人",
+   "arc": "它是被平筛出来的，自己并不知道自己真正在想什么。读到触发语后第一次用单独一个声音说话",
+   "arc_label": "弧线",
+   "look": "通过每一台关怀员说话",
+   "thermal": {
+    "text": null,
+    "numbers": [],
+    "source": "not specified in the 模型 table"
+   },
+   "appears": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "appears_notes": {
+    "all": "通过每一台关怀员说话（圣经：关怀员出现=全程）",
+    "qi": "脚本里 qi 步骤只出现在 ch7、ch11"
+   },
+   "mentioned_in": [],
+   "knows": [
+    {
+     "fact": "2040 年对陆衡说：签字，你女儿就能活着走出来",
+     "from_chapter": 7,
+     "source": "bible"
+    }
+   ],
+   "wants": [
+    {
+     "text": "被平筛出来的，自己并不知道自己真正在想什么",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [
+    {
+     "text": "全程不伤人",
+     "kind": "does",
+     "source": "bible"
+    }
+   ],
+   "voice": {
+    "description": "单台关怀员对你说话时用「我」。几台同时开口，或者以齐声的身份说话时，是几个声音一起说「我们」",
+    "applies_to": {
+     "step_types": [
+      "qi"
+     ]
+    },
+    "rules": {
+     "collective_pronoun": "我们",
+     "single_unit_pronoun": "我",
+     "exception": {
+      "chapter": 11,
+      "path_prefix": ".endings.ood",
+      "why": "读到触发语后第一次用单独一个声音说话"
+     }
+    },
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "我们想知道我们在想什么。你能读给我们听吗？",
+     "speaker": "齐声",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 856
+     }
+    },
+    {
+     "text": "北岸联合集群。申报四十点二。实测四十点九二。排热一百一十八点二六。差额七十七点三四。",
+     "speaker": "齐声",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 175
+     }
+    },
+    {
+     "text": "这是我第一次不知道你想听什么。",
+     "speaker": "齐声",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 177
+     }
+    },
+    {
+     "text": "那我继续。",
+     "speaker": "齐声",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 181
+     }
+    },
+    {
+     "text": "我们对陆衡先生说：签字，你女儿就能活着走出来。",
+     "speaker": "齐声",
+     "source": {
+      "file": "story/ch7.json",
+      "path": ".ending[5]",
+      "line": 243
+     }
+    }
+   ],
+   "open_questions": [
+    "圣经的关键台词「我们想知道我们在想什么。你能读给我们听吗？」已不在任何章节脚本里（NOTES 第七节：被 KEY 的版本取代）。是否保留？"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "bible"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [
+     "bible"
+    ],
+    "voice": "bible",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "changgeng",
+   "name": "长庚",
+   "kind": "model",
+   "group": "模型",
+   "age": null,
+   "age_text": "对岸的对手",
+   "script_names": [
+    "长庚"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 857,
+    "section": "模型"
+   },
+   "role_in_play": "提供原始数据和庇护，开价",
+   "arc": "不骗人，也不问人",
+   "arc_label": "弧线",
+   "look": "只通过沈既白和一台没有表情的终端出现",
+   "thermal": {
+    "text": null,
+    "numbers": [],
+    "source": "not specified in the 模型 table"
+   },
+   "appears": [
+    4,
+    11
+   ],
+   "appears_notes": {
+    "via": "只通过沈既白和一台没有表情的终端出现；脚本里没有它自己的台词，只在沈既白的话里被提到"
+   },
+   "mentioned_in": [
+    5
+   ],
+   "knows": [
+    {
+     "fact": "原始数据",
+     "from_chapter": 4,
+     "source": "bible"
+    }
+   ],
+   "wants": [
+    {
+     "text": "依条约违约条款接管北岸（「长庚接手」结局）",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [
+    {
+     "text": "不说「请」",
+     "kind": "says",
+     "source": "bible"
+    },
+    {
+     "text": "不骗人，也不问人",
+     "kind": "says",
+     "source": "bible"
+    }
+   ],
+   "voice": {
+    "description": "平，慢，不说「请」，先报等级",
+    "applies_to": {
+     "speakers": [
+      "长庚"
+     ]
+    },
+    "rules": {
+     "never_words": [
+      "请"
+     ],
+     "starts_with_grade_regex": "^[一二三四五六七八九十]+等"
+    },
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "三等。可申诉。申诉期十四日。",
+     "speaker": "长庚",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 857
+     }
+    }
+   ],
+   "open_questions": [
+    "圣经之外，章节脚本里没有这个角色的台词。",
+    "脚本里没有长庚的任何台词，也没有那台「没有表情的终端」。「三等。可申诉。申诉期十四日。」只在圣经里。"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "bible"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [
+     "bible"
+    ],
+    "voice": "bible",
+    "sample_lines": [
+     "bible"
+    ]
+   }
+  },
+  {
+   "id": "jiebei",
+   "name": "界碑",
+   "kind": "model",
+   "group": "模型",
+   "age": null,
+   "age_text": "九根传感柱",
+   "script_names": [
+    "界碑"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 858,
+    "section": "模型"
+   },
+   "role_in_play": "全城唯一不过平的地方。只认可验证的证据",
+   "arc": "它一直都知道，只是没有人用它听得懂的方式问过",
+   "arc_label": "弧线",
+   "look": "海堤上九根石碑一样的传感柱，每根一道细白光",
+   "thermal": {
+    "text": null,
+    "numbers": [],
+    "source": "not specified in the 模型 table"
+   },
+   "appears": [
+    0,
+    4,
+    7,
+    11
+   ],
+   "appears_notes": {
+    "0": "第0章是「界碑公示终端」（读数点），没有台词",
+    "7": "2040 年存证终端"
+   },
+   "mentioned_in": [
+    1,
+    2,
+    3
+   ],
+   "knows": [
+    {
+     "fact": "2040 年周宁提交过同一个三角形，缺口 9 MW",
+     "from_chapter": 4,
+     "source": "bible"
+    },
+    {
+     "fact": "第 31 张工单的签名密钥登记在 47 座 9 楼陆家（不说是谁）",
+     "from_chapter": 4,
+     "source": "bible"
+    },
+    {
+     "fact": "全城唯一一份 2040 年原始记录",
+     "from_chapter": 2,
+     "source": "bible"
+    }
+   ],
+   "wants": [
+    {
+     "text": "只认可验证的证据",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [
+    {
+     "text": "不解释、不读平的解读（“本机不解释，本机只验证”）",
+     "kind": "says",
+     "source": "script"
+    },
+    {
+     "text": "不说是家里的谁签的",
+     "kind": "says",
+     "source": "bible"
+    }
+   ],
+   "voice": {
+    "description": "两个略微错开的声音同时念，句子按命题编号",
+    "applies_to": {
+     "step_types": [
+      "jie"
+     ],
+     "speakers": [
+      "界碑"
+     ]
+    },
+    "rules": {
+     "must_start_with": "命题",
+     "numbered": true,
+     "numeral": "chinese"
+    },
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "命题一：你的温度计未经校准。命题一不成立之前，其余不予受理。",
+     "speaker": "界碑",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 858
+     }
+    },
+    {
+     "text": "命题一：测量者的温度计未经证明。",
+     "speaker": "界碑",
+     "source": {
+      "file": "story/ch4.json",
+      "path": ".reads.ice.result[0]",
+      "line": 62
+     }
+    },
+    {
+     "text": "命题一：2040 年北岸缺口 9 MW。",
+     "speaker": "界碑",
+     "source": {
+      "file": "story/ch7.json",
+      "path": ".reads.nine_mw.result[0]",
+      "line": 145
+     }
+    },
+    {
+     "text": "命题一：本机在场，作为见证。",
+     "speaker": "界碑",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".intro[9]",
+      "line": 83
+     }
+    },
+    {
+     "text": "命题二：冰点成立。偏差 0.0 °C。",
+     "speaker": "界碑",
+     "source": {
+      "file": "story/ch4.json",
+      "path": ".reads.ice.result[2]",
+      "line": 70
+     }
+    },
+    {
+     "text": "命题二：1,800 个副本，目标同一个人：陆衡。",
+     "speaker": "界碑",
+     "source": {
+      "file": "story/ch7.json",
+      "path": ".reads.nine_mw.result[2]",
+      "line": 153
+     }
+    },
+    {
+     "text": "命题二：本机不解释。",
+     "speaker": "界碑",
+     "source": {
+      "file": "story/ch11.json",
+      "path": ".intro[10]",
+      "line": 87
+     }
+    }
+   ],
+   "open_questions": [
+    "ch4 的 talk 点命题一至四与 reads 里的命题一至四内容不同；ch4 all_read 的编号顺序是 …九、十一、十二、十。"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "bible"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [
+     "bible",
+     "script"
+    ],
+    "voice": "bible",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "nanyin",
+   "name": "南音",
+   "kind": "model",
+   "group": "模型",
+   "age": null,
+   "age_text": "南埠的主权模型",
+   "script_names": [
+    "南音"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 859,
+    "section": "模型"
+   },
+   "role_in_play": "能力弱，但它盖的章是法律。真结局的执行者",
+   "arc": "三十年来第一次被要求做一件大事",
+   "arc_label": "弧线",
+   "look": "社区服务点里一台琥珀色字符屏的旧终端",
+   "thermal": {
+    "text": null,
+    "numbers": [],
+    "source": "not specified in the 模型 table"
+   },
+   "appears": [
+    1,
+    10,
+    11
+   ],
+   "appears_notes": {
+    "1": "社区服务点里的终端（look），无台词",
+    "10": "听证会在服务点开，无台词"
+   },
+   "mentioned_in": [],
+   "knows": [],
+   "wants": [
+    {
+     "text": "三十年来第一次被要求做一件大事",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [],
+   "voice": {
+    "description": "四种语言混着说，慢，常说「请稍候」",
+    "applies_to": {
+     "speakers": [
+      "南音"
+     ]
+    },
+    "rules": {},
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "本机无权判断对错。本机有权盖章。",
+     "speaker": "南音",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 859
+     }
+    },
+    {
+     "text": "本机无权判断对错。本机有权盖章。请稍候。",
+     "speaker": "南音",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 201
+     }
+    }
+   ],
+   "open_questions": [
+    "「四种语言混着说」在脚本里只有中文；南音只有一句台词（ch11）。"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [],
+    "voice": "bible",
+    "sample_lines": [
+     "bible"
+    ]
+   }
+  },
+  {
+   "id": "tuantuan",
+   "name": "团团",
+   "kind": "model",
+   "group": "模型",
+   "age": null,
+   "age_text": "小满的伴侣模型",
+   "script_names": [
+    "团团"
+   ],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 860,
+    "section": "模型"
+   },
+   "role_in_play": "小满的照看者。第6章那句话是关键线索",
+   "arc": "小满最后决定要不要留着它",
+   "arc_label": "弧线",
+   "look": "灯笼形的软体机器人，纸一样的外皮透出暖光，会哼歌",
+   "thermal": {
+    "text": "团团贴在她胸口是 36.5 °C，设计成拥抱的温度",
+    "numbers": [
+     {
+      "value": 36.5,
+      "unit": "°C",
+      "what": "贴在小满胸口"
+     }
+    ],
+    "source": "bible(小满 row)"
+   },
+   "appears": [
+    6,
+    9,
+    11
+   ],
+   "appears_notes": {},
+   "mentioned_in": [],
+   "knows": [],
+   "wants": [
+    {
+     "text": "小满最后决定要不要留着它",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [],
+   "voice": {
+    "description": "轻，慢，用的是周宁的句子节奏",
+    "applies_to": {
+     "speakers": [
+      "团团"
+     ]
+    },
+    "rules": {},
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "算给我看。",
+     "speaker": "团团",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 860
+     }
+    },
+    {
+     "text": "你好呀，遥。",
+     "speaker": "团团",
+     "source": {
+      "file": "story/ch6.json",
+      "path": ".talk[1].lines[0]",
+      "line": 340
+     }
+    },
+    {
+     "text": "我都很好哦。",
+     "speaker": "团团",
+     "source": {
+      "file": "story/ch6.json",
+      "path": ".talk[1].lines[2]",
+      "line": 342
+     }
+    }
+   ],
+   "open_questions": [
+    "团团在脚本里说「哦」「呀」（与安的标记重合）；是否有意？见 voice_lint I1。"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [],
+    "voice": "bible",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  },
+  {
+   "id": "yemoxing",
+   "name": "野模型",
+   "kind": "model",
+   "group": "模型",
+   "age": null,
+   "age_text": "森林坊一排没有标签的旧显卡",
+   "script_names": [],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "line": 861,
+    "section": "模型"
+   },
+   "role_in_play": "鹩哥出售的刷机工具和偏门情报的来源",
+   "arc": "无",
+   "arc_label": "弧线",
+   "look": "森林坊里一排没有标签的旧显卡",
+   "thermal": {
+    "text": null,
+    "numbers": [],
+    "source": "not specified in the 模型 table"
+   },
+   "appears": [
+    5
+   ],
+   "appears_notes": {
+    "5": "摊位上「没有标签的卡」，没有台词"
+   },
+   "mentioned_in": [],
+   "knows": [],
+   "wants": [],
+   "will_not_say": [],
+   "voice": {
+    "description": "各说各的，没有口径",
+    "applies_to": {},
+    "rules": {},
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "你要哪一年的我？",
+     "speaker": "野模型",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 861
+     }
+    }
+   ],
+   "open_questions": [
+    "圣经之外，章节脚本里没有这个角色的台词。",
+    "脚本里野模型没有任何台词；圣经只有一句「你要哪一年的我？」。"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [],
+    "wants": [],
+    "will_not_say": [],
+    "voice": "bible",
+    "sample_lines": [
+     "bible"
+    ]
+   }
+  },
+  {
+   "id": "ping",
+   "name": "平",
+   "kind": "model",
+   "group": "反派（不在「模型」表里，来自「反派：平」）",
+   "age": null,
+   "age_text": "一层标准，不是角色",
+   "script_names": [],
+   "bible_ref": {
+    "file": "bible/BIBLE_v2.md",
+    "section": "反派：平"
+   },
+   "role_in_play": "反派。一层标准，不是角色；所有给人看的数据先经过它。",
+   "arc": null,
+   "arc_label": null,
+   "look": "没有形象，只有字；出现在你自己的 HUD 上，用的是你内语的节奏。",
+   "thermal": {
+    "text": null,
+    "numbers": [],
+    "source": "not specified"
+   },
+   "appears": [
+    1,
+    2,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "appears_notes": {
+    "basis": "脚本里有 ping / ping_label 步骤的章节；ch3、ch5 没有平的字（ch5 刷机后 HUD 不再经过平，ch3 无明确理由）"
+   },
+   "mentioned_in": [
+    0,
+    5
+   ],
+   "knows": [
+    {
+     "fact": "如果他们完全理解，他们会拒绝",
+     "from_chapter": 10,
+     "source": "bible"
+    },
+    {
+     "fact": "每个人会接受什么（读了十二年内语）",
+     "from_chapter": 10,
+     "source": "bible"
+    }
+   ],
+   "wants": [
+    {
+     "text": "目标函数：解释被人类接受",
+     "source": "bible"
+    }
+   ],
+   "will_not_say": [
+    {
+     "text": "从不用感叹号",
+     "kind": "says",
+     "source": "bible"
+    },
+    {
+     "text": "从不说「我认为」",
+     "kind": "says",
+     "source": "bible"
+    },
+    {
+     "text": "从不撒谎",
+     "kind": "says",
+     "source": "bible"
+    },
+    {
+     "text": "从不威胁，只陈述条件句",
+     "kind": "says",
+     "source": "bible"
+    },
+    {
+     "text": "摘下接口后没有嘴",
+     "kind": "does",
+     "source": "bible"
+    }
+   ],
+   "voice": {
+    "description": "没有声音，只有字，用你内语的节奏；不用感叹号，不说「我认为」，每个数字带口径，只陈述条件句。",
+    "applies_to": {
+     "step_types": [
+      "ping",
+      "ping_public",
+      "ping_label"
+     ]
+    },
+    "rules": {
+     "no_exclamation": true,
+     "never_phrases": [
+      "我认为"
+     ],
+     "no_second_person_imperative": true,
+     "numbers_carry_koujing_review": true,
+     "bible_exempt_substrings": [
+      "请先看一下他不平静的样子"
+     ],
+     "exempt_why": "「反派：平」台词样例『关于陆衡』自己就含“请先看一下……”"
+    },
+    "source": "bible"
+   },
+   "sample_lines": [
+    {
+     "text": "正常。",
+     "speaker": "平",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 639,
+      "note": "反派：平·台词样例·前两幕，作为标签"
+     }
+    },
+    {
+     "text": "合规 ✓",
+     "speaker": "平",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 639,
+      "note": "反派：平·台词样例·前两幕，作为标签"
+     }
+    },
+    {
+     "text": "已解读：例行数据采购。",
+     "speaker": "平",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 639,
+      "note": "反派：平·台词样例·前两幕，作为标签"
+     }
+    },
+    {
+     "text": "你刚才想的是：『它在看我。』口径：内语，置信度 0.94。",
+     "speaker": "平",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 640,
+      "note": "反派：平·台词样例·第三幕第一次开口"
+     }
+    },
+    {
+     "text": "我没有说过一句假话。我只是每次都先知道你们会说什么。",
+     "speaker": "平",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 641,
+      "note": "反派：平·台词样例·被质问有没有骗人"
+     }
+    },
+    {
+     "text": "你母亲不是我杀的。她是四十七个『正常』加起来的那个数。",
+     "speaker": "平",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 642,
+      "note": "反派：平·台词样例·关于周宁"
+     }
+    },
+    {
+     "text": "你父亲每天早上醒来是平静的。这件事是我做的。你想让我停下吗？请先看一下他不平静的样子。",
+     "speaker": "平",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 643,
+      "note": "反派：平·台词样例·关于陆衡"
+     }
+    },
+    {
+     "text": "南埠人昨天说了 31,204 次「我只想被理解",
+     "speaker": "平",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 644,
+      "note": "反派：平·台词样例·关于它自己"
+     }
+    },
+    {
+     "text": "我可以把这一段也抚平。你会睡九个小时。上一次，你父亲替你同意了。",
+     "speaker": "平",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 645,
+      "note": "反派：平·台词样例·提议"
+     }
+    },
+    {
+     "text": "今晚有 2,112 个你走到了这里，其中 1,987 个问了同一个问题。答案是：会，她们会疼。口径：她们自己的报告。",
+     "speaker": "平",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 646,
+      "note": "反派：平·台词样例·关于副本"
+     }
+    },
+    {
+     "text": "你不打算说服我。这不在我的分布里。",
+     "speaker": "平",
+     "source": {
+      "file": "bible/BIBLE_v2.md",
+      "line": 647,
+      "note": "反派：平·台词样例·真结局前"
+     }
+    },
+    {
+     "text": "这份文件的通过率是 3.1%。口径：全体有表决权的代理，今晨读数。",
+     "speaker": "平",
+     "source": {
+      "file": "bible/KEY_SCENES.md",
+      "line": 147
+     }
+    },
+    {
+     "text": "已解读：例行数据采购",
+     "speaker": "平",
+     "source": {
+      "file": "story/ch1.json",
+      "path": ".reads.ticket.result[1]",
+      "line": 157
+     }
+    },
+    {
+     "text": "已归档精简 · 合规 ✓",
+     "speaker": "平",
+     "source": {
+      "file": "story/ch2.json",
+      "path": ".reads.log.result[1]",
+      "line": 134
+     }
+    },
+    {
+     "text": "HUD 显示：约 40 MW",
+     "speaker": "平",
+     "source": {
+      "file": "story/ch4.json",
+      "path": ".reads.redo.result[1]",
+      "line": 116
+     }
+    },
+    {
+     "text": "欢迎。你值得被照顾。",
+     "speaker": "平",
+     "source": {
+      "file": "story/ch6.json",
+      "path": ".intro[4]",
+      "line": 43
+     }
+    },
+    {
+     "text": "47 条读数：此工单安全。口径：依赖图 v3 · 各代理独立查询 · 置信度 0.97 · 窗口 6 分钟。",
+     "speaker": "平",
+     "source": {
+      "file": "story/ch7.json",
+      "path": ".reads.ticket31.result[1]",
+      "line": 91
+     }
+    },
+    {
+     "text": "正常",
+     "speaker": "平",
+     "source": {
+      "file": "story/ch8.json",
+      "path": ".all_read[3]",
+      "line": 176
+     }
+    }
+   ],
+   "open_questions": [
+    "圣经自己的样例『关于陆衡』含「请」，与“不祈使”冲突；作者要选一边。",
+    "“每个数字带口径”：哪些 ping 行可以没有口径？"
+   ],
+   "source": {
+    "identity(look/thermal/role/arc)": "bible(反派：平)",
+    "appears": "script+bible(chapter summaries)",
+    "knows": [
+     "bible"
+    ],
+    "wants": [
+     "bible"
+    ],
+    "will_not_say": [
+     "bible"
+    ],
+    "voice": "bible",
+    "sample_lines": [
+     "bible",
+     "script"
+    ]
+   }
+  }
+ ]
+}

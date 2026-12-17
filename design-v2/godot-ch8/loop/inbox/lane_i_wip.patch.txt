@@ -1,0 +1,1225 @@
+diff --git a/chapters/ch8/systems.json b/chapters/ch8/systems.json
+index d79fce2..1f77c55 100644
+--- a/chapters/ch8/systems.json
++++ b/chapters/ch8/systems.json
+@@ -526,6 +526,17 @@
+    "priority": 3
+   }
+  },
++ "knowhow": {
++  "_doc": "第 D 步 lane I：笔记本「手上的事」。from_landing：上岸起就有的行；outside：不算厂里的区（进了别的任何一区，阶段就到 plant，只一次）；device_kinds：算「设备」那一行的设备种类。",
++  "from_landing": ["read", "thermal", "iface", "map"],
++  "outside": ["seawall", "reef", "shore", ""],
++  "device_kinds": ["breaker", "breaker_locked", "valve", "gate", "pump", "pump_panel", "trolley", "tie"]
++ },
++ "lead_in": {
++  "_doc": "第 D 步 lane I：关怀员把她领回访客中心时，自己走到 walk_back.to_node 上（不再停在 arrive_m 以外），她跟到离它 inside_m 的地方才算到；身体被挡住、settle_s 秒没再靠近也算到。fallback 的 90 秒（walk_back.fallback_s）从这一趟按路网量出来、该走完的时间之后才开始数。",
++  "inside_m": 0.6,
++  "settle_s": 3.0
++ },
+  "predict": {
+   "_doc": "第 C 步：厂里的路线预测。算法在 scripts/plant_core.gd（从 plant_core.py 逐函数移植，有对拍向量），这里只放接线用的数字。",
+   "targets": [
+diff --git a/scripts/chapter.gd b/scripts/chapter.gd
+index a18d9c0..4820838 100644
+--- a/scripts/chapter.gd
++++ b/scripts/chapter.gd
+@@ -32,6 +32,9 @@ const GlowS := preload("res://scripts/glow.gd")          # lane F: steam white-o
+ const PredictS := preload("res://scripts/predict.gd")    # lane E: the plant predictor wired
+ const EscortS := preload("res://scripts/escort.gd")      # 6B2 lane C: the guide's tour
+ const CrabsS := preload("res://scripts/crabs.gd")        # 6B2 lane C: the new crabs in the intake channel
++const KnowS := preload("res://scripts/knowhow.gd")       # lane I: the notebook page, the plant phase
++const RetryS := preload("res://scripts/retry_reset.gd")  # lane I: a retry leaves no 2.0 state behind
++const FirstS := preload("res://scripts/firstplay.gd")    # lane I: the cup, the terminal tour, the lead's time
+ 
+ const PHASES := ["reef", "shore", "plant", "rehearsal", "console", "exit", "end"]
+ 
+@@ -64,6 +67,7 @@ var glow                        # lane F
+ var predict                     # lane E
+ var escort                      # 6B2 lane C
+ var crabs                       # 6B2 lane C
++var knowhow; var retry_reset; var firstplay    # lane I
+ var Y: Dictionary               # chapters/ch8/systems.json: every rule number of step B
+ var clock_bonus_s := 0.0        # time the care workers cost her (return_visitor)
+ var free_mode := false        # 创造模式 (sightseeing): no clock, no tide, no failure, nothing written
+@@ -180,6 +184,7 @@ func _ready():
+ 	map = MapS.new()
+ 	add_child(map)
+ 	map.setup(self)
++	knowhow = KnowS.new(); add_child(knowhow); knowhow.setup(self); retry_reset = RetryS.new(); add_child(retry_reset); retry_reset.setup(self); firstplay = FirstS.new(); add_child(firstplay); firstplay.setup(self)    # lane I
+ 	for c in S.codex.unlock_on_start:
+ 		codex[c] = true
+ 	var sp := anchor(S.spawn.at)
+@@ -687,6 +692,7 @@ func checkpoint_at(spot: String):
+ 		saved.spot = spot
+ 
+ func restore_checkpoint():
++	retry_reset.reset_plant()    # lane I: the plant back to its start (README, the retry table)
+ 	robots.reset()
+ 	if str(saved.get("spot", "")) != "":
+ 		var q: Vector3 = anchor(saved.spot)
+@@ -830,6 +836,7 @@ func toggle_notebook():
+ 		return
+ 	var blocks: Array = reef.notebook_blocks()
+ 	blocks.append_array(predict.notebook_blocks())    # lane E: 预演页
++	blocks = knowhow.page() + blocks    # lane I: the v2.nb page, above the rest
+ 	blocks.append([S.ui.notebook_close, Color(0.5, 0.45, 0.4)])
+ 	hud.notebook(S.reef.notebook.title, blocks)
+ 
+diff --git a/scripts/escort.gd b/scripts/escort.gd
+index 0881618..7517742 100644
+--- a/scripts/escort.gd
++++ b/scripts/escort.gd
+@@ -108,7 +108,7 @@ func request() -> Dictionary:
+ ## systems.guide_job: the bus gave the guide an escort ticket. Ours starts the tour; any other is answered as before.
+ func take(t: Dictionary) -> bool:
+ 	if ticket == null or t.id != ticket.id:
+-		return false
++		return main.firstplay != null and main.firstplay.adopt_escort(self, t)    # lane I: a tour asked for at a terminal
+ 	main.systems.bus.arrive(t, "guide")
+ 	phase = "start"
+ 	return true
+@@ -189,6 +189,9 @@ func tick(dt: float):
+ 		if ticket == null or not main.systems.bus.is_open(ticket):
+ 			phase = ""
+ 		return
++	if phase in ["fetch", "bring", "back"]:    # lane I: the guide fetches her for a terminal tour
++		main.firstplay.fetch_tick(self, dt)
++		return
+ 	var g := G()
+ 	if phase == "home":
+ 		if home_route.is_empty() or step_to(home_route[0], dt):
+diff --git a/scripts/firstplay.gd b/scripts/firstplay.gd
+new file mode 100644
+index 0000000..e3fe3d5
+--- /dev/null
++++ b/scripts/firstplay.gd
+@@ -0,0 +1,153 @@
++extends Node
++## Lane I: small things a first play runs into (one hook line each in the files that call them).
++##  - The cup: a cup she put down is a pick-up point again (the dispenser's prompt, at the cup); picking it up keeps
++##    the temperature clock it had (imitate.cands / imitate.take_cup).
++##  - The tour from a terminal: an `escort` ticket she filed at a terminal goes to the guide like the menu's; the guide
++##    adopts it, walks the care graph to her, brings her to its post and starts the tour there. Where the guide cannot
++##    walk to her (another floor, too far off its graph) the ticket closes and the terminal's preview_none line is said.
++##    (escort.take / escort.tick)
++##  - The lead: how long the care worker's walk should take, measured on the care graph when it sets out; lead.gd adds
++##    walk_back.fallback_s to it before the instant return fires (lead.take / lead.tick).
++
++var main
++var post_xf: Transform3D
++# the terminal tour
++var f_route: Array = []
++var f_ri := 0
++var adopted := 0                # tests
++var refused := 0                # tests
++
++
++func setup(m):
++	main = m
++	post_xf = m.robots.guide.transform
++
++
++# ------------------------------------------------------------------ the cup
++func cup_cands() -> Array:
++	var out := []
++	var I = main.imitate
++	for k in I.cups.size():
++		out.append(["dispenser", "cup_%d" % k, I.cups[k].pos + Vector3(0, 0.08, 0), 1.6])
++	return out
++
++
++## E at a cup on the floor: back in her hand with the clock it had. False when the target is the dispenser.
++func pick_cup() -> bool:
++	var tg = main.interact.target
++	if tg == null or str(tg.kind) != "dispenser" or not str(tg.id).begins_with("cup_"):
++		return false
++	var I = main.imitate
++	var k := int(str(tg.id).substr(4))
++	if k < 0 or k >= I.cups.size():
++		return false
++	var c: Dictionary = I.cups[k]
++	for it in main.thermal.items.duplicate():
++		if it.get("mi") == c.mi:
++			main.thermal.items.erase(it)
++	if is_instance_valid(c.node):
++		c.node.queue_free()
++	I.cups.remove_at(k)
++	I.carrying = true
++	I.carry_born = float(c.born)
++	I.cold_said = I.temp_of(I.carry_born) <= float(main.Y.imitate.cup.hot_above_c)
++	main.sfx.cue("read")
++	main.interact.target = null
++	return true
++
++
++# ------------------------------------------------------------------ the tour from a terminal
++func hd(a: Vector3, b: Vector3) -> float:
++	return Vector2(a.x - b.x, a.z - b.z).length()
++
++
++## escort.take asks: an escort ticket that is not the menu's. True when the guide takes it on.
++func adopt_escort(E, t: Dictionary) -> bool:
++	if str(t.get("action", "")) != "escort" or str(t.get("source", "")) != "player":
++		return false
++	var bus = main.systems.bus
++	if not main.flags.get("ch8_registered", false) or not (E.phase in ["", "queued"]):
++		return false
++	var g: Node3D = E.G()
++	var p: Vector3 = main.player.body.position
++	var segs: Array = main.bots.graphs.care.segs
++	var near: Array = main.bots.nearest_on(segs, p)
++	var route: Array = main.bots.route_segs(segs, g.global_position, p)
++	var close := hd(p, g.global_position) <= float(E.E.wait_m)
++	if not close and (absf(p.y - g.global_position.y) > 1.5 or near[1] < 0 or float(near[2]) > float(main.Y.perception.registered.walk_back.reach_m) or route.is_empty()):
++		refused += 1
++		bus.arrive(t, "guide")
++		bus.close(t, "not_found", main.systems.now)
++		main.runner.run([["sys", main.S.v2.terminal.preview_none, 4]])
++		return true
++	if E.ticket != null and E.ticket != t and bus.is_open(E.ticket):
++		bus.close(E.ticket, "done", main.systems.now)
++	adopted += 1
++	E.ticket = t
++	E.offenses = 0
++	bus.arrive(t, "guide")
++	main.runner.run(main.S.v2.escort.accept)
++	if close:
++		E.phase = "start"
++		return true
++	f_route = route
++	f_route.append(Vector3(p.x, g.global_position.y, p.z))
++	f_ri = 0
++	E.phase = "fetch"
++	return true
++
++
++## escort.tick while the phase is fetch (walking to her) or bring (back to the post with her behind).
++func fetch_tick(E, dt: float):
++	var g: Node3D = E.G()
++	var p: Vector3 = main.player.body.position
++	if not main.systems.bus.is_open(E.ticket) or (main.lead != null and main.lead.active()):
++		E.ticket = null
++		f_route = main.bots.route_segs(main.bots.graphs.care.segs, g.global_position, post_xf.origin)
++		f_route.append(post_xf.origin)
++		f_ri = 0
++		E.phase = "back"
++	match E.phase:
++		"fetch":
++			if hd(p, g.global_position) <= 2.0 or walk(E, dt):
++				f_route = main.bots.route_segs(main.bots.graphs.care.segs, g.global_position, post_xf.origin)
++				f_route.append(post_xf.origin)
++				f_ri = 0
++				E.phase = "bring"
++		"bring":
++			if hd(p, g.global_position) > float(E.E.wait_m):
++				E.face_her()
++				return
++			if walk(E, dt):
++				g.transform = post_xf
++				E.phase = "start"
++		"back":
++			if walk(E, dt):
++				g.transform = post_xf
++				E.phase = ""
++
++
++func walk(E, dt: float) -> bool:
++	if f_ri >= f_route.size():
++		return true
++	var q: Vector3 = f_route[f_ri]
++	if E.step_to(Vector3(q.x, E.G().position.y, q.z), dt):
++		f_ri += 1
++	return f_ri >= f_route.size()
++
++
++func fetch_clear():
++	f_route = []
++	f_ri = 0
++
++
++# ------------------------------------------------------------------ the lead's time
++## Seconds the care worker's walk should take: from where it is to her, and from her to walk_back.to_node, on its graph.
++func lead_plan(care, p: Vector3) -> float:
++	var W: Dictionary = main.Y.perception.registered.walk_back
++	var G: Dictionary = main.bots.graph_of(care)
++	var home: Vector3 = G.nodes[G.ids.find(str(W.to_node))]
++	var a: Array = main.bots.route_segs(G.segs, care.pos, p)
++	var b: Array = main.bots.route_segs(G.segs, p, home)
++	var d: float = main.bots.length([care.pos] + a) + main.bots.length([p] + b + [home])
++	return d / maxf(float(care.cfg.speed), 0.1)
+diff --git a/scripts/imitate.gd b/scripts/imitate.gd
+index f1e801d..d5ba9de 100644
+--- a/scripts/imitate.gd
++++ b/scripts/imitate.gd
+@@ -146,7 +146,7 @@ func heat_at(p: Vector3) -> bool:
+ func cands() -> Array:
+ 	if carrying:
+ 		return []
+-	return [["dispenser", "hot_water", main.anchor("imitate_dispenser"), 1.6]]
++	return [["dispenser", "hot_water", main.anchor("imitate_dispenser"), 1.6]] + (main.firstplay.cup_cands() if main.firstplay != null else [])    # lane I: cups on the floor
+ 
+ 
+ func prompt(_t: Dictionary) -> String:
+@@ -156,6 +156,8 @@ func prompt(_t: Dictionary) -> String:
+ func take_cup():
+ 	if carrying:
+ 		return
++	if main.firstplay != null and main.firstplay.pick_cup():    # lane I: a cup on the floor, its clock kept
++		return
+ 	carrying = true
+ 	carry_born = now()
+ 	cold_said = false
+diff --git a/scripts/interact.gd b/scripts/interact.gd
+index bbfd9f0..b6f21cd 100644
+--- a/scripts/interact.gd
++++ b/scripts/interact.gd
+@@ -536,7 +536,8 @@ func barks():
+ 			var rest := []
+ 			for st in b.steps:
+ 				if st[0] == "phase":
+-					main.set_phase(st[1])
++					if not main.phase_reached(st[1]):    # lane I: a bark only moves the phase forward (knowhow.gd may have set it)
++						main.set_phase(st[1])
+ 				else:
+ 					rest.append(st)
+ 			main.runner.run(rest)
+diff --git a/scripts/jump.gd b/scripts/jump.gd
+index b2d8444..2450e75 100644
+--- a/scripts/jump.gd
++++ b/scripts/jump.gd
+@@ -51,6 +51,7 @@ func go(zone: String):
+ 		main.player.face(q + Vector3(0, 0, -8))
+ 		main.world.snap_mood(main.player.body.position)
+ 		return
++	main.retry_reset.reset_plant(true)    # lane I: a jump starts the plant clean, as a retry does
+ 	var R = main.reef
+ 	if not R.landed:
+ 		R.sess = canned_session()
+diff --git a/scripts/knowhow.gd b/scripts/knowhow.gd
+new file mode 100644
+index 0000000..246a738
+--- /dev/null
++++ b/scripts/knowhow.gd
+@@ -0,0 +1,120 @@
++extends Node
++## Lane I: the notebook page v2.nb ("what I can do") - a page that grows (story v2.nb, numbers and lists in systems.json `knowhow`), and the
++## plant phase on her first entry into the plant by any way.
++## Every frame of play it looks at what she has met: the prompt the interaction picked (interact.target, the same thing
++## the HUD prompt is drawn from), the zone she stands in, registration, the beacon's line. The first time a row's moment
++## happens it sets flags.ch8_know_<row> (kept in the checkpoint's flags; a retry does not take it back). N in the plant
++## (after the landing) shows the title and one row per thing met, above the reef notebook (chapter.toggle_notebook).
++## Rows read / thermal / iface / map are there from the landing. The read row fills {done}/{all} with the required reads.
++## The plant phase: phase `plant` used to come only from the gallery bark; now the first time she stands in any zone that
++## is not the seawall, the reef or the shore while the phase is still `shore`, the phase is set (and the bark's own phase
++## step no longer sets it back later: interact.barks only moves the phase forward).
++
++var main
++var K: Dictionary                # systems.json knowhow
++var NB: Dictionary               # story v2.nb
++var plant_entries: Array = []    # tests: [{zone, pos}] where the phase went to plant
++
++
++func setup(m):
++	main = m
++	K = m.Y.knowhow
++	NB = m.S.v2.nb
++
++
++func flag(row: String) -> String:
++	return "ch8_know_" + row
++
++
++func known(row: String) -> bool:
++	return row in K.from_landing or bool(main.flags.get(flag(row), false))
++
++
++## Mark a row met (once). The flag goes into the checkpoint as well, so a later retry or a reload keeps it.
++func meet(row: String):
++	if main.free_mode or main.flags.get(flag(row), false):
++		return
++	main.set_flag(flag(row), true)
++	if not main.saved.is_empty():
++		main.saved.flags[flag(row)] = true
++
++
++func _physics_process(_dt: float):
++	if main == null or main.free_mode or main.game.state != "play" or not main.reef.landed:
++		return
++	var z: String = main.world.zone
++	# the plant phase, whichever way she came in
++	if main.phase == "shore" and not (z in K.outside):
++		plant_entries.append({"zone": z, "pos": main.player.body.position})
++		main.set_phase("plant")
++	if not (z in K.outside):
++		meet("ways")
++	if z != "" and main.systems.is_dark(z):
++		meet("light")
++	if z == "pump_house":
++		meet("save")
++	if main.flags.get("ch8_registered", false):
++		meet("visitor")
++		var I = main.imitate
++		if I.replaying() or I.uses < int(main.Y.imitate.beacon.uses_per_night):
++			meet("beacon")     # the beacon's line shows for every registered visitor who has a use left
++	if main.player.ladder != null:
++		meet("climb")
++	var t = main.interact.target
++	if t == null or main.interact.input_ctx != null or main.dialogue.busy():
++		return
++	match str(t.kind):
++		"ladder", "opener":
++			meet("climb")
++		"clamp":
++			meet("clamp")
++		"dispenser":
++			meet("cup")
++		"device":
++			var k: String = main.systems.device_kind(t.id)
++			if k in K.device_kinds:
++				meet("device")
++			elif k == "terminal":
++				meet("terminal")
++			elif k == "sign_slot":
++				meet("sign")
++			elif k in ["printer", "printer_dead"] and main.predict != null and main.predict.printer_prompt(t.id) != "":
++				meet("slip")
++
++
++func required() -> Array:
++	var done := 0
++	var all := 0
++	for k in main.S.reads:
++		if main.S.reads[k].get("required", false):
++			all += 1
++			if main.interact.done.get(k, false):
++				done += 1
++	return [done, all]
++
++
++## The page's blocks for hud.notebook (empty before the landing and in sightseeing mode).
++func page() -> Array:
++	if main.free_mode or not main.reef.landed:
++		return []
++	var ink := Color(0.18, 0.16, 0.14)
++	var out := [[NB.title, Color(0.35, 0.22, 0.12)]]
++	for row in NB.rows:
++		if not known(row):
++			continue
++		var text: String = NB.rows[row]
++		if row == "read":
++			var r := required()
++			text = text.replace("{done}", str(r[0])).replace("{all}", str(r[1]))
++		out.append([text, ink])
++	out.append(["", ink])
++	return out
++
++
++## Rows shown now (tests).
++func rows_now() -> Array:
++	var out := []
++	for row in NB.rows:
++		if known(row):
++			out.append(row)
++	return out
+diff --git a/scripts/lead.gd b/scripts/lead.gd
+index 5dac0c5..63a78d0 100644
+--- a/scripts/lead.gd
++++ b/scripts/lead.gd
+@@ -21,6 +21,8 @@ var done_walks := 0             # walks that ended at the visitor centre (tests)
+ var fallbacks := 0              # instant returns after fallback_s (tests)
+ var refused := 0                # returns with no care worker able to come (instant, as before)
+ var finishing := false
++var planned := 0.0              # lane I: seconds this walk should take on the graph (firstplay.lead_plan)
++var home_t := 0.0               # lane I: time since the robot stood on walk_back.to_node
+ 
+ 
+ func setup(m):
+@@ -64,6 +66,8 @@ func take(_seer) -> bool:
+ 		return false
+ 	care = best
+ 	rid = care.rid
++	planned = main.firstplay.lead_plan(care, p) if main.firstplay != null else 0.0    # lane I
++	home_t = 0.0
+ 	# off its round and off the bus while it walks her: the bus does not see it, nothing else drives it
+ 	if care.job != null:
+ 		main.bots.release(care)
+@@ -100,7 +104,7 @@ func walk(dt: float) -> bool:
+ 		pt_t = 0.0
+ 	else:
+ 		pt_t += dt
+-	if care.move_to(nxt, float(care.cfg.speed), dt, float(W.arrive_m) if last else 0.25) or (pt_t > float(W.skip_s) and d < float(W.arrive_m)):
++	if care.move_to(nxt, float(care.cfg.speed), dt, float(W.arrive_m) if last and phase == "approach" else 0.25) or (pt_t > float(W.skip_s) and d < float(W.arrive_m)):
+ 		care.ri += 1
+ 		pt_best = INF
+ 		pt_t = 0.0
+@@ -113,7 +117,7 @@ func tick(dt: float):
+ 	t += dt
+ 	main.player.frozen = true
+ 	care.halt = true
+-	if t >= float(W.fallback_s):
++	if t >= float(W.fallback_s) + planned:    # lane I: the fallback counts from when the walk should have ended
+ 		fallbacks += 1
+ 		finish(false)
+ 		return
+@@ -141,7 +145,8 @@ func tick(dt: float):
+ 			var G: Dictionary = main.bots.graph_of(care)
+ 			var home: Vector3 = G.nodes[G.ids.find(str(W.to_node))]
+ 			var at_home: bool = Vector2(home.x - care.pos.x, home.z - care.pos.z).length() <= float(W.arrive_m) + 0.05
+-			if there and at_home and Vector2(p.x - care.pos.x, p.z - care.pos.z).length() < float(W.follow_m) + 0.6:
++			home_t = home_t + dt if there and at_home else 0.0    # lane I: it stands on to_node; she walks in up to inside_m
++			if there and at_home and (Vector2(p.x - care.pos.x, p.z - care.pos.z).length() < float(main.Y.lead_in.inside_m) + 0.3 or home_t > float(main.Y.lead_in.settle_s)):
+ 				done_walks += 1
+ 				finish(true)
+ 				return
+@@ -172,7 +177,7 @@ func trail_at(s: float) -> Vector3:
+ ## She walks the robot's trail, follow_m behind it, at walking pace; walls still hold her (move_and_collide).
+ func follow(dt: float):
+ 	var body: CharacterBody3D = main.player.body
+-	var want := maxf(her_s, trail_len() - float(W.follow_m))
++	var want := maxf(her_s, trail_len() - (float(main.Y.lead_in.inside_m) if home_t > 0.0 else float(W.follow_m)))    # lane I
+ 	her_s = minf(want, her_s + float(W.her_speed) * dt)
+ 	var q := trail_at(her_s)
+ 	var p := body.position
+diff --git a/scripts/retry_reset.gd b/scripts/retry_reset.gd
+new file mode 100644
+index 0000000..6973416
+--- /dev/null
++++ b/scripts/retry_reset.gd
+@@ -0,0 +1,263 @@
++extends Node
++## Lane I: a retry leaves no 2.0 state behind. R after a plant failure (chapter.restore_checkpoint) and the debug jumps
++## (jump.go) call reset_plant() once, before the robots go back to their rounds. The rule (README, step D section,
++## the retry table): the checkpoint keeps what she knows and what is on the record (flags, the notebook, the codex, the
++## reads, the slips she tore off, the ticket log, the heat record, the predictor's session); the plant itself, and
++## everything in it that moves, goes back to how the level starts. Nothing here speaks, opens a ticket or writes a board
++## row: a reset is not an event in the plant.
++
++var main
++var homes := {}                 # robot id -> {path, line} as the level built them
++var guide_xf: Transform3D
++var resets := 0                 # tests
++var last := {}                  # tests: what the last reset found running {system: count}
++var predict_due := false
++
++
++func setup(m):
++	main = m
++	for rid in m.bots.bots:
++		var r = m.bots.bots[rid]
++		homes[rid] = {"path": r.path.duplicate(true), "line": str(r.get_meta("line", ""))}
++	guide_xf = m.robots.guide.transform
++
++
++func reset_plant(jumped := false):
++	resets += 1
++	last = {}
++	end_lead()
++	end_tour()
++	reset_signs()
++	reset_imitate()
++	reset_devices()
++	reset_crabs()
++	reset_listen()
++	close_tickets()
++	reset_bots()
++	var g = main.glow
++	if g != null:
++		g.white_a = 0.0
++		g.white.visible = false
++	main.thermal.saturate = false
++	main.player.frozen = false
++	main.hud.progress(-1.0)
++	if jumped:
++		main.robots.reset()
++	# the predictor's own retry hook (predict.on_retry) never saw the fail state (its tick runs only in play), so it is
++	# called here, one frame after she is back in play, when the zone she was put in is known
++	predict_due = main.predict != null and main.predict.started
++
++
++func _physics_process(_dt: float):
++	if predict_due and main.game.state == "play":
++		predict_due = false
++		main.predict.on_retry()
++
++
++func count(k: String, n := 1):
++	last[k] = int(last.get(k, 0)) + n
++
++
++# ------------------------------------------------------------------ people walking her
++func end_lead():
++	var L = main.lead
++	if L == null or L.phase == "":
++		return
++	count("lead")
++	var r = L.care
++	if r != null:
++		main.bots.bots[L.rid] = r
++		r.halt = false
++		r.phase = ""
++		r.job = null
++		r.route = []
++	L.phase = ""
++	L.care = null
++	L.finishing = false
++	L.trail = []
++	main.systems.return_cool = 0.0
++
++
++func end_tour():
++	var E = main.escort
++	if E != null:
++		if E.phase != "":
++			count("tour")
++		E.ticket = null
++		E.phase = ""
++		E.i = 0
++		E.offenses = 0
++		E.off_t = 0.0
++		E.was_off = false
++		E.home_route = []
++		if main.firstplay != null:
++			main.firstplay.fetch_clear()
++	main.robots.guide.transform = guide_xf
++
++
++# ------------------------------------------------------------------ marker signs, the guide's checks, the v7 crab
++func reset_signs():
++	var sg = main.signs
++	if sg.choosing != "":
++		sg.close_chooser()
++	for id in sg.slots:
++		if sg.slots[id].text != "":
++			count("sign")
++			sg.erase(id)
++	sg.obeyed.clear()
++	sg.last_obey.clear()
++	sg.cool.clear()
++	sg.stopped.clear()
++	sg.g_queue = []
++	sg.g_job = null
++	sg.g_phase = ""
++	sg.g_route = []
++	sg.g_ri = 0
++	sg.g_t = 0.0
++	if sg.crab_state != "home":
++		count("v7_crab")
++	sg.crab_state = "home"
++	sg.crab_s = 0.0
++	var at: Array = sg.crab_at(0.0)
++	sg.crab.position = at[0]
++	if main.terminal.on:
++		main.terminal.close()
++
++
++# ------------------------------------------------------------------ the beacon and the cup
++func reset_imitate():
++	var I = main.imitate
++	if I.rec_pos != null or I.replaying() or I.rec_t > 0.0:
++		count("beacon")
++	I.rec_pos = null
++	I.rec_zone = ""
++	I.rec_t = 0.0
++	I.replay_left = 0.0
++	I.uses = 0
++	if I.carrying:
++		count("cup_hand")
++	I.carrying = false
++	I.cold_said = false
++	for c in I.cups:
++		count("cup_floor")
++		for it in main.thermal.items.duplicate():
++			if it.get("mi") == c.mi:
++				main.thermal.items.erase(it)
++		if is_instance_valid(c.node):
++			c.node.queue_free()
++	I.cups.clear()
++	I.ui.text = ""
++
++
++# ------------------------------------------------------------------ devices and the four systems
++func reset_devices():
++	var sys = main.systems
++	for id in sys.sections:
++		if not sys.sections[id].on:
++			count("breaker")
++			sys.set_section(id, true)
++	if not sys.doors_on:
++		count("breaker")
++		sys.set_doors(true)
++	for id in sys.valves:
++		var v: Dictionary = sys.valves[id]
++		if v.open or v.r > 0.0 or v.wet:
++			count("steam")
++		v.open = false
++		v.r = 0.0
++		v.fade = 0.0
++		v.blocked_t = -1.0
++		v.ticket = null
++		v.wet_ticket = null
++		if v.node != null:
++			v.node.emitting = false
++			v.node.restart()
++			v.node.emitting = false
++		if v.wet_node != null:
++			sys.set_wet(id, false)
++		v.wet = false
++	var Wt: Dictionary = main.Y.water
++	for which in ["intake", "outfall"]:
++		var g: Dictionary = sys.gates[which]
++		if g.closed or absf(float(g.level) - float(Wt[which].level_open_m)) > 0.01:
++			count("gate")
++		g.closed = false
++		g.t = 0.0
++		g.level = float(Wt[which].level_open_m)
++		g.low = false
++		g.throttle = false
++		g.alarm = false
++		g.back_t = -1.0
++		g.erase("ticket")
++	main.plant.set_water("intake_north", float(sys.gates.intake.level))
++	main.plant.set_water("gallery", float(sys.gates.outfall.level))
++	sys.disturbed_until = -1.0
++	for id in sys.pumps:
++		if not sys.pumps[id]:
++			count("pump")
++			sys.pumps[id] = true
++			sys.device_visual(id, true)
++	sys.rise = 0.0
++	sys.rise_t = 0.0
++	sys.refresh_gauges()
++	for id in sys.trolleys:
++		if sys.trolleys[id].out:
++			count("trolley")
++			sys.set_trolley(id, false)
++	sys.dwell_t = 0.0
++	sys.dwell_pool = ""
++	sys.dwell_done = ""
++	sys.return_cool = 0.0
++	sys.push_cool = 0.0
++	sys.report_cool.clear()
++
++
++func reset_crabs():
++	var K = main.crabs
++	if K == null:
++		return
++	for c in K.crabs:
++		if c.state != "patrol":
++			count("crab")
++		c.u = 0.0
++		c.dir = 1.0
++		c.state = "patrol"
++		c.sees = false
++		K.place(c, K.wall_point(c, 0.0), Vector3(0, 0, float(c.wall.z[1]) - float(c.wall.z[0])))
++	K.report = null
++
++
++func reset_listen():
++	var Ls = main.listen
++	if Ls == null:
++		return
++	Ls.announced.clear()
++	Ls.due.clear()
++	Ls.last_job.clear()
++	Ls.flash.clear()
++
++
++# ------------------------------------------------------------------ tickets and robots
++func close_tickets():
++	var bus = main.systems.bus
++	for t in bus.live():
++		count("ticket")
++		bus.close(t, "expired", main.systems.now)
++	main.systems.refresh_queue()
++
++
++func reset_bots():
++	for rid in main.bots.bots:
++		var r = main.bots.bots[rid]
++		var h: Dictionary = homes.get(rid, {})
++		if not h.is_empty():
++			r.path = h.path.duplicate(true)
++			if h.line != "":
++				r.set_meta("line", h.line)
++		r.job = null
++		r.phase = ""
++		r.route = []
++		r.ri = 0
++		r.halt = false
++		r.busy_said = false
++		r.wait = 0.0
+diff --git a/scripts/sfx.gd b/scripts/sfx.gd
+index 022616d..c68d090 100644
+--- a/scripts/sfx.gd
++++ b/scripts/sfx.gd
+@@ -245,9 +245,11 @@ func blip(cls: String):
+ 
+ 
+ func score_note(side: String, pred):
++	if not note_cache.has(side):     # lane I: after shutdown() (quit_clean) the cache is gone; a late frame plays nothing
++		return
+ 	var a: AudioStreamWAV = note_cache[side]
+ 	cue_stream(a)
+-	if pred != null:
++	if pred != null and note_cache.has(String(pred) + "q"):
+ 		cue_stream(note_cache[String(pred) + "q"])
+ 
+ 
+diff --git a/tests/test_c2.gd b/tests/test_c2.gd
+index fe0a3dd..fb11458 100644
+--- a/tests/test_c2.gd
++++ b/tests/test_c2.gd
+@@ -293,12 +293,13 @@ func t_lead_blocked():
+ 	M.systems.seen_registered(care)
+ 	var took: bool = L.active()
+ 	var t0: float = M.systems.now
+-	await wait_s(float(M.Y.perception.registered.walk_back.fallback_s) + 5.0, func(): return L.fallbacks > f0)
++	var budget: float = float(M.Y.perception.registered.walk_back.fallback_s) + float(L.planned)    # lane I: counted from the planned walk
++	await wait_s(budget + 5.0, func(): return L.fallbacks > f0)
+ 	var took_s: float = M.systems.now - t0
+ 	M.robots.blockers.erase(cage)
+ 	var zz: String = M.world_zone(M.player.body.position, true)
+ 	var dt: float = M.clock_minutes() - c0
+-	check("c2_walked_return_fallback", took and L.done_walks == w0 and L.fallbacks == f0 + 1 and absf(took_s - float(M.Y.perception.registered.walk_back.fallback_s)) < 1.0
++	check("c2_walked_return_fallback", took and L.done_walks == w0 and L.fallbacks == f0 + 1 and absf(took_s - budget) < 1.0
+ 		and zz == "visitor" and M.systems.returns == r0 + 1 and dt >= 4.0 and not L.active() and not M.player.frozen,
+ 		"took %s fallbacks %d after %.1f s at %s clock +%.2f" % [took, L.fallbacks - f0, took_s, zz, dt])
+ 	M.set_flag("ch8_registered", false)
+diff --git a/tests/test_i1.gd b/tests/test_i1.gd
+new file mode 100644
+index 0000000..8daae96
+--- /dev/null
++++ b/tests/test_i1.gd
+@@ -0,0 +1,430 @@
++extends "res://tests/test_v2.gd"
++## Lane I (`-- --test --v2=i1`): what a first play runs into. A real game; the player is placed or walks with real keys,
++## the robots walk for real. Every check prints PASS / FAIL; the last line is `PASS V2 i1` or `FAILED V2 i1 (n)`.
++## Expected words come from story.json (no text in this file).
++##  - the plant phase from two ways in that are not the door (the seawall and the intake channel), real input
++##  - the notebook page v2.nb: rows from the landing, rows met on the way, the read count, kept over a retry
++##  - retry: at five checkpoints start one of everything, fail, retry, check the README's retry table; then 60 s of play
++##  - the cup picked up again with its clock; the tour asked for at a terminal; the lead into the visitor centre;
++##    the road care worker's long walk from the LNG yard ends with the walk, not the fallback
++
++var V: Dictionary
++var Kn
++
++
++func run(m):
++	M = m
++	C = M.reef.C
++	RT = M.ReefText
++	V = M.S.v2
++	Kn = M.knowhow
++	M.runner.speed = 8.0
++	mode = "i1"
++	await get_tree().process_frame
++	M.start_game()
++	await frames(3)
++	await t_plant_phase()
++	await t_notebook()
++	await t_retry()
++	await t_play_on()
++	await t_cup()
++	await t_terminal_tour()
++	await t_lead_in()
++	await t_lead_lng()
++	print("PASS V2 %s" % mode if fails == 0 else "FAILED V2 %s (%d)" % [mode, fails])
++	M.quit_clean(0 if fails == 0 else 1)
++
++
++func route(id: String) -> Dictionary:
++	for r in M.L.routes:
++		if r.id == id:
++			return r
++	return {}
++
++
++# ================================================================ 3. the plant phase, whichever way in
++func t_plant_phase():
++	M.jump.go("shore")
++	await frames(5)
++	M.robots.grace = 1e9
++	check("i1_on_shore", M.reef.landed and M.phase == "shore", M.phase)
++	for id in ["plant_over", "plant_under"]:
++		M.phase = "shore"
++		M.refresh_objectives()
++		Kn.plant_entries.clear()
++		var err: String = await walk_route(route(id))
++		var e: Array = Kn.plant_entries
++		var first_zone: String = str(e[0].zone) if e.size() > 0 else ""
++		check("i1_plant_phase_" + id, err == "" and M.phase == "plant" and e.size() == 1 and first_zone != "med",
++			"walk %s phase %s entries %s" % [err if err != "" else "ok", M.phase, str(e)])
++		await until(func(): return not M.runner.busy(), 15.0)
++	# the gallery bark no longer sets the phase back
++	M.set_phase("rehearsal")
++	M.interact.barked.erase("b_gallery")
++	var g: Vector3 = M.anchor("gallery_mid")
++	M.player.place(Vector3(g.x, g.y + 0.05, g.z), 0.0)
++	await until(func(): return M.interact.barked.get("b_gallery", false), 3.0)
++	check("i1_gallery_bark_keeps_phase", M.interact.barked.get("b_gallery", false) and M.phase == "rehearsal", "barked %s phase %s" % [M.interact.barked.get("b_gallery", false), M.phase])
++	M.set_phase("plant")
++	await until(func(): return not M.runner.busy(), 15.0)
++
++
++# ================================================================ 2. the notebook page
++func nb_lines() -> Array:
++	if M.hud.note_p.visible:
++		M.toggle_notebook()
++	M.toggle_notebook()
++	var l: Array = M.hud.notebook_lines()
++	M.toggle_notebook()
++	return l
++
++
++func face_device(id: String) -> bool:
++	var a: Vector3 = M.anchor("dev_" + id)
++	for off in [Vector3(0, 0, 1.0), Vector3(1.0, 0, 0), Vector3(-1.0, 0, 0), Vector3(0, 0, -1.0)]:
++		M.player.place(Vector3(a.x + off.x, a.y - 1.2, a.z + off.z), 0.0)
++		await frames(10)
++		M.player.face(a)
++		await frames(3)
++		var t = M.interact.target
++		if t != null and t.kind == "device" and t.id == id:
++			return true
++	return false
++
++
++func t_notebook():
++	var met: Array = Kn.rows_now()
++	var want := ["read", "thermal", "iface", "map", "ways", "climb", "light", "save"]
++	var miss := want.filter(func(r): return not (r in met))
++	check("i1_nb_rows_met_on_the_way", miss.is_empty() and not ("terminal" in met) and not ("visitor" in met), "met %s missing %s" % [str(met), str(miss)])
++	var l: Array = nb_lines()
++	var R: Dictionary = V.nb.rows
++	var done := 0
++	var all := 0
++	for k in M.S.reads:
++		if M.S.reads[k].get("required", false):
++			all += 1
++			done += 1 if M.interact.done[k] else 0
++	var read_row: String = R.read.replace("{done}", str(done)).replace("{all}", str(all))
++	check("i1_nb_page_shown", l.size() > 0 and l[0] == M.S.reef.notebook.title and l.has(V.nb.title) and l.has(read_row) and l.has(R.ways)
++		and not l.has(R.terminal) and l.find(V.nb.title) < l.find(read_row), "lines %s" % str(l.slice(0, 14)))
++	var ok: bool = await face_device("terminal_visitor")
++	await frames(2)
++	check("i1_nb_terminal_row_at_first_prompt", ok and M.flags.get("ch8_know_terminal", false) and nb_lines().has(R.terminal), "faced %s target %s" % [ok, str(M.interact.target)])
++	check("i1_nb_flag_in_checkpoint", bool(M.saved.get("flags", {}).get("ch8_know_terminal", false)), str(M.saved.get("flags", {}).keys().filter(func(k): return str(k).begins_with("ch8_know"))))
++
++
++# ================================================================ 1. retry leaves nothing behind
++func terminal_ticket() -> Dictionary:
++	var T = M.terminal
++	T.open("terminal_visitor")
++	var o = null
++	for ob in T.objs:
++		if "inspect" in T.F.actions(T.cfg(), T.reach_of.get(ob.id, {})) and ob.zone == "visitor":
++			o = ob
++			break
++	if o == null and T.objs.size() > 0:
++		o = T.objs[0]
++	var t := {}
++	if o != null:
++		T.pick = {"object": o, "action": "inspect", "window": T.F.windows(T.cfg())[0], "reason": "routine"}
++		t = T.submit()
++	T.close()
++	return t
++
++
++## One of everything: a tour, a cup in hand and one on the floor, a sign, a ticket from a terminal, a tripped breaker,
++## a closed gate, a stopped pump, an open valve, a trolley out, a beacon recorded, a lead under way.
++func start_all() -> Dictionary:
++	var sys = M.systems
++	M.set_flag("ch8_registered", true)
++	M.escort.request()
++	M.imitate.take_cup()
++	M.imitate.drop_cup()
++	M.imitate.take_cup()
++	M.signs.write("sign_slot_1", "detour")
++	var tt: Dictionary = await terminal_ticket()
++	var here: Vector3 = M.player.body.position
++	sys.device_act("breaker_light_yard")
++	sys.device_act("gate_intake")
++	sys.device_act("pump_cool_1")
++	sys.device_act("valve_yard")
++	sys.device_act("trolley_1")
++	M.imitate.rec_pos = here
++	M.imitate.rec_zone = M.world.zone
++	await wait_s(4.0)
++	var running := {"tour": M.escort.phase != "", "cup": M.imitate.carrying and M.imitate.cups.size() == 1, "sign": M.signs.slots.sign_slot_1.text != "",
++		"terminal": not tt.is_empty(), "breaker": not sys.sections.breaker_light_yard.on, "gate": sys.gates.intake.closed,
++		"pump": not sys.pumps.pump_cool_1, "valve": sys.valves.valve_yard.open, "trolley": sys.trolleys.trolley_1.out,
++		"tickets": sys.bus.live().size(), "white": true}
++	return running
++
++
++## The README's retry table, row by row: {row: [ok, what was found]}.
++func table() -> Dictionary:
++	var sys = M.systems
++	var out := {}
++	var live: Array = sys.bus.live().filter(func(t): return t.action != "wait")
++	out["tickets"] = [live.is_empty(), str(live.map(func(t): return "%s/%s/%s" % [t.object, t.action, t.state]))]
++	var busy: Array = []
++	for rid in M.bots.bots:
++		var r = M.bots.bots[rid]
++		if (r.job != null and r.job.action != "wait") or r.halt or not (r.phase in ["", "go", "work", "home"]):
++			busy.append("%s:%s" % [rid, r.phase])
++	out["robots"] = [busy.is_empty(), str(busy)]
++	var gp: Vector3 = M.robots.guide.global_position
++	out["tour"] = [M.escort.phase == "" and M.escort.ticket == null and gp.distance_to(M.retry_reset.guide_xf.origin) < 0.05, "%s at %s" % [M.escort.phase, str(gp)]]
++	out["lead"] = [not M.lead.active() and M.bots.bots.has("care_yard") and M.bots.bots.has("care_road") and not M.player.frozen, "%s" % M.lead.phase]
++	var I = M.imitate
++	out["beacon"] = [I.rec_pos == null and not I.replaying() and I.uses == 0, "rec %s replay %.1f uses %d" % [str(I.rec_pos), I.replay_left, I.uses]]
++	out["cup"] = [not I.carrying and I.cups.is_empty(), "carrying %s floor %d" % [I.carrying, I.cups.size()]]
++	var signs := []
++	for id in M.signs.slots:
++		if M.signs.slots[id].text != "":
++			signs.append(id)
++	out["signs"] = [signs.is_empty() and M.signs.stopped.is_empty() and M.signs.g_job == null and M.signs.crab_state == "home", str(signs)]
++	var K = M.crabs
++	out["crabs"] = [K.crabs.all(func(c): return c.state == "patrol"), str(K.crabs.map(func(c): return c.state))]
++	var dark := []
++	for id in sys.sections:
++		if not sys.sections[id].on:
++			dark.append(id)
++	out["power"] = [dark.is_empty() and sys.doors_on, str(dark)]
++	var steam := []
++	for id in sys.valves:
++		if sys.valves[id].open or float(sys.valves[id].r) > 0.0 or sys.valves[id].wet:
++			steam.append(id)
++	out["steam"] = [steam.is_empty() and not sys.in_steam(M.player.camera.global_position), str(steam)]
++	var W: Dictionary = M.Y.water
++	out["gates"] = [not sys.gates.intake.closed and not sys.gates.outfall.closed and absf(float(sys.gates.intake.level) - float(W.intake.level_open_m)) < 0.01
++		and absf(float(sys.gates.outfall.level) - float(W.outfall.level_open_m)) < 0.01, "%s %s" % [str(sys.gates.intake.closed), str(sys.gates.intake.level)]]
++	var stopped := []
++	for id in sys.pumps:
++		if not sys.pumps[id]:
++			stopped.append(id)
++	out["pumps"] = [stopped.is_empty() and sys.rise == 0.0, "%s rise %.1f" % [str(stopped), sys.rise]]
++	var outs := []
++	for id in sys.trolleys:
++		if sys.trolleys[id].out:
++			outs.append(id)
++	out["trolleys"] = [outs.is_empty(), str(outs)]
++	var waits: Dictionary = M.predict.waits
++	out["waits_slips"] = [waits.size() <= int(M.Y.predict.max_waits) and waits.values().all(func(w): return sys.bus.is_open(w.t)), "%d waits" % waits.size()]
++	out["whiteout"] = [not M.glow.white.visible, str(M.glow.white_a)]
++	out["terminal"] = [not M.terminal.on, ""]
++	return out
++
++
++func t_retry():
++	var spots := [["landing", "shore"], ["med", "med"], ["compute", "compute"], ["hall", "hall"], ["pump_house", ""]]
++	var log_n0: int = M.ticket_log.size()
++	for sp in spots:
++		M.robots.grace = 0.0
++		if sp[1] != "":
++			M.jump.go(sp[1])
++		else:
++			M.jump.go("med")
++			await frames(3)
++			M.player.place(M.anchor(str(M.L.v2.get("safe_spot", "pump_safe"))), 0.0)
++			await until(func(): return str(M.saved.get("spot", "")) != "", 3.0)
++		await frames(5)
++		var cp_phase: String = M.phase
++		var cp_last: String = M.interact.last_read
++		var cp_spot: String = str(M.saved.get("spot", ""))
++		M.robots.grace = 1e9
++		var running: Dictionary = await start_all()
++		var all_on: bool = running.tour and running.cup and running.sign and running.terminal and running.breaker and running.gate and running.pump and running.valve and running.trolley
++		check("i1_retry_%s_all_started" % sp[0], all_on and int(running.tickets) > 3, str(running))
++		var flags_before: Dictionary = M.flags.duplicate()
++		M.fail("taxi")
++		await frames(10)
++		M.retry()
++		await frames(5)
++		var tb: Dictionary = table()
++		var bad := []
++		for k in tb:
++			if not tb[k][0]:
++				bad.append("%s: %s" % [k, tb[k][1]])
++		check("i1_retry_%s_table" % sp[0], bad.is_empty(), "; ".join(bad))
++		var kept: bool = M.flags.get("ch8_registered", false) and M.flags.get("ch8_know_terminal", false) and M.ticket_log.size() > log_n0 and M.phase_reached(cp_phase) \
++			and M.interact.last_read == cp_last and M.game.state == "play"
++		var where_ok: bool = M.player.body.position.distance_to(M.anchor(cp_spot)) < 1.5 if cp_spot != "" else true
++		check("i1_retry_%s_kept" % sp[0], kept and where_ok and M.retry_reset.resets > 0, "phase %s/%s last %s/%s spot %s at %s flags %s" % [M.phase, cp_phase, M.interact.last_read, cp_last, cp_spot, str(M.player.body.position),
++			str(flags_before.keys().filter(func(k): return flags_before[k] != M.flags.get(k)))])
++		M.set_flag("ch8_registered", false)
++		M.saved.spot = ""
++
++
++## After the last retry: 60 s of play with real keys (walk, turn, thermal, notebook, map, interface).
++func t_play_on():
++	M.robots.grace = 0.0
++	var st0: String = M.game.state
++	var p0: Vector3 = M.player.body.position
++	var moved := 0.0
++	var last := p0
++	for k in 12:
++		press(KEY_W, true)
++		for f in 150:
++			M.player.look(Vector2(3.0 if (k % 2) == 0 else -3.0, 0.0))
++			await get_tree().physics_frame
++			moved += Vector2(M.player.body.position.x - last.x, M.player.body.position.z - last.z).length()
++			last = M.player.body.position
++			if M.game.state != "play":
++				break
++		press(KEY_W, false)
++		match k % 4:
++			0: await tap(KEY_T)
++			1: await tap(KEY_N)
++			2: await tap(KEY_M)
++			3: await tap(KEY_Q)
++		await frames(20)
++		if M.game.state == "fail":
++			M.retry()
++			await frames(5)
++	if M.map.open:
++		await tap(KEY_M)
++	if M.hud.note_p.visible:
++		await tap(KEY_N)
++	if not M.game.iface:
++		await tap(KEY_Q)
++	M.set_thermal(false)
++	check("i1_play_on_60s", st0 == "play" and moved > 5.0 and M.game.state in ["play", "fail"], "state %s moved %.1f m" % [M.game.state, moved])
++	if M.game.state == "fail":
++		M.retry()
++		await frames(5)
++	M.robots.grace = 1e9
++
++
++# ================================================================ 4. the cup
++func t_cup():
++	M.jump.go("med")
++	await frames(5)
++	var d: Vector3 = M.anchor("imitate_dispenser")
++	M.player.place(Vector3(d.x, float(M.L.meta.ground_y), d.z + 1.2), 0.0)
++	await frames(10)
++	M.player.face(d)
++	await frames(3)
++	await tap(KEY_E)
++	await frames(3)
++	var took: bool = M.imitate.carrying
++	var born: float = M.imitate.carry_born
++	M.player.face(M.player.body.position + Vector3(0, 1.6, 3.0))
++	await frames(2)
++	await tap(KEY_X)
++	await frames(3)
++	var down: bool = not M.imitate.carrying and M.imitate.cups.size() == 1
++	await wait_s(20.0)
++	var c: Vector3 = M.imitate.cups[0].pos if down else Vector3.ZERO
++	M.player.face(c)
++	await frames(3)
++	var tg = M.interact.target
++	var prompt_ok: bool = tg != null and str(tg.id).begins_with("cup_") and M.hud.prompt_l.text == V.imitate.cup.take
++	await tap(KEY_E)
++	await frames(3)
++	var t_now: float = M.imitate.temp_of(M.imitate.carry_born)
++	check("i1_cup_picked_up_again", took and down and prompt_ok and M.imitate.carrying and M.imitate.cups.is_empty() and absf(M.imitate.carry_born - born) < 1e-6
++		and t_now < float(M.Y.imitate.cup.start_c) - 0.5, "took %s down %s target %s prompt '%s' carrying %s floor %d born %.2f/%.2f temp %.1f" % [took, down, str(tg),
++		M.hud.prompt_l.text, M.imitate.carrying, M.imitate.cups.size(), M.imitate.carry_born, born, t_now])
++	M.imitate.carrying = false
++
++
++# ================================================================ 5. the tour from a terminal
++func t_terminal_tour():
++	M.set_flag("ch8_registered", true)
++	var ok: bool = await face_device("terminal_visitor")
++	var T = M.terminal
++	T.open("terminal_visitor")
++	var o = null
++	for ob in T.objs:
++		if "escort" in T.F.actions(T.cfg(), T.reach_of.get(ob.id, {})):
++			o = ob
++			break
++	var tk := {}
++	if o != null:
++		T.pick = {"object": o, "action": "escort", "window": T.F.windows(T.cfg())[0], "reason": "visitor"}
++		tk = T.submit()
++	T.close()
++	var a0: int = M.firstplay.adopted
++	await wait_s(20.0, func(): return M.escort.phase in ["fetch", "bring", "start", "walk"])
++	var adopted: bool = M.firstplay.adopted > a0 and M.escort.ticket != null and int(M.escort.ticket.id) == int(tk.get("id", -1))
++	# she follows the guide (placed beside it each second, as a player walking after it would be)
++	var started: bool = await wait_s(90.0, func():
++		var g: Vector3 = M.robots.guide.global_position
++		var p: Vector3 = M.player.body.position
++		if Vector2(g.x - p.x, g.z - p.z).length() > 2.5 and Engine.get_physics_frames() % 60 == 0:
++			M.player.place(Vector3(g.x + 1.2, float(M.L.meta.ground_y), g.z + 1.2), 0.0)
++		return M.escort.phase in ["walk", "talk"])
++	check("i1_terminal_tour_starts", ok and o != null and not tk.is_empty() and adopted and started, "faced %s object %s ticket %s adopted %s phase %s guide %s" % [ok, str(o.id if o != null else ""),
++		str(tk.get("id", "")), adopted, M.escort.phase, str(M.robots.guide.global_position)])
++	M.retry_reset.reset_plant(true)
++	M.set_flag("ch8_registered", false)
++
++
++# ================================================================ 6. led back all the way in
++func t_lead_in():
++	M.jump.go("med")
++	await frames(5)
++	M.set_flag("ch8_registered", true)
++	var G: Dictionary = M.bots.graphs.care
++	var vin: Vector3 = G.nodes[G.ids.find(str(M.Y.perception.registered.walk_back.to_node))]
++	var vs: Vector3 = G.nodes[G.ids.find("v_s")]
++	var spot := Vector3(vs.x + 1.5, float(M.L.meta.ground_y) + 0.05, vs.z + 4.0)
++	M.player.place(spot, 0.0)
++	await frames(5)
++	var z0: String = M.world.zone
++	var L = M.lead
++	var w0: int = L.done_walks
++	var f0: int = L.fallbacks
++	M.systems.return_cool = 0.0
++	M.systems.return_visitor(M.bots.bots.care_yard)     # the apron is a visitor zone: no sighting starts a walk there; the walk itself is the same
++	var took: bool = L.active()
++	var budget: float = float(M.Y.perception.registered.walk_back.fallback_s) + float(L.planned) + 10.0
++	var w := {"p": M.player.body.position}
++	await wait_s(budget, func():
++		if L.active():
++			w.p = M.player.body.position
++		return not L.active())
++	var p: Vector3 = w.p     # where the walk left her (the test build then places her by the guide, as return_visitor does)
++	var d := Vector2(p.x - vin.x, p.z - vin.z).length()
++	check("i1_lead_brings_her_in", took and z0 != "visitor" and L.done_walks == w0 + 1 and L.fallbacks == f0 and M.world_zone(p, true) == "visitor"
++		and d < float(M.Y.lead_in.inside_m) + 0.8, "from %s took %s walks %d fallbacks %d at %s (%s), %.2f m from to_node" % [z0, took, L.done_walks - w0, L.fallbacks - f0, str(p), M.world_zone(p, true), d])
++	M.set_flag("ch8_registered", false)
++	M.retry_reset.reset_plant(true)
++
++
++# ================================================================ 7. the long walk from the LNG yard
++func t_lead_lng():
++	M.set_flag("ch8_registered", true)
++	var G: Dictionary = M.bots.graphs.care
++	var care = M.bots.bots.care_road
++	# the road care worker at the far end of its round
++	var far: Vector3 = G.nodes[G.ids.find("rd_n")]
++	care.pos = Vector3(far.x, care.floor_y, far.z)
++	care.apply()
++	var spot := Vector3.ZERO
++	for i in G.ids.size():
++		var q: Vector3 = G.nodes[i] + Vector3(1.5, 0.05, 0)
++		if M.world_zone(q, true) == "lng" and M.world_zone(G.nodes[i], true) == "lng":
++			spot = q
++			break
++	M.player.place(spot, 0.0)
++	await frames(5)
++	var L = M.lead
++	var w0: int = L.done_walks
++	var f0: int = L.fallbacks
++	M.systems.return_cool = 0.0
++	M.systems.seen_registered(care)
++	var took: bool = L.active()
++	var planned: float = L.planned
++	var t0: float = M.systems.now
++	var w := {"p": M.player.body.position}
++	await wait_s(float(M.Y.perception.registered.walk_back.fallback_s) + planned + 10.0, func():
++		if L.active():
++			w.p = M.player.body.position
++		return not L.active())
++	var took_s: float = M.systems.now - t0
++	check("i1_lng_long_walk_no_fallback", took and planned > float(M.Y.perception.registered.walk_back.fallback_s) and L.done_walks == w0 + 1 and L.fallbacks == f0
++		and M.world_zone(w.p, true) == "visitor", "took %s planned %.0f s walked %.0f s walks %d fallbacks %d at %s" % [took, planned, took_s,
++		L.done_walks - w0, L.fallbacks - f0, M.world_zone(w.p, true)])
++	print("  lng walk: planned %.0f s, took %.0f s (the old 90 s fallback would have fired)" % [planned, took_s])
++	M.set_flag("ch8_registered", false)

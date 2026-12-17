@@ -1,0 +1,21 @@
+{
+ "_doc": "Expected lines for tests/plant_text_test.gd, written by hand against v2.slips. Kept in data so that no player-facing text sits in code.",
+ "near_basis": "一般走近的。礁上有长有短的岔口 12 个，12 个走了近的。",
+ "near_say": "您一般走近的那边。",
+ "slip_header": "排练厅 · 预演",
+ "slip_row_prefix": "03:41　访客陆遥　下一处：厂区　入口：排放廊　把握 ",
+ "slip_arranged": "已安排：关怀员 01　工单 NB-2247　等候 · 排放廊",
+ "slip_basis": "依据：一般走近的。礁上有长有短的岔口 12 个，12 个走了近的。",
+ "slip_unreg_has": "未登记人员",
+ "slip_no_unit": "未安排（无可用单元）",
+ "nopick_lines": ["排练厅 · 预演", "03:50　未登记人员　下一处：燃机大厅　入口：—　把握 —"],
+ "door_basis_any": ["上一处走的是门。", "厂里进过 2 处，2 处走的是门。"],
+ "door_entry_has": "入口：燃机大厅北门",
+ "not_arranged": "未安排（把握不到 0.60）",
+ "clear_basis": "日志里有她为这条路做的准备。",
+ "clear_say": "您为这条路做过准备。日志里有。",
+ "clear_arranged": "已安排：关怀员 02　工单 NB-2261　等候 · 底坑舱盖",
+ "fresh_basis": "每一处都换一种走法，只剩下面没走过。",
+ "fresh_say": "您每一处都换一种走法。只剩下面没有走过。",
+ "robot_a": "关怀员 01", "robot_b": "关怀员 02", "robot_c": "安保四足 02"
+}
